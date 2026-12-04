@@ -113,7 +113,7 @@ class FilteredObservationsMapMixin: NSObject, MapMixin {
     }
     
     func addFilteredObservations() {
-        if let observations = observations, let fetchedObservations = observations.fetchedResultsController.fetchedObjects as? [Observation] {
+        if let observations = observations, let fetchedObservations = observations.fetchedResultsController.fetchedObjects as? [ObservationCD] {
             for observation in fetchedObservations {
                 deleteObservation(observation: observation)
             }
@@ -134,14 +134,14 @@ class FilteredObservationsMapMixin: NSObject, MapMixin {
         if let observations = observations {
             do {
                 try observations.fetchedResultsController.performFetch()
-                updateObservations(observations: observations.fetchedResultsController.fetchedObjects as? [Observation])
+                updateObservations(observations: observations.fetchedResultsController.fetchedObjects as? [ObservationCD])
             } catch {
                 NSLog("Failed to perform fetch in the MapDelegate for observations \(error), \((error as NSError).userInfo)")
             }
         }
     }
     
-    func updateObservations(observations: [Observation]?) {
+    func updateObservations(observations: [ObservationCD]?) {
         guard let observations = observations else {
             return
         }
@@ -163,7 +163,7 @@ class FilteredObservationsMapMixin: NSObject, MapMixin {
     }
 
     /// We need a stable CoreData ID for any geometry, so we can prevent adding duplicates
-    private func stableObjectID(for observation: Observation) -> NSManagedObjectID {
+    private func stableObjectID(for observation: ObservationCD) -> NSManagedObjectID {
         if observation.objectID.isTemporaryID {
             do {
                 try observation.managedObjectContext?.obtainPermanentIDs(for: [observation])
@@ -174,7 +174,7 @@ class FilteredObservationsMapMixin: NSObject, MapMixin {
         return observation.objectID
     }
 
-    private func trackedObjectID(for observation: Observation) -> NSManagedObjectID {
+    private func trackedObjectID(for observation: ObservationCD) -> NSManagedObjectID {
         let objectID = stableObjectID(for: observation)
         if let remoteId = observation.remoteId, let existingObjectID = objectIDByRemoteID[remoteId] {
             return existingObjectID
@@ -213,7 +213,7 @@ class FilteredObservationsMapMixin: NSObject, MapMixin {
         }
     }
     
-    func updateObservation(observation: Observation, animated: Bool = false, zoom: Bool = false) {
+    func updateObservation(observation: ObservationCD, animated: Bool = false, zoom: Bool = false) {
         let objectID = stableObjectID(for: observation)
         deleteObservation(observation: observation)
         guard let geometry = observation.geometry else {
@@ -260,14 +260,14 @@ class FilteredObservationsMapMixin: NSObject, MapMixin {
         }
     }
     
-    func deleteObservation(observation: Observation) {
+    func deleteObservation(observation: ObservationCD) {
         let objectID = trackedObjectID(for: observation)
         performMapMutation {
             removeTrackedObservation(objectID: objectID, remoteId: observation.remoteId)
         }
     }
     
-    func zoomAndCenterMap(observation: Observation?) {
+    func zoomAndCenterMap(observation: ObservationCD?) {
         if let mapView = filteredObservationsMap?.mapView, let viewRegion = observation?.viewRegion(mapView: mapView) {
             mapView.setRegion(viewRegion, animated: true)
         }
@@ -356,7 +356,7 @@ class FilteredObservationsMapMixin: NSObject, MapMixin {
 
 extension FilteredObservationsMapMixin : NSFetchedResultsControllerDelegate {
     func controller(_ controller: NSFetchedResultsController<NSFetchRequestResult>, didChange anObject: Any, at indexPath: IndexPath?, for type: NSFetchedResultsChangeType, newIndexPath: IndexPath?) {
-        guard let observation = anObject as? Observation else {
+        guard let observation = anObject as? ObservationCD else {
             return
         }
         switch(type) {

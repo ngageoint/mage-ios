@@ -12,22 +12,22 @@ import MapKit
 import Persistence
 
 public protocol ObservationSelectionDelegate: AnyObject {
-    func selectedObservation(_ observation: Observation)
+    func selectedObservation(_ observation: ObservationCD)
 
     func selectedObservation(
-        _ observation: Observation,
+        _ observation: ObservationCD,
         region: MKCoordinateRegion
     )
 
-    func observationDetailSelected(_ observation: Observation)
+    func observationDetailSelected(_ observation: ObservationCD)
 
-    func getDirections(_ observation: Observation)
+    func getDirections(_ observation: ObservationCD)
 
-    func favorite(_ observation: Observation)
+    func favorite(_ observation: ObservationCD)
 }
 
 public extension ObservationSelectionDelegate {
-    func getDirections(_ observation: Observation) { }
+    func getDirections(_ observation: ObservationCD) { }
 
-    func favorite(_ observation: Observation) { }
+    func favorite(_ observation: ObservationCD) { }
 }

@@ -30,7 +30,7 @@ class MageCoreDataFixtures {
         let localContext: NSManagedObjectContext = NSManagedObjectContext.mr_default();
 
         let cleared = [
-            String(describing: Attachment.self): Attachment.mr_truncateAll(in: localContext),
+            String(describing: AttachmentCD.self): AttachmentCD.mr_truncateAll(in: localContext),
             String(describing: Event.self): Event.mr_truncateAll(in: localContext),
             String(describing: Form.self): Form.mr_truncateAll(in: localContext),
             String(describing: Feed.self): Feed.mr_truncateAll(in: localContext),
@@ -38,7 +38,7 @@ class MageCoreDataFixtures {
             String(describing: GPSLocation.self): GPSLocation.mr_truncateAll(in: localContext),
             String(describing: Layer.self): Layer.mr_truncateAll(in: localContext),
             String(describing: Location.self): Location.mr_truncateAll(in: localContext),
-            String(describing: Observation.self): Observation.mr_truncateAll(in: localContext),
+            String(describing: ObservationCD.self): ObservationCD.mr_truncateAll(in: localContext),
             String(describing: ObservationFavorite.self): ObservationFavorite.mr_truncateAll(in: localContext),
             String(describing: ObservationImportant.self): ObservationImportant.mr_truncateAll(in: localContext),
             String(describing: Role.self): Role.mr_truncateAll(in: localContext),
@@ -291,11 +291,11 @@ class MageCoreDataFixtures {
     }
     
     @discardableResult
-    public static func addObservationToCurrentEvent(observationJson: [AnyHashable : Any], completion: MRSaveCompletionHandler? = nil) -> Observation? {
+    public static func addObservationToCurrentEvent(observationJson: [AnyHashable : Any], completion: MRSaveCompletionHandler? = nil) -> ObservationCD? {
         if (completion == nil){
-            var observation: Observation? = nil;
+            var observation: ObservationCD? = nil;
             MagicalRecord.save(blockAndWait: { (localContext: NSManagedObjectContext) in
-                observation = Observation.create(feature: observationJson, context: localContext);
+                observation = ObservationCD.create(feature: observationJson, context: localContext);
                 if let importantJson: [String : Any] = observationJson["important"] as? [String : Any] {
                     let important: ObservationImportant = ObservationImportant.important(json: importantJson, context: localContext)!
                     important.observation = observation;
@@ -305,7 +305,7 @@ class MageCoreDataFixtures {
             return observation;
         } else {
             MagicalRecord.save({ (localContext: NSManagedObjectContext) in
-                Observation.create(feature:observationJson, context: localContext);
+                ObservationCD.create(feature:observationJson, context: localContext);
             }, completion: completion)
         }
         return nil;
@@ -317,14 +317,14 @@ class MageCoreDataFixtures {
     }
     
     @discardableResult
-    public static func addObservationToEvent(eventId: NSNumber = 1, completion: MRSaveCompletionHandler? = nil) -> Observation? {
+    public static func addObservationToEvent(eventId: NSNumber = 1, completion: MRSaveCompletionHandler? = nil) -> ObservationCD? {
         let jsonDictionary : NSArray = parseJsonFile(jsonFile: "observations") as! NSArray;
 
         if (completion == nil) {
-            var o: Observation?
+            var o: ObservationCD?
             MagicalRecord.save(blockAndWait: { (localContext: NSManagedObjectContext) in
                 let user = User.mr_findFirst(with: NSPredicate(format: "remoteId = %@", argumentArray: ["userabc"]), in: localContext)
-                o = Observation.create(feature: jsonDictionary[0] as! [AnyHashable : Any], context: localContext)!;
+                o = ObservationCD.create(feature: jsonDictionary[0] as! [AnyHashable : Any], context: localContext)!;
                 o?.eventId = eventId;
                 o?.populate(json: jsonDictionary[0] as! [AnyHashable : Any])
                 o?.user = user;
@@ -333,7 +333,7 @@ class MageCoreDataFixtures {
         } else {
             MagicalRecord.save({ (localContext: NSManagedObjectContext) in
                 let user = User.mr_findFirst(with: NSPredicate(format: "remoteId = %@", argumentArray: ["userabc"]), in: localContext)
-                let o: Observation = Observation.create(feature:jsonDictionary[0] as! [AnyHashable : Any], context: localContext)!;
+                let o: ObservationCD = ObservationCD.create(feature:jsonDictionary[0] as! [AnyHashable : Any], context: localContext)!;
                 o.eventId = eventId;
                 o.populate(json: jsonDictionary[0] as! [AnyHashable : Any])
                 o.user = user;
@@ -348,7 +348,7 @@ class MageCoreDataFixtures {
         if (completion == nil) {
             MagicalRecord.save(blockAndWait: { (localContext: NSManagedObjectContext) in
                 let user = User.mr_findFirst(with: NSPredicate(format: "remoteId = %@", argumentArray: ["userabc"]), in: localContext)
-                if let o: Observation = Observation.mr_createEntity(in: localContext) {
+                if let o: ObservationCD = ObservationCD.mr_createEntity(in: localContext) {
                     o.eventId = eventId;
                     o.populate(json: jsonDictionary[0] as! [AnyHashable : Any])
                     o.error = [
@@ -361,7 +361,7 @@ class MageCoreDataFixtures {
         } else {
             MagicalRecord.save({ (localContext: NSManagedObjectContext) in
                 let user = User.mr_findFirst(with: NSPredicate(format: "remoteId = %@", argumentArray: ["userabc"]), in: localContext)
-                if let o: Observation = Observation.mr_createEntity(in: localContext) {
+                if let o: ObservationCD = ObservationCD.mr_createEntity(in: localContext) {
                     o.eventId = eventId;
                     o.populate(json: jsonDictionary[0] as! [AnyHashable : Any])
                     o.error = [

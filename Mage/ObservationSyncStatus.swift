@@ -13,7 +13,7 @@ import Persistence
 
 class ObservationSyncStatus: UIView {
     private var didSetupConstraints = false;
-    private weak var observation: Observation?;
+    private weak var observation: ObservationCD?;
     private var manualSync: Bool = false;
     private var scheme: MDCContainerScheming?;
     
@@ -52,7 +52,7 @@ class ObservationSyncStatus: UIView {
         }
     }
 
-    public convenience init(observation: Observation?) {
+    public convenience init(observation: ObservationCD?) {
         self.init(frame: .zero);
         configureForAutoLayout();
         addSubview(syncStatusView);
@@ -66,7 +66,7 @@ class ObservationSyncStatus: UIView {
         setupSyncStatusView();
     }
     
-    func updateObservationStatus(observation: Observation? = nil) {
+    func updateObservationStatus(observation: ObservationCD? = nil) {
         if (observation != nil) {
             self.observation = observation;
         }

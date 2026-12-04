@@ -9,9 +9,9 @@
 import Foundation
 import CoreData
 
-public extension Observation {
-    @nonobjc class func fetchRequest() -> NSFetchRequest<Observation> {
-        return NSFetchRequest<Observation>(entityName: "Observation")
+public extension ObservationCD {
+    @nonobjc class func fetchRequest() -> NSFetchRequest<ObservationCD> {
+        return NSFetchRequest<ObservationCD>(entityName: "Observation")
     }
     
     @NSManaged var deviceId: String?
@@ -27,30 +27,30 @@ public extension Observation {
     @NSManaged var url: String?
     @NSManaged var userId: String?
     @NSManaged var syncing: Bool
-    @NSManaged var attachments: Set<Attachment>?
+    @NSManaged var attachments: Set<AttachmentCD>?
     @NSManaged var favorites: Set<ObservationFavorite>?
     @NSManaged var observationImportant: ObservationImportant?
     @NSManaged var user: User?
 }
 
 // MARK: Generated accessors for attachments
-extension Observation {
+extension ObservationCD {
     
     @objc(addAttachmentsObject:)
-    @NSManaged public func addToAttachments(_ value: Attachment)
+    @NSManaged public func addToAttachments(_ value: AttachmentCD)
     
     @objc(removeAttachmentsObject:)
-    @NSManaged public func removeFromAttachments(_ value: Attachment)
+    @NSManaged public func removeFromAttachments(_ value: AttachmentCD)
     
     @objc(addAttachments:)
-    @NSManaged public func addToAttachments(_ values: Set<Attachment>)
+    @NSManaged public func addToAttachments(_ values: Set<AttachmentCD>)
     
     @objc(removeAttachments:)
-    @NSManaged public func removeFromAttachments(_ values: Set<Attachment>)
+    @NSManaged public func removeFromAttachments(_ values: Set<AttachmentCD>)
 }
 
 // MARK: Generated accessors for favorites
-extension Observation {
+extension ObservationCD {
     
     @objc(addFavoritesObject:)
     @NSManaged public func addToFavorites(_ value: ObservationFavorite)
@@ -59,8 +59,8 @@ extension Observation {
     @NSManaged public func removeFromFavorites(_ value: ObservationFavorite)
     
     @objc(addFavorites:)
-    @NSManaged public func addToFavorites(_ values: Set<Attachment>)
+    @NSManaged public func addToFavorites(_ values: Set<AttachmentCD>)
     
     @objc(removeFavorites:)
-    @NSManaged public func removeFromFavorites(_ values: Set<Attachment>)
+    @NSManaged public func removeFromFavorites(_ values: Set<AttachmentCD>)
 }

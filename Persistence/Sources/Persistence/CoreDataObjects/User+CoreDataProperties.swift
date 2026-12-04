@@ -32,7 +32,7 @@ public extension User {
     @NSManaged var lastUpdated: Date?
     @NSManaged var createdAt: Date?
     @NSManaged var location: Location?
-    @NSManaged var observations: Set<Observation>?
+    @NSManaged var observations: Set<ObservationCD>?
     @NSManaged var role: Role?
     @NSManaged var teams: Set<Team>?
 }
@@ -57,14 +57,14 @@ extension User {
 extension User {
     
     @objc(addObservationsObject:)
-    @NSManaged public func addToObservations(_ value: Observation)
+    @NSManaged public func addToObservations(_ value: ObservationCD)
     
     @objc(removeObservationsObject:)
-    @NSManaged public func removeFromObservations(_ value: Observation)
+    @NSManaged public func removeFromObservations(_ value: ObservationCD)
     
     @objc(addObservations:)
-    @NSManaged public func addToObservations(_ values: Set<Observation>)
+    @NSManaged public func addToObservations(_ values: Set<ObservationCD>)
     
     @objc(removeObservations:)
-    @NSManaged public func removeFromObservations(_ values: Set<Observation>)
+    @NSManaged public func removeFromObservations(_ values: Set<ObservationCD>)
 }

@@ -19,7 +19,7 @@ import Persistence
 @objc class AttachmentViewCoordinator: NSObject, NavigationControllerObserverDelegate, AskToDownloadDelegate {
     var scheme: MDCContainerScheming?;
 
-    var attachment: Attachment?
+    var attachment: AttachmentCD?
     weak var delegate: AttachmentViewDelegate?
     var rootViewController: UINavigationController
     var navigationControllerObserver: NavigationControllerObserver
@@ -37,7 +37,7 @@ import Persistence
     var hasPushedViewController: Bool = false;
     var ignoreNextDelegateCall: Bool = false;
     
-    @objc public init(rootViewController: UINavigationController, attachment: Attachment, delegate: AttachmentViewDelegate?, scheme: MDCContainerScheming?) {
+    @objc public init(rootViewController: UINavigationController, attachment: AttachmentCD, delegate: AttachmentViewDelegate?, scheme: MDCContainerScheming?) {
         self.rootViewController = rootViewController;
         self.attachment = attachment;
         self.delegate = delegate;
@@ -109,7 +109,7 @@ import Persistence
         }
     }
     
-    @objc public func setAttachment(attachment: Attachment) {
+    @objc public func setAttachment(attachment: AttachmentCD) {
         self.attachment = attachment;
         if (hasPushedViewController) {
             self.ignoreNextDelegateCall = true;

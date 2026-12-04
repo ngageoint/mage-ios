@@ -63,9 +63,9 @@ class ObservationHeaderViewTests: KIFSpec {
                 
                 UserDefaults.standard.currentUserId = "userabc";
                 
-                let observations = Observation.mr_findAll();
+                let observations = ObservationCD.mr_findAll();
                 expect(observations?.count).to(equal(1));
-                let observation: Observation = observations![0] as! Observation;
+                let observation: ObservationCD = observations![0] as! ObservationCD;
                 NSManagedObjectContext.mr_default().mr_saveToPersistentStoreAndWait();
                 let delegate = MockObservationActionsDelegate();
                 let headerView = ObservationHeaderView(observation: observation, observationActionsDelegate: delegate)
@@ -102,9 +102,9 @@ class ObservationHeaderViewTests: KIFSpec {
                 
                 UserDefaults.standard.currentUserId = "userabc";
                 
-                let observations = Observation.mr_findAll();
+                let observations = ObservationCD.mr_findAll();
                 expect(observations?.count).to(equal(1));
-                let observation: Observation = observations![0] as! Observation;
+                let observation: ObservationCD = observations![0] as! ObservationCD;
                 NSManagedObjectContext.mr_default().mr_saveToPersistentStoreAndWait();
                 let delegate = MockObservationActionsDelegate();
                 let headerView = ObservationHeaderView(observation: observation, observationActionsDelegate: delegate)
@@ -131,9 +131,9 @@ class ObservationHeaderViewTests: KIFSpec {
                 
                 UserDefaults.standard.currentUserId = "userabc";
                 
-                let observations = Observation.mr_findAll();
+                let observations = ObservationCD.mr_findAll();
                 expect(observations?.count).to(equal(1));
-                let observation: Observation = observations![0] as! Observation;
+                let observation: ObservationCD = observations![0] as! ObservationCD;
                 NSManagedObjectContext.mr_default().mr_saveToPersistentStoreAndWait();
                 let delegate = MockObservationActionsDelegate();
                 let headerView = ObservationHeaderView(observation: observation, observationActionsDelegate: delegate)
@@ -183,9 +183,9 @@ class ObservationHeaderViewTests: KIFSpec {
                 
                 UserDefaults.standard.currentUserId = "userabc";
                 
-                let observations = Observation.mr_findAll();
+                let observations = ObservationCD.mr_findAll();
                 expect(observations?.count).to(equal(1));
-                let observation: Observation = observations![0] as! Observation;
+                let observation: ObservationCD = observations![0] as! ObservationCD;
                 NSManagedObjectContext.mr_default().mr_saveToPersistentStoreAndWait();
                 let delegate = MockObservationActionsDelegate();
                 let headerView = ObservationHeaderView(observation: observation, observationActionsDelegate: delegate)

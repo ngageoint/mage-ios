@@ -12,7 +12,7 @@ import Persistence
 
 @objc class AttachmentUIImageView: UIImageView {
 
-    public var attachment: Attachment? = nil;
+    public var attachment: AttachmentCD? = nil;
     var url: URL? = nil;
     var largeSizeCached: Bool = false;
     public var placeholderIsRealImage: Bool = false;
@@ -72,7 +72,7 @@ import Persistence
         self.setImage(url: self.getAttachmentUrl(size: getImageSize()), cacheOnly: cacheOnly, thumbnail: true, indicator: indicator, progressBlock: progressBlock, completionHandler: completionHandler);
     }
     
-    public func setAttachment(attachment: Attachment) {
+    public func setAttachment(attachment: AttachmentCD) {
         self.placeholderIsRealImage = false;
         self.attachment = attachment;
     }

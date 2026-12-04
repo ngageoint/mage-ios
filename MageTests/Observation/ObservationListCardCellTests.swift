@@ -66,9 +66,9 @@ class ObservationListCardCellTests: KIFSpec {
                 MageCoreDataFixtures.addObservationToCurrentEvent(observationJson: observationJson);
                 UserDefaults.standard.currentUserId = "userabc";
                 UserDefaults.standard.observationTimeFilterKey = TimeFilterType.all;
-                let observations = Observation.mr_findAll();
+                let observations = ObservationCD.mr_findAll();
                 expect(observations?.count).to(equal(1));
-                let observation: Observation = observations![0] as! Observation;
+                let observation: ObservationCD = observations![0] as! ObservationCD;
                 
                 viewController = ObservationTableViewController(scheme: MAGEScheme.scheme());
                 navigationController?.pushViewController(viewController!, animated: false);

@@ -9,10 +9,10 @@
 import CoreData
 import Persistence
 
-extension Attachment {
+extension AttachmentCD {
     
-    public static func attachment(json: [AnyHashable : Any], order: Int? = 0, context: NSManagedObjectContext) -> Attachment? {
-        let attachment = Attachment.mr_createEntity(in: context);
+    public static func attachment(json: [AnyHashable : Any], order: Int? = 0, context: NSManagedObjectContext) -> AttachmentCD? {
+        let attachment = AttachmentCD.mr_createEntity(in: context);
         attachment?.populate(json: json, order: order);
         return attachment;
     }
@@ -58,7 +58,7 @@ extension Attachment {
     }
 }
 
-extension Attachment {
+extension AttachmentCD {
     private enum ProcessingStatusValue {
         static let pending = "pending"
         static let rejected = "rejected"
@@ -78,7 +78,7 @@ extension Attachment {
     }
 }
 
-@objc extension Attachment {
+@objc extension AttachmentCD {
     @objc public func sourceURL(size: NSInteger) -> URL? {
         if let localPath = self.localPath, FileManager.default.fileExists(atPath: localPath) {
             return URL(fileURLWithPath: localPath);

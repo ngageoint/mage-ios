@@ -18,7 +18,7 @@ import Persistence
 
 protocol AttachmentCreationCoordinatorDelegate: AnyObject {
     // can be removed after server 5
-    func attachmentCreated(attachment: Attachment);
+    func attachmentCreated(attachment: AttachmentCD);
     
     func attachmentCreated(fieldValue: [String : AnyHashable]);
     func attachmentCreationCancelled();
@@ -30,7 +30,7 @@ class AttachmentCreationCoordinator: NSObject {
     var photoHeadings: [TimeInterval : CLHeading] = [:]
     var locationManager: CLLocationManager?;
     weak var rootViewController: UIViewController?;
-    var observation: Observation;
+    var observation: ObservationCD;
     var fieldName: String?;
     var observationFormId: String?;
     weak var delegate: AttachmentCreationCoordinatorDelegate?;
@@ -40,14 +40,14 @@ class AttachmentCreationCoordinator: NSObject {
     
     // this constructor is only used by the attachment card which is only for server version 5
     // can be removed when server version 5 is gone
-    init(rootViewController: UIViewController?, observation: Observation, delegate: AttachmentCreationCoordinatorDelegate? = nil, scheme: MDCContainerScheming? = nil) {
+    init(rootViewController: UIViewController?, observation: ObservationCD, delegate: AttachmentCreationCoordinatorDelegate? = nil, scheme: MDCContainerScheming? = nil) {
         self.rootViewController = rootViewController;
         self.observation = observation;
         self.delegate = delegate;
         self.scheme = scheme;
     }
     
-    init(rootViewController: UIViewController?, observation: Observation, fieldName: String?, observationFormId: String?, delegate: AttachmentCreationCoordinatorDelegate? = nil, scheme: MDCContainerScheming? = nil) {
+    init(rootViewController: UIViewController?, observation: ObservationCD, fieldName: String?, observationFormId: String?, delegate: AttachmentCreationCoordinatorDelegate? = nil, scheme: MDCContainerScheming? = nil) {
         self.rootViewController = rootViewController;
         self.observation = observation;
         self.fieldName = fieldName;
@@ -77,7 +77,7 @@ class AttachmentCreationCoordinator: NSObject {
             } else {
                 // this is only applicable in the server5 case, can be removed after that
                 attachmentJson["dirty"] = 1;
-                if let attachment = Attachment.attachment(json: attachmentJson, context: (observation.managedObjectContext)!) {
+                if let attachment = AttachmentCD.attachment(json: attachmentJson, context: (observation.managedObjectContext)!) {
                     attachment.observation = observation;
                     delegate?.attachmentCreated(attachment: attachment);
                 }

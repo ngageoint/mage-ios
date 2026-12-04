@@ -66,13 +66,13 @@ public class ObservationFetchService: NSObject {
         var observationFetchTask: URLSessionTask?;
         
         if initial {
-            observationFetchTask = Observation.operationToPullInitialObservations(success: { _, _ in
+            observationFetchTask = ObservationCD.operationToPullInitialObservations(success: { _, _ in
                 self.scheduleTimer()
             }, failure: { _, _ in
                 self.scheduleTimer()
             })
         } else {
-            observationFetchTask = Observation.operationToPullObservations(success: { _, _ in
+            observationFetchTask = ObservationCD.operationToPullObservations(success: { _, _ in
                 self.scheduleTimer()
             }, failure: { _, _ in
                 self.scheduleTimer()

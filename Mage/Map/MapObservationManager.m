@@ -31,23 +31,23 @@
     return self;
 }
 
--(MapObservation *) addToMapWithObservation: (Observation *) observation{
+-(MapObservation *) addToMapWithObservation: (ObservationCD *) observation{
     return [self addToMapWithObservation:observation andHidden:NO];
 }
 
--(MapObservation *) addToMapWithObservation:(Observation *)observation andAnimateDrop: (BOOL) animateDrop {
+-(MapObservation *) addToMapWithObservation:(ObservationCD *)observation andAnimateDrop: (BOOL) animateDrop {
     return [self addToMapWithObservation:observation withGeometry:observation.geometry andHidden:NO andAnimateDrop:animateDrop];
 }
 
--(MapObservation *) addToMapWithObservation: (Observation *) observation andHidden: (BOOL) hidden {
+-(MapObservation *) addToMapWithObservation: (ObservationCD *) observation andHidden: (BOOL) hidden {
     return [self addToMapWithObservation:observation withGeometry:observation.geometry andHidden:hidden andAnimateDrop:YES];
 }
 
--(MapObservation *) addToMapWithObservation: (Observation *) observation withGeometry: (SFGeometry *) geometry {
+-(MapObservation *) addToMapWithObservation: (ObservationCD *) observation withGeometry: (SFGeometry *) geometry {
     return [self addToMapWithObservation:observation withGeometry:geometry andHidden:NO andAnimateDrop:YES];
 }
 
--(MapObservation *) addToMapWithObservation: (Observation *) observation withGeometry: (SFGeometry *) geometry andHidden: (BOOL) hidden andAnimateDrop: (BOOL) animateDrop {
+-(MapObservation *) addToMapWithObservation: (ObservationCD *) observation withGeometry: (SFGeometry *) geometry andHidden: (BOOL) hidden andAnimateDrop: (BOOL) animateDrop {
     
     MapObservation *observationShape = nil;
     
@@ -93,7 +93,7 @@
     return observationShape;
 }
 
--(MapAnnotation *) addShapeAnnotationAtLocation: (CLLocationCoordinate2D) location forObservation: (Observation *) observation andHidden: (BOOL) hidden{
+-(MapAnnotation *) addShapeAnnotationAtLocation: (CLLocationCoordinate2D) location forObservation: (ObservationCD *) observation andHidden: (BOOL) hidden{
     ObservationAnnotation *annotation = [[ObservationAnnotation alloc] initWithObservation:observation location:location];
     [annotation setCoordinate:location];
     [self.mapView addAnnotation:annotation];

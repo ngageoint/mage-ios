@@ -14,7 +14,7 @@ import Persistence
 
 class ObservationAttachmentCard: MDCCard {
     var didSetupConstraints = false;
-    weak var observation: Observation?;
+    weak var observation: ObservationCD?;
     weak var attachmentSelectionDelegate: AttachmentSelectionDelegate?;
     
     lazy var attachmentField: [String: Any] = {
@@ -31,7 +31,7 @@ class ObservationAttachmentCard: MDCCard {
         return attachmentView;
     }()
     
-    init(observation: Observation, attachmentSelectionDelegate: AttachmentSelectionDelegate? = nil) {
+    init(observation: ObservationCD, attachmentSelectionDelegate: AttachmentSelectionDelegate? = nil) {
         self.observation = observation;
         self.attachmentSelectionDelegate = attachmentSelectionDelegate;
         super.init(frame: CGRect.zero);
@@ -65,7 +65,7 @@ class ObservationAttachmentCard: MDCCard {
         self.addSubview(attachmentView);
     }
     
-    func populate(observation: Observation? = nil) {
+    func populate(observation: ObservationCD? = nil) {
         if (observation != nil) {
             self.observation = observation;
             attachmentView.setValue(self.observation?.attachments);
@@ -78,7 +78,7 @@ extension ObservationAttachmentCard: ObservationFormFieldListener {
         let newProperties = self.observation?.properties as? [String: Any];
         
         if (field[FieldKey.name.key] as! String == attachmentField[FieldKey.name.key] as! String) {
-            if let attachments = value as? Set<Attachment> {
+            if let attachments = value as? Set<AttachmentCD> {
                 self.observation?.addToAttachments(attachments);
             }
         }

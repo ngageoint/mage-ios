@@ -22,9 +22,9 @@ class MockAttachmentCreationCoordinatorDelegate: AttachmentCreationCoordinatorDe
 
     let attachmentCreatedCalled = XCTestExpectation(description: "attachmentCreated called")
     let attachmentCreationCancelledCalled = XCTestExpectation(description: "attachmentCreationCancelled called")
-    var createdAttachment: Attachment?
+    var createdAttachment: AttachmentCD?
 
-    func attachmentCreated(attachment: Attachment) {
+    func attachmentCreated(attachment: AttachmentCD) {
         createdAttachment = attachment
         attachmentCreatedCalled.fulfill()
     }
@@ -85,7 +85,7 @@ class AttachmentCreationCoordinatorTests: KIFSpec {
             }
             
             xit("presents the gallery") {
-                let observation: Observation = Observation.mr_createEntity()!;
+                let observation: ObservationCD = ObservationCD.mr_createEntity()!;
                 let delegate = MockAttachmentCreationCoordinatorDelegate();
                 
                 attachmentCreationCoordinator = AttachmentCreationCoordinator(rootViewController: controller, observation: observation, delegate: delegate)
@@ -106,7 +106,7 @@ class AttachmentCreationCoordinatorTests: KIFSpec {
                 self.wait(for: [ delegate.attachmentCreatedCalled ], timeout: 0.0)
                 expect(delegate.createdAttachment).toNot(beNil());
                 
-                let createdAttachment: Attachment = delegate.createdAttachment!;
+                let createdAttachment: AttachmentCD = delegate.createdAttachment!;
                 FileManager.default.fileExists(atPath: createdAttachment.localPath!);
                 expect(createdAttachment.lastModified).toNot(beNil());
                 expect(createdAttachment.dirty).to(beTrue());
@@ -127,7 +127,7 @@ class AttachmentCreationCoordinatorTests: KIFSpec {
                     assetId = placeholder?.localIdentifier
                 }
                 let selectedAsset = PHAsset.fetchAssets(withLocalIdentifiers: [ assetId! ], options: nil).firstObject!
-                let observation: Observation = Observation.mr_createEntity()!
+                let observation: ObservationCD = ObservationCD.mr_createEntity()!
                 let delegate = MockAttachmentCreationCoordinatorDelegate()
                 let attachmentCreationCoordinator = AttachmentCreationCoordinator(rootViewController: controller, observation: observation, delegate: delegate)
 
@@ -136,7 +136,7 @@ class AttachmentCreationCoordinatorTests: KIFSpec {
                 attachmentCreationCoordinator.handlePhoto(selectedAsset: selectedAsset, utType: UTType.png)
                 self.wait(for: [ delegate.attachmentCreatedCalled ], timeout: 5.0)
 
-                let createdAttachment: Attachment = delegate.createdAttachment!
+                let createdAttachment: AttachmentCD = delegate.createdAttachment!
                 expect(createdAttachment).toNot(beNil())
                 let createdJpegData = FileManager.default.contents(atPath: createdAttachment.localPath!)
                 let jpegFirstBytes = Data([ 0xff, 0xd8, 0xff ])
@@ -153,7 +153,7 @@ class AttachmentCreationCoordinatorTests: KIFSpec {
             }
             
             xit("choose a movie") {
-                let observation: Observation = Observation.mr_createEntity()!;
+                let observation: ObservationCD = ObservationCD.mr_createEntity()!;
                 let delegate = MockAttachmentCreationCoordinatorDelegate();
                 
                 attachmentCreationCoordinator = AttachmentCreationCoordinator(rootViewController: controller, observation: observation, delegate: delegate)
@@ -175,7 +175,7 @@ class AttachmentCreationCoordinatorTests: KIFSpec {
                 self.wait(for: [ delegate.attachmentCreatedCalled ], timeout: 10.0)
                 expect(delegate.createdAttachment).toEventuallyNot(beNil());
 
-                let createdAttachment: Attachment = delegate.createdAttachment!;
+                let createdAttachment: AttachmentCD = delegate.createdAttachment!;
                 FileManager.default.fileExists(atPath: createdAttachment.localPath!);
                 expect(createdAttachment.lastModified).toNot(beNil());
                 expect(createdAttachment.dirty).to(beTrue());
@@ -187,7 +187,7 @@ class AttachmentCreationCoordinatorTests: KIFSpec {
             }
             
             xit("create a recording") {
-                let observation: Observation = Observation.mr_createEntity()!;
+                let observation: ObservationCD = ObservationCD.mr_createEntity()!;
                 
                 let delegate = MockAttachmentCreationCoordinatorDelegate();
                 
@@ -205,7 +205,7 @@ class AttachmentCreationCoordinatorTests: KIFSpec {
                 self.wait(for: [ delegate.attachmentCreatedCalled ]);
                 expect(delegate.createdAttachment).toNot(beNil());
                 
-                let createdAttachment: Attachment = delegate.createdAttachment!;
+                let createdAttachment: AttachmentCD = delegate.createdAttachment!;
                 print("created attachment \(createdAttachment)")
                 expect(createdAttachment.lastModified).toNot(beNil());
                 expect(createdAttachment.dirty).to(beTrue());

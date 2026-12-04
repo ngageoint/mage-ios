@@ -14,7 +14,7 @@
 @implementation NotificationRequester
 
 + (UNNotificationRequest *) buildObservationNotificationRequest: (NSManagedObject *) observation {
-    Observation *strongObservation = (Observation *)observation;
+    ObservationCD *strongObservation = (ObservationCD *)observation;
     UNMutableNotificationContent* content = [[UNMutableNotificationContent alloc] init];
     Event *event = [Event getEventWithEventId:strongObservation.eventId context:observation.managedObjectContext];
     
@@ -62,13 +62,13 @@
 }
 
 + (void) observationPulled: (NSManagedObject *) observationOld {
-    Observation* strongObservation = (Observation *)observationOld;
+    ObservationCD* strongObservation = (ObservationCD *)observationOld;
     UNUserNotificationCenter *center = [UNUserNotificationCenter currentNotificationCenter];
     NSManagedObjectContext *context = [NSManagedObjectContext MR_context];
     
     
     [context performBlockAndWait:^{
-        Observation *observation = [strongObservation MR_inContext:context];
+        ObservationCD *observation = [strongObservation MR_inContext:context];
         UNNotificationRequest *request = [NotificationRequester buildObservationNotificationRequest:observation];
         
         [center addNotificationRequest:request withCompletionHandler:^(NSError * _Nullable error) {

@@ -15,8 +15,8 @@ class SingleFeatureMapView: MageMapView, GeoPackageLayerMap, OnlineLayerMap, Fil
     var filteredObservationsMapMixin: FilteredObservationsMapMixin?
     var sfGeometryMapMixin: SFGeometryMapMixin?
     
-    var _observation: Observation?
-    var observation: Observation? {
+    var _observation: ObservationCD?
+    var observation: ObservationCD? {
         get {
             return _observation
         }
@@ -37,7 +37,7 @@ class SingleFeatureMapView: MageMapView, GeoPackageLayerMap, OnlineLayerMap, Fil
         }
     }
     
-    public init(observation: Observation?, scheme: MDCContainerScheming?) {
+    public init(observation: ObservationCD?, scheme: MDCContainerScheming?) {
         super.init(scheme: scheme)
         self._observation = observation
         self.scheme = scheme

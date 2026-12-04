@@ -15,7 +15,7 @@ import Persistence
 
 class CommonFieldsView: MDCCard {
     var didSetupConstraints = false;
-    weak var observation: Observation?;
+    weak var observation: ObservationCD?;
     var eventForms: [[String:Any]]?;
     weak var fieldSelectionDelegate: FieldSelectionDelegate?;
     weak var commonPropertiesListener: ObservationCommonPropertiesListener?;
@@ -50,7 +50,7 @@ class CommonFieldsView: MDCCard {
         return geometryView;
     }()
     
-    init(observation: Observation, fieldSelectionDelegate: FieldSelectionDelegate? = nil, commonPropertiesListener: ObservationCommonPropertiesListener? = nil) {
+    init(observation: ObservationCD, fieldSelectionDelegate: FieldSelectionDelegate? = nil, commonPropertiesListener: ObservationCommonPropertiesListener? = nil) {
         self.observation = observation;
         self.fieldSelectionDelegate = fieldSelectionDelegate;
         self.commonPropertiesListener = commonPropertiesListener;
@@ -101,7 +101,7 @@ class CommonFieldsView: MDCCard {
         }
     }
     
-    func setObservation(observation: Observation) {
+    func setObservation(observation: ObservationCD) {
         self.observation = observation;
         setDateValue();
         if let observation = self.observation {

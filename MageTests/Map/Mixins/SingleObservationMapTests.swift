@@ -123,7 +123,7 @@ class SingleObservationMapTests: KIFSpec {
             }
             
             it("initialize the SingleObservationMap with an observation") {
-                let observation = Observation.create(geometry: SFPoint(x: 15, andY: 20), accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
+                let observation = ObservationCD.create(geometry: SFPoint(x: 15, andY: 20), accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
                 
                 mixin = SingleObservationMapMixin(filteredObservationsMap: testimpl, observation: observation)
                 testimpl.singleObservationMapMixin = mixin
@@ -143,7 +143,7 @@ class SingleObservationMapTests: KIFSpec {
             }
             
             it("initialize the SingleObservationMap with an observation and update location") {
-                let observation = Observation.create(geometry: SFPoint(x: 15, andY: 20), accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
+                let observation = ObservationCD.create(geometry: SFPoint(x: 15, andY: 20), accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
                 
                 mixin = SingleObservationMapMixin(filteredObservationsMap: testimpl, observation: observation)
                 testimpl.singleObservationMapMixin = mixin
@@ -171,7 +171,7 @@ class SingleObservationMapTests: KIFSpec {
             }
             
             it("initialize the SingleObservationMap with an observation and then change observation") {
-                let observation = Observation.create(geometry: SFPoint(x: 15, andY: 20), accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
+                let observation = ObservationCD.create(geometry: SFPoint(x: 15, andY: 20), accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
                 
                 mixin = SingleObservationMapMixin(filteredObservationsMap: testimpl, observation: observation)
                 testimpl.singleObservationMapMixin = mixin
@@ -187,7 +187,7 @@ class SingleObservationMapTests: KIFSpec {
                 expect(testimpl.mapView?.centerCoordinate.latitude).toEventually(beCloseTo(20.0000, within: 0.1))
                 expect(testimpl.mapView?.centerCoordinate.longitude).toEventually(beCloseTo(15.0000, within: 0.1))
                 
-                let observation2 = Observation.create(geometry: SFPoint(x: 20, andY: 30), accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
+                let observation2 = ObservationCD.create(geometry: SFPoint(x: 20, andY: 30), accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
                 
                 mixin.observation = observation2
                 expect(((testimpl.mapView?.annotations[0] as? ObservationAnnotation)?.observation?.geometry as? SFPoint)?.x.intValue).toEventually(equal(20))

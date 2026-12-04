@@ -8,7 +8,7 @@
 
 #import "MAGE-Swift.h"
 
-@interface Observation (Section)
+@interface ObservationCD (Section)
 
 - (NSString *) dateSection;
 

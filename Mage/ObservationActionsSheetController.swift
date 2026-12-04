@@ -16,7 +16,7 @@ class ObservationActionsSheetController: UITableViewController {
     static let REORDER_CELL_TAG: Int = 3
     static let USER_CELL_TAG: Int = 4
     
-    var observation: Observation!;
+    var observation: ObservationCD!;
     weak var delegate: ObservationActionsDelegate?;
     var scheme: MDCContainerScheming?;
     var userHasEditPermissions: Bool = false;
@@ -38,7 +38,7 @@ class ObservationActionsSheetController: UITableViewController {
         fatalError("This class does not support NSCoding")
     }
     
-    @objc public init(observation: Observation, delegate: ObservationActionsDelegate) {
+    @objc public init(observation: ObservationCD, delegate: ObservationActionsDelegate) {
         super.init(style: .plain);
         self.observation = observation;
         self.delegate = delegate;

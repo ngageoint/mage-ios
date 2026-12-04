@@ -50,7 +50,7 @@ class ObservationActionHandler {
         viewController.present(alert, animated: true, completion: nil);
     }
     
-    static func deleteObservation(observation: Observation, viewController: UIViewController, callback: ((Bool, Error?)->Void)?) {
+    static func deleteObservation(observation: ObservationCD, viewController: UIViewController, callback: ((Bool, Error?)->Void)?) {
         let alert = UIAlertController(title: "Delete Observation", message: "Are you sure you want to delete this observation?", preferredStyle: .alert)
         
         alert.addAction(UIAlertAction(title: "Yes, Delete", style: .destructive , handler:{ (UIAlertAction) in

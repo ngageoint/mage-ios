@@ -14,7 +14,7 @@ import MapKit
 
 }
 
-@objc public class Attachment: NSManagedObject {
+@objc public class AttachmentCD: NSManagedObject {
     
 }
 @objc public class Canary: NSManagedObject {
@@ -44,8 +44,8 @@ import MapKit
 @objc public class Location: NSManagedObject {
     
 }
-@objc public class Observation: NSManagedObject {
-    @objc public var transientAttachments: [Attachment] = [];
+@objc public class ObservationCD: NSManagedObject {
+    @objc public var transientAttachments: [AttachmentCD] = [];
     @objc public var formsToBeDeleted: NSMutableIndexSet = NSMutableIndexSet()
 }
 @objc public class ObservationFavorite: NSManagedObject {

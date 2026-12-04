@@ -290,15 +290,15 @@ class EventChooserControllerTests : KIFSpec {
                 MageCoreDataFixtures.addObservationToCurrentEvent(observationJson: observationJson)
                 MageCoreDataFixtures.addObservationToEvent(eventId: 2)
                 
-                let observations = Observation.mr_findAll();
+                let observations = ObservationCD.mr_findAll();
                 expect(observations?.count).to(equal(2));
-                let observation: Observation = observations![0] as! Observation;
+                let observation: ObservationCD = observations![0] as! ObservationCD;
                 observation.dirty = true;
                 observation.error = [
                     ObservationPushService.ObservationErrorStatusCode: 503,
                     ObservationPushService.ObservationErrorMessage: "Something Bad"
                 ]
-                let observation2: Observation = observations![1] as! Observation;
+                let observation2: ObservationCD = observations![1] as! ObservationCD;
                 observation2.dirty = true;
                 observation2.error = [
                     ObservationPushService.ObservationErrorStatusCode: 503,
@@ -306,7 +306,7 @@ class EventChooserControllerTests : KIFSpec {
                 ]
                 NSManagedObjectContext.mr_default().mr_saveToPersistentStoreAndWait();
                 
-                expect(Observation.mr_findAll()?.count).toEventually(equal(2))
+                expect(ObservationCD.mr_findAll()?.count).toEventually(equal(2))
                 
                 let delegate = MockEventSelectionDelegate()
                 view = EventChooserController(delegate: delegate, scheme: MAGEScheme.scheme())

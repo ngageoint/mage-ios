@@ -17,9 +17,9 @@ import Persistence
 //}
 
 class SingleObservationMapMixin: FilteredObservationsMapMixin {
-    var _observation: Observation?
+    var _observation: ObservationCD?
     
-    var observation: Observation? {
+    var observation: ObservationCD? {
         get {
             return _observation
         }
@@ -29,13 +29,13 @@ class SingleObservationMapMixin: FilteredObservationsMapMixin {
         }
     }
     
-    init(filteredObservationsMap: FilteredObservationsMap, observation: Observation? = nil) {
+    init(filteredObservationsMap: FilteredObservationsMap, observation: ObservationCD? = nil) {
         super.init(filteredObservationsMap: filteredObservationsMap, user: nil)
         self._observation = observation
     }
     
     override func addFilteredObservations() {
-        if let observations = observations, let fetchedObservations = observations.fetchedResultsController.fetchedObjects as? [Observation] {
+        if let observations = observations, let fetchedObservations = observations.fetchedResultsController.fetchedObjects as? [ObservationCD] {
             for observation in fetchedObservations {
                 deleteObservation(observation: observation)
             }
@@ -49,14 +49,14 @@ class SingleObservationMapMixin: FilteredObservationsMapMixin {
         if let observations = observations {
             do {
                 try observations.fetchedResultsController.performFetch()
-                updateObservations(observations: observations.fetchedResultsController.fetchedObjects as? [Observation])
+                updateObservations(observations: observations.fetchedResultsController.fetchedObjects as? [ObservationCD])
             } catch {
                 NSLog("Failed to perform fetch in the MapDelegate for observations \(error), \((error as NSError).userInfo)")
             }
         }
     }
     
-    override func updateObservation(observation: Observation, animated: Bool = false, zoom: Bool = false) {
+    override func updateObservation(observation: ObservationCD, animated: Bool = false, zoom: Bool = false) {
         super.updateObservation(observation: observation, animated:animated, zoom: zoom)
         if let selectedObservationAccuracy = selectedObservationAccuracy {
             filteredObservationsMap?.mapView?.removeOverlay(selectedObservationAccuracy)

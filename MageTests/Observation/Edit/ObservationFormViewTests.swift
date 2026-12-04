@@ -23,7 +23,7 @@ class ObservationFormViewTests: KIFSpec {
             var controller: UIViewController!
             var window: UIWindow!;
             
-            var observation: Observation!;
+            var observation: ObservationCD!;
             var formView: ObservationFormView!
             var view: UIView!
             var eventForm: Form!

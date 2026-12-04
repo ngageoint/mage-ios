@@ -9,7 +9,7 @@
 #import "Observation+Section.h"
 #import "NSDate+display.h"
 
-@implementation Observation (Section)
+@implementation ObservationCD (Section)
 
 - (NSString *) dateSection {
     return [self.timestamp formattedDisplayDateWithDateStyle:NSDateFormatterLongStyle andTimeStyle:NSDateFormatterNoStyle];

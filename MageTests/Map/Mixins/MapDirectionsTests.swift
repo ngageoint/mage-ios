@@ -136,7 +136,7 @@ class MapDirectionsTests: KIFSpec {
             }
             
             it("get directions to an observation") {
-                let observation = Observation.create(geometry: SFPoint(x: -105, andY: 40.01), accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
+                let observation = ObservationCD.create(geometry: SFPoint(x: -105, andY: 40.01), accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
                 
                 mixin.setupMixin()
                 
@@ -205,7 +205,7 @@ class MapDirectionsTests: KIFSpec {
             }
             
             it("get directions to a remote observation") {
-                let observation = Observation.create(geometry: SFPoint(x: -105, andY: 40.01), accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
+                let observation = ObservationCD.create(geometry: SFPoint(x: -105, andY: 40.01), accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
                 observation.remoteId = "observationabc"
                 
                 mixin.setupMixin()
@@ -275,7 +275,7 @@ class MapDirectionsTests: KIFSpec {
             }
             
             it("get directions to a remote observation update my location") {
-                let observation = Observation.create(geometry: SFPoint(x: -105, andY: 40.01), accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
+                let observation = ObservationCD.create(geometry: SFPoint(x: -105, andY: 40.01), accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
                 observation.remoteId = "observationabc"
                 
                 mixin.setupMixin()

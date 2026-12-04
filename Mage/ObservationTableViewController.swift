@@ -202,7 +202,7 @@ class ObservationTableViewController: UITableViewController {
     @objc func refreshObservations() {
         refreshControl?.beginRefreshing();
 
-        let observationFetchTask = Observation.operationToPullObservations { (_,_) in
+        let observationFetchTask = ObservationCD.operationToPullObservations { (_,_) in
             DispatchQueue.main.async {
                 self.refreshControl?.endRefreshing();
             }
@@ -260,7 +260,7 @@ extension ObservationTableViewController: ObservationEditDelegate {
         removeChildCoordinator(coordinator);
     }
     
-    func editComplete(_ observation: Observation, coordinator: NSObject) {
+    func editComplete(_ observation: ObservationCD, coordinator: NSObject) {
         removeChildCoordinator(coordinator);
     }
 }
@@ -272,7 +272,7 @@ extension ObservationTableViewController: AttachmentViewDelegate {
 }
 
 extension ObservationTableViewController: AttachmentSelectionDelegate {
-    func selectedAttachment(_ attachment: Attachment) {
+    func selectedAttachment(_ attachment: AttachmentCD) {
         if let attachmentDelegate = self.attachmentDelegate {
             attachmentDelegate.selectedAttachment(attachment);
         } else {
@@ -292,7 +292,7 @@ extension ObservationTableViewController: AttachmentSelectionDelegate {
         }
     }
 
-    func selectedNotCachedAttachment(_ attachment: Attachment, completionHandler handler: @escaping ((Bool) -> Void)) {
+    func selectedNotCachedAttachment(_ attachment: AttachmentCD, completionHandler handler: @escaping ((Bool) -> Void)) {
         if let attachmentDelegate = self.attachmentDelegate {
             attachmentDelegate.selectedNotCachedAttachment(attachment, completionHandler: handler);
         } else {
@@ -318,12 +318,12 @@ extension ObservationTableViewController: AttachmentSelectionDelegate {
 }
 
 extension ObservationTableViewController: ObservationActionsDelegate {
-    func viewObservation(_ observation: Observation) {
+    func viewObservation(_ observation: ObservationCD) {
         let ovc = ObservationViewCardCollectionViewController(observation: observation, scheme: self.scheme!);
         self.navigationController?.pushViewController(ovc, animated: true);
     }
     
-    func favoriteObservation(_ observation: Observation, completion: ((Observation?) -> Void)?) {
+    func favoriteObservation(_ observation: ObservationCD, completion: ((ObservationCD?) -> Void)?) {
         observation.toggleFavorite { (_, _) in
             observation.managedObjectContext?.refresh(observation, mergeChanges: false);
             completion?(observation);
@@ -335,7 +335,7 @@ extension ObservationTableViewController: ObservationActionsDelegate {
         MDCSnackbarManager.default.show(MDCSnackbarMessage(text: "Location \(locationString) copied to clipboard"))
     }
     
-    func getDirectionsToObservation(_ observation: Observation, sourceView: UIView?) {
+    func getDirectionsToObservation(_ observation: ObservationCD, sourceView: UIView?) {
         guard let location = observation.location else {
             return;
         }

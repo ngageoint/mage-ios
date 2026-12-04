@@ -14,13 +14,13 @@ import Persistence
 class MockObservationFormReorderDelegate: ObservationFormReorderDelegate {
     var cancelReorderCalled = false;
     var formsReorderedCalled = false;
-    var formsReorderedObservation: Observation?;
+    var formsReorderedObservation: ObservationCD?;
     
     func cancelReorder() {
         cancelReorderCalled = true;
     }
     
-    func formsReordered(observation: Observation) {
+    func formsReordered(observation: ObservationCD) {
         formsReorderedCalled = true;
     }
 }

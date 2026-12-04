@@ -11,14 +11,14 @@ import MaterialComponents.MDCContainerScheme;
 import Persistence
 
 @objc protocol ObservationFormReorderDelegate {
-    func formsReordered(observation: Observation);
+    func formsReordered(observation: ObservationCD);
     func cancelReorder();
 }
 
 class ObservationFormReorder: UITableViewController {
     
     let cellReuseIdentifier = "formCell";
-    let observation: Observation;
+    let observation: ObservationCD;
     let delegate: ObservationFormReorderDelegate;
     var observationForms: [[String: Any]] = [];
     var observationProperties: [String: Any] = [ : ];
@@ -55,7 +55,7 @@ class ObservationFormReorder: UITableViewController {
         fatalError("init(coder:) has not been implemented")
     }
     
-    public init(observation: Observation, delegate: ObservationFormReorderDelegate, containerScheme: MDCContainerScheming?) {
+    public init(observation: ObservationCD, delegate: ObservationFormReorderDelegate, containerScheme: MDCContainerScheming?) {
         self.observation = observation
         self.delegate = delegate;
         self.scheme = containerScheme;

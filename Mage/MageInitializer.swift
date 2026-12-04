@@ -58,7 +58,7 @@ import Persistence
         UserDefaults.standard.removeObject(forKey: "selectedOnlineLayers")
         
         var cleared = [
-            String(describing: Attachment.self): Attachment.mr_truncateAll(in: localContext),
+            String(describing: AttachmentCD.self): AttachmentCD.mr_truncateAll(in: localContext),
             String(describing: Event.self): Event.mr_truncateAll(in: localContext),
             String(describing: Feed.self): Feed.mr_truncateAll(in: localContext),
             String(describing: FeedItem.self): FeedItem.mr_truncateAll(in: localContext),
@@ -66,7 +66,7 @@ import Persistence
             String(describing: FormJson.self): FormJson.mr_truncateAll(in: localContext),
             String(describing: GPSLocation.self): GPSLocation.mr_truncateAll(in: localContext),
             String(describing: Location.self): Location.mr_truncateAll(in: localContext),
-            String(describing: Observation.self): Observation.mr_truncateAll(in: localContext),
+            String(describing: ObservationCD.self): ObservationCD.mr_truncateAll(in: localContext),
             String(describing: ObservationFavorite.self): ObservationFavorite.mr_truncateAll(in: localContext),
             String(describing: ObservationImportant.self): ObservationImportant.mr_truncateAll(in: localContext),
             String(describing: Role.self): Role.mr_truncateAll(in: localContext),

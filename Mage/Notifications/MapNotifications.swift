@@ -22,7 +22,7 @@ struct MapItemsTappedNotification {
 }
 
 struct DirectionsToItemNotification {
-    var observation: Observation?
+    var observation: ObservationCD?
     var user: User?
     var feedItem: FeedItem?
     var location: CLLocation?

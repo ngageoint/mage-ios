@@ -12,9 +12,9 @@
 import Foundation
 import CoreData
 
-public extension Attachment {
-    @nonobjc class func fetchRequest() -> NSFetchRequest<Attachment> {
-        return NSFetchRequest<Attachment>(entityName: "Attachment")
+public extension AttachmentCD {
+    @nonobjc class func fetchRequest() -> NSFetchRequest<AttachmentCD> {
+        return NSFetchRequest<AttachmentCD>(entityName: "Attachment")
     }
     
     @NSManaged var contentType: String?
@@ -30,7 +30,7 @@ public extension Attachment {
     @NSManaged var remotePath: String?
     @NSManaged var size: NSNumber?
     @NSManaged var url: String?
-    @NSManaged var observation: Observation?
+    @NSManaged var observation: ObservationCD?
     @NSManaged var taskIdentifier: NSNumber?
     @NSManaged var markedForDeletion: Bool
     @NSManaged var order: NSNumber?

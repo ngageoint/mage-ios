@@ -102,7 +102,7 @@ import Persistence
     func calloutTapped(_ calloutItem: Any!) {
         if let user = calloutItem as? User {
             delegate?.viewUser?(user);
-        } else if let observation = calloutItem as? Observation {
+        } else if let observation = calloutItem as? ObservationCD {
             delegate?.viewObservation?(observation);
         } else if let feedItem = calloutItem as? FeedItem {
             delegate?.feedItemSelected(feedItem);

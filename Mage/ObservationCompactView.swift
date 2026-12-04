@@ -12,7 +12,7 @@ import Persistence
 class ObservationCompactView: UIView {
     private var constructed = false;
     private var didSetUpConstraints = false;
-    private var observation: Observation?;
+    private var observation: ObservationCD?;
     private weak var actionsDelegate: ObservationActionsDelegate?;
     private var scheme: MDCContainerScheming?;
     private var cornerRadius:CGFloat = 0.0;
@@ -85,7 +85,7 @@ class ObservationCompactView: UIView {
         attachmentSlideshow.applyTheme(withScheme: scheme);
     }
 
-    public func configure(observation: Observation, scheme: MDCContainerScheming?, actionsDelegate: ObservationActionsDelegate?, attachmentSelectionDelegate: AttachmentSelectionDelegate?) {
+    public func configure(observation: ObservationCD, scheme: MDCContainerScheming?, actionsDelegate: ObservationActionsDelegate?, attachmentSelectionDelegate: AttachmentSelectionDelegate?) {
         self.observation = observation;
         self.actionsDelegate = actionsDelegate;
         if (observation.isImportant) {

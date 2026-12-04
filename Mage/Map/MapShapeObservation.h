@@ -23,7 +23,7 @@
  * @param shape       map shape
  * @return map shape observation
  */
-+(MapShapeObservation *) createWithObservation: (Observation *) observation andMapShape: (GPKGMapShape *) shape;
++(MapShapeObservation *) createWithObservation: (ObservationCD *) observation andMapShape: (GPKGMapShape *) shape;
 
 /**
  *  Initializer
@@ -33,7 +33,7 @@
  *
  *  @return new instance
  */
--(instancetype) initWithObservation: (Observation *) observation andMapShape: (GPKGMapShape *) shape;
+-(instancetype) initWithObservation: (ObservationCD *) observation andMapShape: (GPKGMapShape *) shape;
 
 /**
  * Get the shape

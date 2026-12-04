@@ -144,7 +144,7 @@ class FormDefaultsViewController: UIViewController {
             }
         }
         
-        let observation: Observation = Observation(context: managedObjectContext);
+        let observation: ObservationCD = ObservationCD(context: managedObjectContext);
         observation.properties = [ObservationKey.forms.key: [newForm]];
         observationFormView = ObservationFormView(observation: observation, form: newForm, eventForm: eventForm, formIndex: 0, viewController: navController, delegate: formDefaultsCoordinator);
         
@@ -178,7 +178,7 @@ class FormDefaultsViewController: UIViewController {
                 }
             }
         }
-        let observation: Observation = Observation(context: managedObjectContext);
+        let observation: ObservationCD = ObservationCD(context: managedObjectContext);
         observation.properties = [ObservationKey.forms.key: [newForm]];
         observationFormView = ObservationFormView(observation: observation, form: newForm, eventForm: eventForm, formIndex: 0, viewController: navController, delegate: formDefaultsCoordinator, includeAttachmentFields: false);
     }

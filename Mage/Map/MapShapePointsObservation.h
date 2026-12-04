@@ -19,7 +19,7 @@
  *
  *  @return new instance
  */
--(instancetype) initWithObservation: (Observation *) observation andShapePoints: (GPKGMapShapePoints *) shapePoints;
+-(instancetype) initWithObservation: (ObservationCD *) observation andShapePoints: (GPKGMapShapePoints *) shapePoints;
 
 -(GPKGMapShapePoints *) shapePoints;
 

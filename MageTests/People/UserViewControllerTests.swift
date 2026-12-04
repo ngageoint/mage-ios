@@ -98,8 +98,8 @@ class UserViewControllerTests: KIFSpec {
                 let result: XCTWaiter.Result = XCTWaiter.wait(for: [directionsExpectation], timeout: 5.0)
                 XCTAssertEqual(result, .completed)
 
-                let observation: Observation = ((user.observations)?.first)!;
-                let attachment: Attachment = ((observation.attachments)?.first!)! ;
+                let observation: ObservationCD = ((user.observations)?.first)!;
+                let attachment: AttachmentCD = ((observation.attachments)?.first!)! ;
                 TestHelpers.printAllAccessibilityLabelsInWindows()
                 tester().waitForView(withAccessibilityLabel: "attachment \(attachment.name ?? "") loaded")
                 tester().tapView(withAccessibilityLabel: "attachment \(attachment.name ?? "") loaded");

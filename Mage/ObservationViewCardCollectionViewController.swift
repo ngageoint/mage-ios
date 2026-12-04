@@ -17,7 +17,7 @@ class ObservationViewCardCollectionViewController: UIViewController {
     
     var didSetupConstraints = false;
     
-    weak var observation: Observation?;
+    weak var observation: ObservationCD?;
     var observationForms: [[String: Any]] = [];
     var cards: [ExpandableCard] = [];
     var attachmentViewCoordinator: AttachmentViewCoordinator?;
@@ -117,7 +117,7 @@ class ObservationViewCardCollectionViewController: UIViewController {
         super.init(nibName: nil, bundle: nil);
     }
     
-    convenience public init(observation: Observation, scheme: MDCContainerScheming?) {
+    convenience public init(observation: ObservationCD, scheme: MDCContainerScheming?) {
         self.init(frame: CGRect.zero);
         self.observation = observation;
         self.scheme = scheme;
@@ -249,13 +249,13 @@ class ObservationViewCardCollectionViewController: UIViewController {
         var formSecondaryValue: String? = nil;
         if let primaryField = eventForm?.primaryFeedField, let primaryFieldName = primaryField[FieldKey.name.key] as? String {
             if let obsfield = observationForm[primaryFieldName] {
-                formPrimaryValue = Observation.fieldValueText(value: obsfield, field: primaryField)
+                formPrimaryValue = ObservationCD.fieldValueText(value: obsfield, field: primaryField)
             }
         }
         
         if let secondaryField = eventForm?.secondaryFeedField, let secondaryFieldName = secondaryField[FieldKey.name.key] as? String {
             if let obsfield = observationForm[secondaryFieldName] {
-                formSecondaryValue = Observation.fieldValueText(value: obsfield, field: secondaryField)
+                formSecondaryValue = ObservationCD.fieldValueText(value: obsfield, field: secondaryField)
             }
         }
         
@@ -300,7 +300,7 @@ class ObservationViewCardCollectionViewController: UIViewController {
 }
 
 extension ObservationViewCardCollectionViewController: AttachmentSelectionDelegate {
-    func selectedAttachment(_ attachment: Attachment) {
+    func selectedAttachment(_ attachment: AttachmentCD) {
         if (attachment.url == nil && !attachment.hasLocalFile) {
             return;
         }
@@ -319,7 +319,7 @@ extension ObservationViewCardCollectionViewController: AttachmentSelectionDelega
         attachmentViewCoordinator?.start();
     }
     
-    func selectedNotCachedAttachment(_ attachment: Attachment, completionHandler handler: @escaping ((Bool) -> Void)) {
+    func selectedNotCachedAttachment(_ attachment: AttachmentCD, completionHandler handler: @escaping ((Bool) -> Void)) {
         if (attachment.url == nil) {
             return;
         }
@@ -338,7 +338,7 @@ extension ObservationViewCardCollectionViewController: AttachmentViewDelegate {
 }
 
 extension ObservationViewCardCollectionViewController: ObservationPushDelegate {
-    func didPush(observation: Observation, success: Bool, error: Error?) {
+    func didPush(observation: ObservationCD, success: Bool, error: Error?) {
         if (observation.objectID != self.observation?.objectID) {
             return;
         }
@@ -353,14 +353,14 @@ extension ObservationViewCardCollectionViewController: ObservationPushDelegate {
 
 extension ObservationViewCardCollectionViewController: ObservationActionsDelegate {
     
-    func moreActionsTapped(_ observation: Observation) {
+    func moreActionsTapped(_ observation: ObservationCD) {
         let actionsSheet: ObservationActionsSheetController = ObservationActionsSheetController(observation: observation, delegate: self);
         actionsSheet.applyTheme(withContainerScheme: scheme);
         bottomSheet = MDCBottomSheetController(contentViewController: actionsSheet);
         self.navigationController?.present(bottomSheet!, animated: true, completion: nil);
     }
     
-    func showFavorites(_ observation: Observation) {
+    func showFavorites(_ observation: ObservationCD) {
         var userIds: [String] = [];
         if let favorites = observation.favorites {
             for favorite in favorites {
@@ -376,7 +376,7 @@ extension ObservationViewCardCollectionViewController: ObservationActionsDelegat
         }
     }
     
-    func favoriteObservation(_ observation: Observation, completion: ((Observation?) -> Void)?) {
+    func favoriteObservation(_ observation: ObservationCD, completion: ((ObservationCD?) -> Void)?) {
         observation.toggleFavorite() { success, error in
             observation.managedObjectContext?.refresh(observation, mergeChanges: false);
             self.headerCard?.populate(observation: observation);
@@ -389,14 +389,14 @@ extension ObservationViewCardCollectionViewController: ObservationActionsDelegat
     }
     
     
-    func getDirectionsToObservation(_ observation: Observation, sourceView: UIView? = nil) {
+    func getDirectionsToObservation(_ observation: ObservationCD, sourceView: UIView? = nil) {
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
             let notification = DirectionsToItemNotification(observation: observation, user: nil, feedItem: nil, sourceView: sourceView)
             NotificationCenter.default.post(name: .DirectionsToItem, object: notification)
         }
     }
     
-    func makeImportant(_ observation: Observation, reason: String) {
+    func makeImportant(_ observation: ObservationCD, reason: String) {
         observation.flagImportant(description: reason) { success, error in
             // update the view
             observation.managedObjectContext?.refresh(observation, mergeChanges: true);
@@ -404,7 +404,7 @@ extension ObservationViewCardCollectionViewController: ObservationActionsDelegat
         }
     }
     
-    func removeImportant(_ observation: Observation) {
+    func removeImportant(_ observation: ObservationCD) {
         observation.removeImportant() { success, error in
             // update the view
             observation.managedObjectContext?.refresh(observation, mergeChanges: false);
@@ -412,19 +412,19 @@ extension ObservationViewCardCollectionViewController: ObservationActionsDelegat
         }
     }
     
-    func editObservation(_ observation: Observation) {
+    func editObservation(_ observation: ObservationCD) {
         bottomSheet?.dismiss(animated: true, completion: nil);
         startObservationEditCoordinator()
     }
     
-    func reorderForms(_ observation: Observation) {
+    func reorderForms(_ observation: ObservationCD) {
         bottomSheet?.dismiss(animated: true, completion: nil);
         observationEditCoordinator = ObservationEditCoordinator(rootViewController: self.navigationController, delegate: self, observation: self.observation!);
         observationEditCoordinator?.applyTheme(withContainerScheme: self.scheme);
         observationEditCoordinator?.startFormReorder();
     }
     
-    func deleteObservation(_ observation: Observation) {
+    func deleteObservation(_ observation: ObservationCD) {
         bottomSheet?.dismiss(animated: true, completion: nil);
         ObservationActionHandler.deleteObservation(observation: observation, viewController: self) { (success, error) in
             self.navigationController?.popViewController(animated: true);
@@ -447,7 +447,7 @@ extension ObservationViewCardCollectionViewController: ObservationEditDelegate {
         observationEditCoordinator = nil;
     }
     
-    func editComplete(_ observation: Observation, coordinator: NSObject) {
+    func editComplete(_ observation: ObservationCD, coordinator: NSObject) {
         observationEditCoordinator = nil;
         guard let observation = self.observation else {
             return;

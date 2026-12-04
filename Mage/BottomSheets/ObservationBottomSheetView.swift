@@ -12,7 +12,7 @@ import Persistence
 class ObservationBottomSheetView: BottomSheetView {
     
     private var didSetUpConstraints = false;
-    private var observation: Observation?;
+    private var observation: ObservationCD?;
     private var actionsDelegate: ObservationActionsDelegate?;
     private var attachmentSelectionDelegate: AttachmentSelectionDelegate?;
     var scheme: MDCContainerScheming?;
@@ -57,7 +57,7 @@ class ObservationBottomSheetView: BottomSheetView {
         fatalError("This class does not support NSCoding")
     }
     
-    init(observation: Observation, actionsDelegate: ObservationActionsDelegate? = nil, scheme: MDCContainerScheming?) {
+    init(observation: ObservationCD, actionsDelegate: ObservationActionsDelegate? = nil, scheme: MDCContainerScheming?) {
         self.actionsDelegate = actionsDelegate;
         self.observation = observation;
         self.scheme = scheme;

@@ -108,7 +108,7 @@ class AttachmentSlideShow: UIView {
         }
     }
     
-    func getAttachmentUrl(attachment: Attachment) -> URL {
+    func getAttachmentUrl(attachment: AttachmentCD) -> URL {
         if (attachment.localPath != nil && FileManager.default.fileExists(atPath: attachment.localPath!)) {
             return URL(fileURLWithPath: attachment.localPath!);
         } else {
@@ -116,7 +116,7 @@ class AttachmentSlideShow: UIView {
         }
     }
     
-    func getAttachmentUrl(size: Int, attachment: Attachment) -> URL {
+    func getAttachmentUrl(size: Int, attachment: AttachmentCD) -> URL {
         if (attachment.localPath != nil && FileManager.default.fileExists(atPath: attachment.localPath!)) {
             return URL(fileURLWithPath: attachment.localPath!);
         } else {
@@ -164,7 +164,7 @@ class AttachmentSlideShow: UIView {
         }
     }
     
-    func populate(observation: Observation, attachmentSelectionDelegate: AttachmentSelectionDelegate?) {
+    func populate(observation: ObservationCD, attachmentSelectionDelegate: AttachmentSelectionDelegate?) {
         self.attachmentSelectionDelegate = attachmentSelectionDelegate;
         
         guard let orderedAttachments = observation.orderedAttachments?.filter({ !$0.markedForDeletion }) else {

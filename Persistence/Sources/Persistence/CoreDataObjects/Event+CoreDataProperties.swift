@@ -29,13 +29,13 @@ public extension Event {
 
 public extension Event {
     
-    var unsyncedObservations: [Observation] {
+    var unsyncedObservations: [ObservationCD] {
         guard let id = self.remoteId else {
             return []
         }
 
         let predicate = NSPredicate(format: "error != nil && eventId == %@", id)
-        let fetchRequest: NSFetchRequest<Observation> = Observation.fetchRequest()
+        let fetchRequest: NSFetchRequest<ObservationCD> = ObservationCD.fetchRequest()
         fetchRequest.predicate = predicate
         do {
             if let list = try self.managedObjectContext?.fetch(fetchRequest) {

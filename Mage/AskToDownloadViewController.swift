@@ -16,7 +16,7 @@ import Persistence
 
 @objc class AskToDownloadViewController: UIViewController {
     var didSetupConstraints: Bool = false;
-    var attachment: Attachment!
+    var attachment: AttachmentCD!
     var delegate: AskToDownloadDelegate?
     var url: URL?
     var scheme: MDCContainerScheming?;
@@ -54,7 +54,7 @@ import Persistence
         return viewButton;
     }()
     
-    @objc public convenience init(attachment: Attachment, delegate: AskToDownloadDelegate?) {
+    @objc public convenience init(attachment: AttachmentCD, delegate: AskToDownloadDelegate?) {
         self.init(nibName: nil, bundle: nil);
         self.attachment = attachment;
         self.delegate = delegate;

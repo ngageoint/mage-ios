@@ -114,13 +114,13 @@ class ObservationFormTableViewCell: UITableViewCell {
         var formSecondaryValue: String? = nil;
         if let primaryField = eventForm.primaryFeedField, let primaryFieldName = primaryField[FieldKey.name.key] as? String {
             if let obsfield = observationForm[primaryFieldName] {
-                formPrimaryValue = Observation.fieldValueText(value: obsfield, field: primaryField)
+                formPrimaryValue = ObservationCD.fieldValueText(value: obsfield, field: primaryField)
             }
         }
         
         if let secondaryField = eventForm.secondaryFeedField, let secondaryFieldName = secondaryField[FieldKey.name.key] as? String {
             if let obsfield = observationForm[secondaryFieldName] {
-                formSecondaryValue = Observation.fieldValueText(value: obsfield, field: secondaryField)
+                formSecondaryValue = ObservationCD.fieldValueText(value: obsfield, field: secondaryField)
             }
         }
         

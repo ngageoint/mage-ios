@@ -17,6 +17,6 @@ public extension ObservationFavorite {
     @NSManaged var dirty: Bool
     @NSManaged var userId: String?
     @NSManaged var favorite: Bool
-    @NSManaged var observation: Observation?
+    @NSManaged var observation: ObservationCD?
     
 }

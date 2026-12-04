@@ -11,17 +11,17 @@ import Foundation
 import Persistence
 
 public protocol AttachmentSelectionDelegate: AnyObject {
-    func selectedAttachment(_ attachment: Attachment)
+    func selectedAttachment(_ attachment: AttachmentCD)
 
     func selectedUnsentAttachment(_ unsentAttachment: [AnyHashable: Any])
 
     func selectedNotCachedAttachment(
-        _ attachment: Attachment,
+        _ attachment: AttachmentCD,
         completionHandler: @escaping (Bool) -> Void
     )
 
     func attachmentFabTapped(
-        _ attachment: Attachment,
+        _ attachment: AttachmentCD,
         completionHandler: @escaping (Bool) -> Void
     )
 
@@ -33,7 +33,7 @@ public protocol AttachmentSelectionDelegate: AnyObject {
 
 public extension AttachmentSelectionDelegate {
     func attachmentFabTapped(
-        _ attachment: Attachment,
+        _ attachment: AttachmentCD,
         completionHandler: @escaping (Bool) -> Void
     ) { }
 

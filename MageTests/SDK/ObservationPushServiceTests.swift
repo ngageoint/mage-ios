@@ -24,10 +24,10 @@ class ObservationPushServiceTests: KIFSpec {
                 var cleared = false;
                 while (!cleared) {
                     let clearMap = TestHelpers.clearAndSetUpStack()
-                    cleared = (clearMap[String(describing: Observation.self)] ?? false) && (clearMap[String(describing: ObservationImportant.self)] ?? false) && (clearMap[String(describing: User.self)] ?? false)
+                    cleared = (clearMap[String(describing: ObservationCD.self)] ?? false) && (clearMap[String(describing: ObservationImportant.self)] ?? false) && (clearMap[String(describing: User.self)] ?? false)
                     
                     if (!cleared) {
-                        cleared = Observation.mr_findAll(in: NSManagedObjectContext.mr_default())?.count == 0 && ObservationImportant.mr_findAll(in: NSManagedObjectContext.mr_default())?.count == 0 && User.mr_findAll(in: NSManagedObjectContext.mr_default())?.count == 0
+                        cleared = ObservationCD.mr_findAll(in: NSManagedObjectContext.mr_default())?.count == 0 && ObservationImportant.mr_findAll(in: NSManagedObjectContext.mr_default())?.count == 0 && User.mr_findAll(in: NSManagedObjectContext.mr_default())?.count == 0
                     }
                     
                     if (!cleared) {
@@ -36,9 +36,9 @@ class ObservationPushServiceTests: KIFSpec {
                     
                 }
                 
-                expect(Observation.mr_findAll(in: NSManagedObjectContext.mr_default())?.count).toEventually(equal(0), timeout: DispatchTimeInterval.seconds(2), pollInterval: DispatchTimeInterval.milliseconds(200), description: "Observations still exist in default");
+                expect(ObservationCD.mr_findAll(in: NSManagedObjectContext.mr_default())?.count).toEventually(equal(0), timeout: DispatchTimeInterval.seconds(2), pollInterval: DispatchTimeInterval.milliseconds(200), description: "Observations still exist in default");
                 
-                expect(Observation.mr_findAll(in: NSManagedObjectContext.mr_rootSaving())?.count).toEventually(equal(0), timeout: DispatchTimeInterval.seconds(10), pollInterval: DispatchTimeInterval.milliseconds(200), description: "Observations still exist in root");
+                expect(ObservationCD.mr_findAll(in: NSManagedObjectContext.mr_rootSaving())?.count).toEventually(equal(0), timeout: DispatchTimeInterval.seconds(10), pollInterval: DispatchTimeInterval.milliseconds(200), description: "Observations still exist in root");
                 
                 UserDefaults.standard.baseServerUrl = "https://magetest";
                 UserDefaults.standard.serverMajorVersion = 6;
@@ -134,7 +134,7 @@ class ObservationPushServiceTests: KIFSpec {
                 MageCoreDataFixtures.addObservationToCurrentEvent(observationJson: baseObservationJson)
                 
                 MagicalRecord.save(blockAndWait: { (localContext: NSManagedObjectContext) in
-                    guard let observation: Observation = Observation.mr_findFirst(in: localContext) else {
+                    guard let observation: ObservationCD = ObservationCD.mr_findFirst(in: localContext) else {
                         Nimble.fail()
                         return;
                     }
@@ -144,7 +144,7 @@ class ObservationPushServiceTests: KIFSpec {
                 expect(idStubCalled).toEventually(beTrue());
                 expect(createStubCalled).toEventually(beTrue());
                 
-                expect(Attachment.mr_findAll()?.count).toEventually(equal(1))
+                expect(AttachmentCD.mr_findAll()?.count).toEventually(equal(1))
                 expect(ObservationPushService.singleton.isPushingObservations()).toEventually(beFalse(), timeout: DispatchTimeInterval.seconds(10), pollInterval: DispatchTimeInterval.seconds(1), description: "Observation Push Service is still pushing");
             }
             
@@ -210,7 +210,7 @@ class ObservationPushServiceTests: KIFSpec {
                 MageCoreDataFixtures.addObservationToCurrentEvent(observationJson: observationJson)
                 
                 MagicalRecord.save(blockAndWait: { (localContext: NSManagedObjectContext) in
-                    guard let observation: Observation = Observation.mr_findFirst(in: localContext) else {
+                    guard let observation: ObservationCD = ObservationCD.mr_findFirst(in: localContext) else {
                         Nimble.fail()
                         return;
                     }
@@ -257,7 +257,7 @@ class ObservationPushServiceTests: KIFSpec {
                 MageCoreDataFixtures.addObservationToCurrentEvent(observationJson: observationJson)
                 
                 MagicalRecord.save(blockAndWait: { (localContext: NSManagedObjectContext) in
-                    guard let observation: Observation = Observation.mr_findFirst(in: localContext) else {
+                    guard let observation: ObservationCD = ObservationCD.mr_findFirst(in: localContext) else {
                         Nimble.fail()
                         return;
                     }
@@ -265,7 +265,7 @@ class ObservationPushServiceTests: KIFSpec {
                 });
                 
                 expect(ObservationPushService.singleton.isPushingObservations()).toEventually(beFalse(), timeout: DispatchTimeInterval.seconds(10), pollInterval: DispatchTimeInterval.seconds(1), description: "Observation Push Service is still pushing");
-                expect(Observation.mr_findFirst()?.dirty).toEventually(beTrue());
+                expect(ObservationCD.mr_findFirst()?.dirty).toEventually(beTrue());
             }
             
             it("should create an observation and call delegates upon server failure") {
@@ -311,7 +311,7 @@ class ObservationPushServiceTests: KIFSpec {
                 MageCoreDataFixtures.addObservationToCurrentEvent(observationJson: observationJson)
                 
                 MagicalRecord.save(blockAndWait: { (localContext: NSManagedObjectContext) in
-                    guard let observation: Observation = Observation.mr_findFirst(in: localContext) else {
+                    guard let observation: ObservationCD = ObservationCD.mr_findFirst(in: localContext) else {
                         Nimble.fail()
                         return;
                     }
@@ -372,7 +372,7 @@ class ObservationPushServiceTests: KIFSpec {
                 MageCoreDataFixtures.addObservationToCurrentEvent(observationJson: observationJson)
                 
                 MagicalRecord.save(blockAndWait: { (localContext: NSManagedObjectContext) in
-                    guard let observation: Observation = Observation.mr_findFirst(in: localContext) else {
+                    guard let observation: ObservationCD = ObservationCD.mr_findFirst(in: localContext) else {
                         Nimble.fail()
                         return;
                     }
@@ -414,7 +414,7 @@ class ObservationPushServiceTests: KIFSpec {
                 observationJson["state"] = [
                     "name": "active"
                 ]
-                guard let observation: Observation = MageCoreDataFixtures.addObservationToCurrentEvent(observationJson: observationJson) else {
+                guard let observation: ObservationCD = MageCoreDataFixtures.addObservationToCurrentEvent(observationJson: observationJson) else {
                     Nimble.fail()
                     return;
                 }
@@ -443,7 +443,7 @@ class ObservationPushServiceTests: KIFSpec {
                 observationJson["state"] = [
                     "name": "active"
                 ]
-                guard let observation: Observation = MageCoreDataFixtures.addObservationToCurrentEvent(observationJson: observationJson) else {
+                guard let observation: ObservationCD = MageCoreDataFixtures.addObservationToCurrentEvent(observationJson: observationJson) else {
                     Nimble.fail()
                     return;
                 }
@@ -459,9 +459,9 @@ class ObservationPushServiceTests: KIFSpec {
                 expect(ObservationFavorite.mr_findFirst()?.favorite).toEventually(beTrue());
                 expect(ObservationPushService.singleton.isPushingFavorites()).toEventually(beFalse(), timeout: DispatchTimeInterval.seconds(10), pollInterval: DispatchTimeInterval.seconds(1), description: "Observation Push Service is still pushing");
                 
-                expect(Observation.mr_findFirst()?.favoritesMap).toEventuallyNot(beEmpty());
+                expect(ObservationCD.mr_findFirst()?.favoritesMap).toEventuallyNot(beEmpty());
                 var toggleFavoriteAgainCalled = false;
-                Observation.mr_findFirst()?.toggleFavorite(completion: { success, error in
+                ObservationCD.mr_findFirst()?.toggleFavorite(completion: { success, error in
                     toggleFavoriteAgainCalled = true;
                 })
                 
@@ -483,7 +483,7 @@ class ObservationPushServiceTests: KIFSpec {
                 observationJson["state"] = [
                     "name": "active"
                 ]
-                guard let observation: Observation = MageCoreDataFixtures.addObservationToCurrentEvent(observationJson: observationJson) else {
+                guard let observation: ObservationCD = MageCoreDataFixtures.addObservationToCurrentEvent(observationJson: observationJson) else {
                     Nimble.fail()
                     return;
                 }
@@ -520,7 +520,7 @@ class ObservationPushServiceTests: KIFSpec {
                 observationJson["state"] = [
                     "name": "active"
                 ]
-                guard let observation: Observation = MageCoreDataFixtures.addObservationToCurrentEvent(observationJson: observationJson) else {
+                guard let observation: ObservationCD = MageCoreDataFixtures.addObservationToCurrentEvent(observationJson: observationJson) else {
                     Nimble.fail()
                     return;
                 }
@@ -560,7 +560,7 @@ class ObservationPushServiceTests: KIFSpec {
                 observationJson["state"] = [
                     "name": "active"
                 ]
-                guard let observation: Observation = MageCoreDataFixtures.addObservationToCurrentEvent(observationJson: observationJson) else {
+                guard let observation: ObservationCD = MageCoreDataFixtures.addObservationToCurrentEvent(observationJson: observationJson) else {
                     Nimble.fail()
                     return;
                 }
@@ -572,7 +572,7 @@ class ObservationPushServiceTests: KIFSpec {
                 localObservation.flagImportant(description: "new important", completion: nil)
                 
                 expect(stubCalled).toEventually(beTrue());
-                expect(Observation.mr_findFirst()!.isImportant).toEventually(beTrue(), timeout: DispatchTimeInterval.seconds(2), pollInterval: DispatchTimeInterval.milliseconds(200), description: "Did not find observation");
+                expect(ObservationCD.mr_findFirst()!.isImportant).toEventually(beTrue(), timeout: DispatchTimeInterval.seconds(2), pollInterval: DispatchTimeInterval.milliseconds(200), description: "Did not find observation");
                 expect(ObservationPushService.singleton.isPushingImportant()).toEventually(beFalse(), timeout: DispatchTimeInterval.seconds(10), pollInterval: DispatchTimeInterval.seconds(1), description: "Observation Push Service is still pushing");
                 expect(ObservationImportant.mr_findFirst()?.dirty).toEventually(beFalse());
                 expect(ObservationImportant.mr_findFirst()?.important).toEventually(beTrue());
@@ -590,7 +590,7 @@ class ObservationPushServiceTests: KIFSpec {
                 observationJson["state"] = [
                     "name": "active"
                 ]
-                guard let observation: Observation = MageCoreDataFixtures.addObservationToCurrentEvent(observationJson: observationJson) else {
+                guard let observation: ObservationCD = MageCoreDataFixtures.addObservationToCurrentEvent(observationJson: observationJson) else {
                     Nimble.fail()
                     return;
                 }
@@ -601,7 +601,7 @@ class ObservationPushServiceTests: KIFSpec {
                 expect(localObservation.isImportant).to(beFalse());
                 localObservation.flagImportant(description: "new important", completion: nil)
                 
-                expect(Observation.mr_findFirst()!.isImportant).toEventually(beTrue(), timeout: DispatchTimeInterval.seconds(2), pollInterval: DispatchTimeInterval.milliseconds(200), description: "Did not find observation");
+                expect(ObservationCD.mr_findFirst()!.isImportant).toEventually(beTrue(), timeout: DispatchTimeInterval.seconds(2), pollInterval: DispatchTimeInterval.milliseconds(200), description: "Did not find observation");
                 expect(ObservationPushService.singleton.isPushingImportant()).toEventually(beFalse(), timeout: DispatchTimeInterval.seconds(10), pollInterval: DispatchTimeInterval.seconds(1), description: "Observation Push Service is still pushing");
                 expect(ObservationImportant.mr_findFirst()?.dirty).toEventually(beTrue());
                 expect(ObservationImportant.mr_findFirst()?.important).toEventually(beTrue());
@@ -628,7 +628,7 @@ class ObservationPushServiceTests: KIFSpec {
                 observationJson["state"] = [
                     "name": "active"
                 ]
-                guard let observation: Observation = MageCoreDataFixtures.addObservationToCurrentEvent(observationJson: observationJson) else {
+                guard let observation: ObservationCD = MageCoreDataFixtures.addObservationToCurrentEvent(observationJson: observationJson) else {
                     Nimble.fail()
                     return;
                 }
@@ -640,7 +640,7 @@ class ObservationPushServiceTests: KIFSpec {
                 localObservation.flagImportant(description: "new important", completion: nil)
                 
                 expect(stubCalled).toEventually(beTrue());
-                expect(Observation.mr_findFirst()!.isImportant).toEventually(beTrue(), timeout: DispatchTimeInterval.seconds(2), pollInterval: DispatchTimeInterval.milliseconds(200), description: "Did not find observation");
+                expect(ObservationCD.mr_findFirst()!.isImportant).toEventually(beTrue(), timeout: DispatchTimeInterval.seconds(2), pollInterval: DispatchTimeInterval.milliseconds(200), description: "Did not find observation");
                 expect(ObservationPushService.singleton.isPushingImportant()).toEventually(beFalse(), timeout: DispatchTimeInterval.seconds(10), pollInterval: DispatchTimeInterval.seconds(1), description: "Observation Push Service is still pushing");
                 expect(ObservationImportant.mr_findFirst()?.dirty).toEventually(beTrue());
                 expect(ObservationImportant.mr_findFirst()?.important).toEventually(beTrue());
@@ -668,7 +668,7 @@ class ObservationPushServiceTests: KIFSpec {
                 observationJson["state"] = [
                     "name": "active"
                 ]
-                guard let observation: Observation = MageCoreDataFixtures.addObservationToCurrentEvent(observationJson: observationJson) else {
+                guard let observation: ObservationCD = MageCoreDataFixtures.addObservationToCurrentEvent(observationJson: observationJson) else {
                     Nimble.fail()
                     return;
                 }
@@ -680,7 +680,7 @@ class ObservationPushServiceTests: KIFSpec {
                 localObservation.flagImportant(description: "new important", completion: nil)
                 
                 expect(stubCalled).toEventually(beTrue());
-                expect(Observation.mr_findFirst()!.isImportant).toEventually(beTrue(), timeout: DispatchTimeInterval.seconds(2), pollInterval: DispatchTimeInterval.milliseconds(200), description: "Did not find observation");
+                expect(ObservationCD.mr_findFirst()!.isImportant).toEventually(beTrue(), timeout: DispatchTimeInterval.seconds(2), pollInterval: DispatchTimeInterval.milliseconds(200), description: "Did not find observation");
                 expect(ObservationPushService.singleton.isPushingImportant()).toEventually(beFalse(), timeout: DispatchTimeInterval.seconds(10), pollInterval: DispatchTimeInterval.seconds(1), description: "Observation Push Service is still pushing");
                 expect(ObservationImportant.mr_findFirst()?.dirty).toEventually(beTrue());
                 expect(ObservationImportant.mr_findFirst()?.important).toEventually(beTrue());

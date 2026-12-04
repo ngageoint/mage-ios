@@ -28,9 +28,9 @@ enum State: Int, CustomStringConvertible {
 
 import Persistence
 
-extension Observation: Navigable {
+extension ObservationCD: Navigable {
     
-    var orderedAttachments: [Attachment]? {
+    var orderedAttachments: [AttachmentCD]? {
         get {
             var observationForms: [[String: Any]] = []
             if let properties = self.properties as? [String: Any] {
@@ -109,8 +109,8 @@ extension Observation: Navigable {
         return MKCoordinateRegion(center: CLLocationCoordinate2D(latitude: 0, longitude: 0), latitudinalMeters: 50000, longitudinalMeters: 50000)
     }
     
-    static func fetchedResultsController(_ observation: Observation, delegate: NSFetchedResultsControllerDelegate) -> NSFetchedResultsController<Observation>? {
-        let fetchRequest = Observation.fetchRequest()
+    static func fetchedResultsController(_ observation: ObservationCD, delegate: NSFetchedResultsControllerDelegate) -> NSFetchedResultsController<ObservationCD>? {
+        let fetchRequest = ObservationCD.fetchRequest()
 
         if let remoteId = observation.remoteId {
             fetchRequest.predicate = NSPredicate(format: "remoteId = %@", remoteId)
@@ -133,11 +133,11 @@ extension Observation: Navigable {
     }
     
     @objc public static func operationToPullInitialObservations(success: ((URLSessionDataTask,Any?) -> Void)?, failure: ((URLSessionDataTask?, Error) -> Void)?) -> URLSessionDataTask? {
-        return Observation.operationToPullObservations(initial: true, success: success, failure: failure);
+        return ObservationCD.operationToPullObservations(initial: true, success: success, failure: failure);
     }
     
     @objc public static func operationToPullObservations(success: ((URLSessionDataTask,Any?) -> Void)?, failure: ((URLSessionDataTask?, Error) -> Void)?) -> URLSessionDataTask? {
-        return Observation.operationToPullObservations(initial: false, success: success, failure: failure);
+        return ObservationCD.operationToPullObservations(initial: false, success: success, failure: failure);
     }
     
     static func operationToPullObservations(initial: Bool, success: ((URLSessionDataTask,Any?) -> Void)?, failure: ((URLSessionDataTask?, Error) -> Void)?) -> URLSessionDataTask? {
@@ -152,7 +152,7 @@ extension Observation: Navigable {
             "sort" : "lastModified+DESC"
         ]
         
-        if let lastObservationDate = Observation.fetchLastObservationDate(context: NSManagedObjectContext.mr_default()) {
+        if let lastObservationDate = ObservationCD.fetchLastObservationDate(context: NSManagedObjectContext.mr_default()) {
             parameters["startDate"] = ISO8601DateFormatter.string(from: lastObservationDate, timeZone: TimeZone(secondsFromGMT: 0)!, formatOptions: [.withDashSeparatorInDate, .withFullDate, .withFractionalSeconds, .withTime, .withColonSeparatorInTime, .withTimeZone])
         }
         
@@ -182,7 +182,7 @@ extension Observation: Navigable {
                 
                 var chunks = features.chunked(into: 250);
                 var newObservationCount = 0;
-                var observationToNotifyAbout: Observation?;
+                var observationToNotifyAbout: ObservationCD?;
                 var eventFormDictionary: [NSNumber: [[String: AnyHashable]]] = [:]
                 if let event = Event.getEvent(eventId: currentEventId, context: localContext), let eventForms = event.forms {
                     for eventForm in eventForms {
@@ -203,7 +203,7 @@ extension Observation: Navigable {
                         NSLog("TIMING creating \(features.count) observations for chunk \(chunks.count)")
 
                         for observation in features {
-                            if let newObservation = Observation.create(feature: observation, eventForms: eventFormDictionary, context: localContext) {
+                            if let newObservation = ObservationCD.create(feature: observation, eventForms: eventFormDictionary, context: localContext) {
                                 newObservationCount = newObservationCount + 1;
                                 if (!initial) {
                                     observationToNotifyAbout = newObservation;
@@ -261,16 +261,16 @@ extension Observation: Navigable {
         return task;
     }
     
-    @objc public static func operationToPushObservation(observation: Observation, success: ((URLSessionDataTask,Any?) -> Void)?, failure: ((URLSessionDataTask?, Error?) -> Void)?) -> URLSessionDataTask? {
+    @objc public static func operationToPushObservation(observation: ObservationCD, success: ((URLSessionDataTask,Any?) -> Void)?, failure: ((URLSessionDataTask?, Error?) -> Void)?) -> URLSessionDataTask? {
         let archived = (observation.state?.intValue ?? 0) == State.Archive.rawValue
         if observation.remoteId != nil {
             if (archived) {
-                return Observation.operationToDelete(observation: observation, success: success, failure: failure);
+                return ObservationCD.operationToDelete(observation: observation, success: success, failure: failure);
             } else {
-                return Observation.operationToUpdate(observation: observation, success: success, failure: failure);
+                return ObservationCD.operationToUpdate(observation: observation, success: success, failure: failure);
             }
         } else {
-            return Observation.operationToCreate(observation: observation, success: success, failure: failure);
+            return ObservationCD.operationToCreate(observation: observation, success: success, failure: failure);
         }
     }
     
@@ -309,7 +309,7 @@ extension Observation: Navigable {
         }
     }
     
-    static func operationToDelete(observation: Observation, success: ((URLSessionDataTask,Any?) -> Void)?, failure: ((URLSessionDataTask?, Error?) -> Void)?) -> URLSessionDataTask? {
+    static func operationToDelete(observation: ObservationCD, success: ((URLSessionDataTask,Any?) -> Void)?, failure: ((URLSessionDataTask?, Error?) -> Void)?) -> URLSessionDataTask? {
         NSLog("Trying to delete observation \(observation.url ?? "no url")");
         let deleteMethod = MAGERoutes.observation().deleteRoute(observation);
         
@@ -350,7 +350,7 @@ extension Observation: Navigable {
         });
     }
     
-    static func operationToUpdate(observation: Observation, success: ((URLSessionDataTask,Any?) -> Void)?, failure: ((URLSessionDataTask?, Error) -> Void)?) -> URLSessionDataTask? {
+    static func operationToUpdate(observation: ObservationCD, success: ((URLSessionDataTask,Any?) -> Void)?, failure: ((URLSessionDataTask?, Error) -> Void)?) -> URLSessionDataTask? {
         NSLog("Trying to update observation \(observation.url ?? "unknown url")")
         let manager = MageSessionManager.shared();
         guard let context = observation.managedObjectContext, let event = Event.getCurrentEvent(context:context) else {
@@ -374,7 +374,7 @@ extension Observation: Navigable {
         return nil;
     }
     
-    static func operationToCreate(observation: Observation, success: ((URLSessionDataTask,Any?) -> Void)?, failure: ((URLSessionDataTask?, Error) -> Void)?) -> URLSessionDataTask? {
+    static func operationToCreate(observation: ObservationCD, success: ((URLSessionDataTask,Any?) -> Void)?, failure: ((URLSessionDataTask?, Error) -> Void)?) -> URLSessionDataTask? {
         let create = MAGERoutes.observation().createId(observation);
         NSLog("Trying to create observation %@", create.route);
         let manager = MageSessionManager.shared();
@@ -446,17 +446,17 @@ extension Observation: Navigable {
         
         var jsonProperties : [AnyHashable : Any] = self.properties ?? [:]
         
-        var attachmentsToDelete : [String: [String : [Attachment]]] = [:]
+        var attachmentsToDelete : [String: [String : [AttachmentCD]]] = [:]
         if (!MageServer.isServerVersion5) {
             // check for attachments marked for deletion and be sure to add them to the form properties
             if let attachments = attachments {
                 for case let attachment in attachments where attachment.markedForDeletion {
-                    var attachmentsPerForm: [String : [Attachment]] = [:]
+                    var attachmentsPerForm: [String : [AttachmentCD]] = [:]
                     if let observationFormId = attachment.observationFormId, let currentAttachmentsPerForm = attachmentsToDelete[observationFormId] {
                         attachmentsPerForm = currentAttachmentsPerForm;
                     }
                     
-                    var attachmentsInField: [Attachment] = [];
+                    var attachmentsInField: [AttachmentCD] = [];
                     if let fieldName = attachment.fieldName, let currentAttachmentsInField = attachmentsPerForm[fieldName] {
                         attachmentsInField = currentAttachmentsInField;
                     }
@@ -531,19 +531,19 @@ extension Observation: Navigable {
     @objc public static func fetchLastObservationDate(context: NSManagedObjectContext) -> Date? {
         let user = User.fetchCurrentUser(context: context);
         if let userRemoteId = user?.remoteId, let currentEventId = Server.currentEventId() {
-            let observation = Observation.mr_findFirst(with: NSPredicate(format: "\(ObservationKey.eventId.key) == %@ AND user.\(UserKey.remoteId.key) != %@", currentEventId, userRemoteId), sortedBy: ObservationKey.lastModified.key, ascending: false, in:context);
+            let observation = ObservationCD.mr_findFirst(with: NSPredicate(format: "\(ObservationKey.eventId.key) == %@ AND user.\(UserKey.remoteId.key) != %@", currentEventId, userRemoteId), sortedBy: ObservationKey.lastModified.key, ascending: false, in:context);
             return observation?.lastModified;
         }
         return nil;
     }
     
     @discardableResult
-    @objc public static func create(geometry: SFGeometry?, date: Date? = nil, accuracy: CLLocationAccuracy, provider: String?, delta: Double, context: NSManagedObjectContext) -> Observation {
+    @objc public static func create(geometry: SFGeometry?, date: Date? = nil, accuracy: CLLocationAccuracy, provider: String?, delta: Double, context: NSManagedObjectContext) -> ObservationCD {
         var observationDate = date ?? Date();
         observationDate = Calendar.current.date(bySetting: .second, value: 0, of: observationDate)!
         observationDate = Calendar.current.date(bySetting: .nanosecond, value: 0, of: observationDate)!
         
-        let observation = Observation.mr_createEntity(in: context)!;
+        let observation = ObservationCD.mr_createEntity(in: context)!;
         observation.timestamp = observationDate;
         
         var properties: [AnyHashable : Any] = [:];
@@ -581,15 +581,15 @@ extension Observation: Navigable {
     }
     
     @discardableResult
-    @objc public static func create(feature: [AnyHashable : Any], eventForms: [NSNumber: [[String: AnyHashable]]]? = nil, context:NSManagedObjectContext) -> Observation? {
-        var newObservation: Observation? = nil;
-        let remoteId = Observation.idFromJson(json: feature);
+    @objc public static func create(feature: [AnyHashable : Any], eventForms: [NSNumber: [[String: AnyHashable]]]? = nil, context:NSManagedObjectContext) -> ObservationCD? {
+        var newObservation: ObservationCD? = nil;
+        let remoteId = ObservationCD.idFromJson(json: feature);
         
-        let state = Observation.stateFromJson(json: feature);
+        let state = ObservationCD.stateFromJson(json: feature);
         
 //        NSLog("TIMING create the observation \(remoteId)")
-        let obs = Observation.mr_findAll(in: context)
-        if let remoteId = remoteId, let existingObservation = Observation.mr_findFirst(byAttribute: ObservationKey.remoteId.key, withValue: remoteId, in: context) {
+        let obs = ObservationCD.mr_findAll(in: context)
+        if let remoteId = remoteId, let existingObservation = ObservationCD.mr_findFirst(byAttribute: ObservationKey.remoteId.key, withValue: remoteId, in: context) {
             // if the observation is archived, delete it
             if state == .Archive {
                 NSLog("Deleting archived observation with id: %@", remoteId);
@@ -681,7 +681,7 @@ extension Observation: Navigable {
                             }
                         }
                         if !attachmentFound {
-                            if let attachment = Attachment.attachment(json: attachmentJson, order: index, context: context) {
+                            if let attachment = AttachmentCD.attachment(json: attachmentJson, order: index, context: context) {
                                 existingObservation.addToAttachments(attachment);
                             }
                         }
@@ -700,7 +700,7 @@ extension Observation: Navigable {
         } else {
             if state != .Archive {
                 // if the observation doesn't exist, insert it
-                if let observation = Observation.mr_createEntity(in: context) {
+                if let observation = ObservationCD.mr_createEntity(in: context) {
                     observation.populate(json: feature, eventForms: eventForms);
                     if let userId = observation.userId {
                         if let user = User.mr_findFirst(byAttribute: UserKey.remoteId.key, withValue: userId, in: context) {
@@ -748,7 +748,7 @@ extension Observation: Navigable {
                     
                     if let attachmentsJson = feature[ObservationKey.attachments.key] as? [[AnyHashable : Any]] {
                         for (index, attachmentJson) in attachmentsJson.enumerated() {
-                            if let attachment = Attachment.attachment(json: attachmentJson, order: index, context: context) {
+                            if let attachment = AttachmentCD.attachment(json: attachmentJson, order: index, context: context) {
                                 observation.addToAttachments(attachment);
                             }
                         }
@@ -789,9 +789,9 @@ extension Observation: Navigable {
     }
     
     @discardableResult
-    @objc public func populate(json: [AnyHashable : Any], eventForms: [NSNumber: [[String: AnyHashable]]]? = nil) -> Observation {
+    @objc public func populate(json: [AnyHashable : Any], eventForms: [NSNumber: [[String: AnyHashable]]]? = nil) -> ObservationCD {
         self.eventId = json[ObservationKey.eventId.key] as? NSNumber
-        self.remoteId = Observation.idFromJson(json: json);
+        self.remoteId = ObservationCD.idFromJson(json: json);
         self.userId = json[ObservationKey.userId.key] as? String
         self.deviceId = json[ObservationKey.deviceId.key] as? String
         self.dirty = false
@@ -815,7 +815,7 @@ extension Observation: Navigable {
         }
         
         self.url = json[ObservationKey.url.key] as? String
-        let state = Observation.stateFromJson(json: json);
+        let state = ObservationCD.stateFromJson(json: json);
         self.state = NSNumber(value: state.rawValue)
         
         self.geometry = GeometryDeserializer.parseGeometry(json: json[ObservationKey.geometry.key] as? [AnyHashable : Any])
@@ -869,7 +869,7 @@ extension Observation: Navigable {
         return parsedProperties;
     }
     
-    @objc public func addTransientAttachment(attachment: Attachment) {
+    @objc public func addTransientAttachment(attachment: AttachmentCD) {
         self.transientAttachments.append(attachment);
     }
     
@@ -1074,7 +1074,7 @@ extension Observation: Navigable {
         get {
             if let primaryField = primaryEventForm?.primaryMapField, let observationForms = self.properties?[ObservationKey.forms.key] as? [[AnyHashable : Any]], let primaryFieldName = primaryField[FieldKey.name.key] as? String, observationForms.count > 0 {
                 let value = self.primaryObservationForm?[primaryFieldName]
-                return Observation.fieldValueText(value: value, field: primaryField)
+                return ObservationCD.fieldValueText(value: value, field: primaryField)
             }
             return nil;
         }
@@ -1084,7 +1084,7 @@ extension Observation: Navigable {
         get {
             if let variantField = primaryEventForm?.secondaryMapField, let observationForms = self.properties?[ObservationKey.forms.key] as? [[AnyHashable : Any]], let variantFieldName = variantField[FieldKey.name.key] as? String, observationForms.count > 0 {
                 let value = self.primaryObservationForm?[variantFieldName]
-                return Observation.fieldValueText(value: value, field: variantField)
+                return ObservationCD.fieldValueText(value: value, field: variantField)
             }
             return nil;
         }
@@ -1094,7 +1094,7 @@ extension Observation: Navigable {
         get {
             if let primaryFeedField = primaryEventForm?.primaryFeedField, let observationForms = self.properties?[ObservationKey.forms.key] as? [[AnyHashable : Any]], let primaryFeedFieldName = primaryFeedField[FieldKey.name.key] as? String, observationForms.count > 0 {
                 let value = primaryObservationForm?[primaryFeedFieldName]
-                return Observation.fieldValueText(value: value, field: primaryFeedField)
+                return ObservationCD.fieldValueText(value: value, field: primaryFeedField)
             }
             return nil;
         }
@@ -1104,7 +1104,7 @@ extension Observation: Navigable {
         get {
             if let secondaryFeedField = primaryEventForm?.secondaryFeedField, let observationForms = self.properties?[ObservationKey.forms.key] as? [[AnyHashable : Any]], let secondaryFeedFieldName = secondaryFeedField[FieldKey.name.key] as? String, observationForms.count > 0 {
                 let value = self.primaryObservationForm?[secondaryFeedFieldName]
-                return Observation.fieldValueText(value: value, field: secondaryFeedField)
+                return ObservationCD.fieldValueText(value: value, field: secondaryFeedField)
             }
             return nil;
         }

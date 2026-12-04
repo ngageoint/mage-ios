@@ -18,7 +18,7 @@ import Persistence
 
 @objc protocol ObservationEditDelegate {
     @objc func editCancel(_ coordinator: NSObject);
-    @objc func editComplete(_ observation: Observation, coordinator: NSObject);
+    @objc func editComplete(_ observation: ObservationCD, coordinator: NSObject);
 }
 
 protocol ObservationCommonPropertiesListener: AnyObject {
@@ -29,7 +29,7 @@ protocol ObservationCommonPropertiesListener: AnyObject {
 @objc class ObservationEditCoordinator: NSObject {
     
     var newObservation = false;
-    var observation: Observation?;
+    var observation: ObservationCD?;
     weak var rootViewController: UIViewController?;
     var navigationController: UINavigationController?;
     weak var delegate: ObservationEditDelegate?;
@@ -70,7 +70,7 @@ protocol ObservationCommonPropertiesListener: AnyObject {
         setupCoordinator(rootViewController: rootViewController, delegate: delegate);
     }
     
-    @objc public init(rootViewController: UIViewController!, delegate: ObservationEditDelegate, observation: Observation) {
+    @objc public init(rootViewController: UIViewController!, delegate: ObservationEditDelegate, observation: ObservationCD) {
         super.init();
         self.observation = setupObservation(observation: observation);
         setupCoordinator(rootViewController: rootViewController, delegate: delegate);
@@ -132,21 +132,21 @@ protocol ObservationCommonPropertiesListener: AnyObject {
         self.navigationController = UINavigationController();
     }
     
-    func createObservation(location: SFGeometry?, accuracy: CLLocationAccuracy, provider: String, delta: Double) -> Observation? {
+    func createObservation(location: SFGeometry?, accuracy: CLLocationAccuracy, provider: String, delta: Double) -> ObservationCD? {
         newObservation = true;
-        let observation = Observation.create(geometry: location, accuracy: accuracy, provider: provider, delta: delta, context: managedObjectContext);
+        let observation = ObservationCD.create(geometry: location, accuracy: accuracy, provider: provider, delta: delta, context: managedObjectContext);
         observation.dirty = true;
         addRequiredForms(observation: observation);
         return observation;
     }
     
-    func setupObservation(observation: Observation) -> Observation? {
+    func setupObservation(observation: ObservationCD) -> ObservationCD? {
         let observationInContext = observation.mr_(in: self.managedObjectContext);
         observationInContext?.dirty = true;
         return observationInContext;
     }
     
-    func setupFormWithDefaults(observation: Observation, form: Form) -> [String: AnyHashable] {
+    func setupFormWithDefaults(observation: ObservationCD, form: Form) -> [String: AnyHashable] {
         guard let formId = form.formId?.intValue else {
             return [:]
         }
@@ -177,7 +177,7 @@ protocol ObservationCommonPropertiesListener: AnyObject {
         return newForm;
     }
     
-    func addFormToObservation(observation: Observation, form: Form) {
+    func addFormToObservation(observation: ObservationCD, form: Form) {
         var observationProperties: [String: Any] = [ObservationKey.forms.key:[]];
         var observationForms: [[String: Any]] = [];
         if let properties = observation.properties as? [String: Any] {
@@ -191,7 +191,7 @@ protocol ObservationCommonPropertiesListener: AnyObject {
         observation.properties = observationProperties;
     }
     
-    func addRequiredForms(observation: Observation) {
+    func addRequiredForms(observation: ObservationCD) {
         // ignore archived forms when adding required forms
         for eventForm in eventForms where !eventForm.archived {
             let eventFormMin: Int = eventForm.min ?? 0;
@@ -226,7 +226,7 @@ extension ObservationEditCoordinator: FieldSelectionDelegate {
 }
 
 extension ObservationEditCoordinator: ObservationFormReorderDelegate {
-    func formsReordered(observation: Observation) {
+    func formsReordered(observation: ObservationCD) {
         self.observation = observation;
         if let user = user {
             self.observation!.userId = user.remoteId;
@@ -264,7 +264,7 @@ extension ObservationEditCoordinator: ObservationFormReorderDelegate {
 }
 
 extension ObservationEditCoordinator: ObservationEditCardDelegate {    
-    func reorderForms(observation: Observation) {
+    func reorderForms(observation: ObservationCD) {
         self.observationFormReorder = ObservationFormReorder(observation: observation, delegate: self, containerScheme: self.scheme);
         self.navigationController?.pushViewController(self.observationFormReorder!, animated: true);
     }
@@ -278,7 +278,7 @@ extension ObservationEditCoordinator: ObservationEditCardDelegate {
         self.navigationController?.present(bottomSheet!, animated: true, completion: nil);
     }
     
-    func saveObservation(observation: Observation) {
+    func saveObservation(observation: ObservationCD) {
         print("Save observation");
         if let user = user {
             self.observation!.userId = user.remoteId;

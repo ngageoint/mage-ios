@@ -16,7 +16,7 @@
 
 @implementation MapShapePointsObservation
 
--(instancetype) initWithObservation: (Observation *) observation andShapePoints: (GPKGMapShapePoints *) shapePoints{
+-(instancetype) initWithObservation: (ObservationCD *) observation andShapePoints: (GPKGMapShapePoints *) shapePoints{
     self = [super initWithObservation:observation andMapShape:shapePoints.shape];
     if(self){
         self.shapePoints = (GPKGMapShapePoints *)shapePoints;

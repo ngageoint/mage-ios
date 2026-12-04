@@ -15,7 +15,7 @@ class GeometryView : BaseFieldView {
     private var accuracy: Double?;
     private var provider: String?;
     private weak var observationActionsDelegate: ObservationActionsDelegate?;
-    private weak var observation: Observation?;
+    private weak var observation: ObservationCD?;
     
     lazy var textField: MDCFilledTextField = {
         // this is just an estimated size
@@ -63,13 +63,13 @@ class GeometryView : BaseFieldView {
         self.init(field: field, editMode: editMode, delegate: delegate, value: nil, mapEventDelegate: mapEventDelegate, observationActionsDelegate: observationActionsDelegate, mkmapDelegate: mkmapDelegate);
     }
     
-    convenience init(field: [String: Any], editMode: Bool = true, delegate: (ObservationFormFieldListener & FieldSelectionDelegate)? = nil, observation: Observation?, mapEventDelegate: MKMapViewDelegate? = nil, observationActionsDelegate: ObservationActionsDelegate? = nil, mkmapDelegate: MKMapViewDelegate? = nil) {
+    convenience init(field: [String: Any], editMode: Bool = true, delegate: (ObservationFormFieldListener & FieldSelectionDelegate)? = nil, observation: ObservationCD?, mapEventDelegate: MKMapViewDelegate? = nil, observationActionsDelegate: ObservationActionsDelegate? = nil, mkmapDelegate: MKMapViewDelegate? = nil) {
         let accuracy = (observation?.properties?["accuracy"]) as? Double;
         let provider = (observation?.properties?["provider"]) as? String;
         self.init(field: field, editMode: editMode, delegate: delegate, value: observation?.geometry, accuracy: accuracy, provider: provider, mapEventDelegate: mapEventDelegate, observation: observation, observationActionsDelegate: observationActionsDelegate, mkmapDelegate: mkmapDelegate);
     }
     
-    init(field: [String: Any], editMode: Bool = true, delegate: (ObservationFormFieldListener & FieldSelectionDelegate)? = nil, value: SFGeometry?, accuracy: Double? = nil, provider: String? = nil, mapEventDelegate: MKMapViewDelegate? = nil, observation: Observation? = nil, observationActionsDelegate: ObservationActionsDelegate? = nil, mkmapDelegate: MKMapViewDelegate? = nil) {
+    init(field: [String: Any], editMode: Bool = true, delegate: (ObservationFormFieldListener & FieldSelectionDelegate)? = nil, value: SFGeometry?, accuracy: Double? = nil, provider: String? = nil, mapEventDelegate: MKMapViewDelegate? = nil, observation: ObservationCD? = nil, observationActionsDelegate: ObservationActionsDelegate? = nil, mkmapDelegate: MKMapViewDelegate? = nil) {
         super.init(field: field, delegate: delegate, value: value, editMode: editMode);
         self.observation = observation;
         self.observationActionsDelegate = observationActionsDelegate;
@@ -99,7 +99,7 @@ class GeometryView : BaseFieldView {
         super.updateConstraints();
     }
 
-    func setObservation(observation: Observation) {
+    func setObservation(observation: ObservationCD) {
         self.observation = observation;
         let accuracy = (observation.properties?["accuracy"]) as? Double;
         let provider = (observation.properties?["provider"]) as? String;
