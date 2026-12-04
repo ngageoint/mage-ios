@@ -27,7 +27,7 @@
     method.method = @"GET";
     method.route = [NSString stringWithFormat:@"%@/api/events/%@/observations", [MageServer baseURL], eventId];
     NSMutableDictionary *parameters = [NSMutableDictionary dictionaryWithObject:@"lastModified+DESC" forKey:@"sort"];
-    __block NSDate *lastObservationDate = [Observation fetchLastObservationDateWithContext:[NSManagedObjectContext MR_defaultContext]];
+    __block NSDate *lastObservationDate = [ObservationCD fetchLastObservationDateWithContext:[NSManagedObjectContext MR_defaultContext]];
     if (lastObservationDate != nil) {
         [parameters setObject:[lastObservationDate iso8601String] forKey:@"startDate"];
     }
@@ -36,7 +36,7 @@
 }
 
 - (RouteMethod *) deleteRoute: (NSManagedObject *) observation {
-    Observation *strongObservation = (Observation *)observation;
+    ObservationCD *strongObservation = (ObservationCD *)observation;
     RouteMethod *method = [[RouteMethod alloc] init];
     method.method = @"POST";
     method.route = [NSString stringWithFormat:@"%@/states", strongObservation.url];
@@ -45,7 +45,7 @@
 }
 
 - (RouteMethod *) createId: (NSManagedObject *) observation {
-    Observation *strongObservation = (Observation *)observation;
+    ObservationCD *strongObservation = (ObservationCD *)observation;
     RouteMethod *method = [[RouteMethod alloc] init];
     method.method = @"POST";
     method.route = [NSString stringWithFormat:@"%@/api/events/%@/observations/id", [MageServer baseURL], strongObservation.eventId];

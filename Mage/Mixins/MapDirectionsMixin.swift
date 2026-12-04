@@ -34,7 +34,7 @@ class MapDirectionsMixin: NSObject, MapMixin {
     var straightLineNavigation: StraightLineNavigation?
     var locationManager: CLLocationManager?
     var locationFetchedResultsController: NSFetchedResultsController<Location>?
-    var observationFetchedResultsController: NSFetchedResultsController<Observation>?
+    var observationFetchedResultsController: NSFetchedResultsController<ObservationCD>?
     var feedItemFetchedResultsController: NSFetchedResultsController<FeedItem>?
     private var timer: Timer?
     
@@ -79,7 +79,7 @@ class MapDirectionsMixin: NSObject, MapMixin {
         self.straightLineNotification = notification
         if let observation = notification.observation {
             itemToNavigateTo = observation
-            observationFetchedResultsController = Observation.fetchedResultsController(observation, delegate: self)
+            observationFetchedResultsController = ObservationCD.fetchedResultsController(observation, delegate: self)
             try? observationFetchedResultsController?.performFetch()
         } else if let user = notification.user {
             itemToNavigateTo = user

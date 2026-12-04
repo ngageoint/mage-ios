@@ -56,7 +56,7 @@ NSString * const kAttachmentBackgroundSessionIdentifier = @"mil.nga.mage.backgro
 - (void) start {
     [self.requestSerializer setValue:[NSString stringWithFormat:@"Bearer %@", [StoredPassword retrieveStoredToken]] forHTTPHeaderField:@"Authorization"];
     
-    self.fetchedResultsController = [Attachment MR_fetchAllSortedBy:@"lastModified"
+    self.fetchedResultsController = [AttachmentCD MR_fetchAllSortedBy:@"lastModified"
                                                           ascending:NO
                                                       withPredicate:[NSPredicate predicateWithFormat:@"observationRemoteId != nil && dirty == YES"]
                                                             groupBy:nil
@@ -99,7 +99,7 @@ NSString * const kAttachmentBackgroundSessionIdentifier = @"mil.nga.mage.backgro
 - (void) onTimerFire {
     if (![[UserUtility singleton] isTokenExpired]) {
         NSLog(@"ATTACHMENT - push timer fired, checking if any attachments need to be pushed");
-        [Attachment MR_performFetch:self.fetchedResultsController];
+        [AttachmentCD MR_performFetch:self.fetchedResultsController];
         [self pushAttachments:self.fetchedResultsController.fetchedObjects];
     }
 }
@@ -123,7 +123,7 @@ NSString * const kAttachmentBackgroundSessionIdentifier = @"mil.nga.mage.backgro
     if (![DataConnectionUtilities shouldPushAttachments]) return;
     [self.requestSerializer setValue:[NSString stringWithFormat:@"Bearer %@", [StoredPassword retrieveStoredToken]] forHTTPHeaderField:@"Authorization"];
 
-    for (Attachment *attachment in attachments) {
+    for (AttachmentCD *attachment in attachments) {
         if ([self.pushTasks containsObject:attachment.taskIdentifier]) {
             // already pushing this attachment
             continue;
@@ -138,14 +138,14 @@ NSString * const kAttachmentBackgroundSessionIdentifier = @"mil.nga.mage.backgro
     }
 }
 
-- (void) deleteAttachment: (Attachment *) attachment {
+- (void) deleteAttachment: (AttachmentCD *) attachment {
     RouteMethod *delete = [[MAGERoutes attachment] deleteRoute:attachment];
 
     NSLog(@"deleting attachment %@", delete.route);
     [self DELETE:delete.route parameters:nil headers:nil success:^(NSURLSessionDataTask * _Nonnull task, id  _Nullable responseObject) {
         NSLog(@"Attachment deleted response %@", responseObject);
         [MagicalRecord saveWithBlockAndWait:^(NSManagedObjectContext *localContext) {
-            Attachment *localAttachment = [attachment MR_inContext:localContext];
+            AttachmentCD *localAttachment = [attachment MR_inContext:localContext];
             [localAttachment MR_deleteEntity];
         }];
     } failure:^(NSURLSessionDataTask * _Nullable task, NSError * _Nonnull error) {
@@ -153,12 +153,12 @@ NSString * const kAttachmentBackgroundSessionIdentifier = @"mil.nga.mage.backgro
     }];
 }
 
-- (void) pushAttachment: (Attachment *) attachment {
+- (void) pushAttachment: (AttachmentCD *) attachment {
     NSData *attachmentData = [NSData dataWithContentsOfFile:attachment.localPath];
     if (attachmentData == nil) {
         NSLog(@"Attachment data nil for observation: %@ at path: %@", attachment.observation.remoteId, attachment.localPath);
         [MagicalRecord saveWithBlockAndWait:^(NSManagedObjectContext *localContext) {
-            Attachment *localAttachment = [attachment MR_inContext:localContext];
+            AttachmentCD *localAttachment = [attachment MR_inContext:localContext];
             [localAttachment MR_deleteEntity];
         }];
         
@@ -244,7 +244,7 @@ NSString * const kAttachmentBackgroundSessionIdentifier = @"mil.nga.mage.backgro
     }
     
     NSManagedObjectContext *context = [NSManagedObjectContext MR_defaultContext];
-    Attachment *attachment = [Attachment MR_findFirstWithPredicate:[NSPredicate predicateWithFormat:@"taskIdentifier == %@", [NSNumber numberWithLong:task.taskIdentifier]]
+    AttachmentCD *attachment = [AttachmentCD MR_findFirstWithPredicate:[NSPredicate predicateWithFormat:@"taskIdentifier == %@", [NSNumber numberWithLong:task.taskIdentifier]]
                                                          inContext:context];
     
     if (!attachment) {

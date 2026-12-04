@@ -11,7 +11,7 @@ import PureLayout
 import Persistence
 
 class ObservationImportantView: UIView {
-    weak var observation: Observation?;
+    weak var observation: ObservationCD?;
     var scheme: MDCContainerScheming?;
     var flaggedByLabel: UILabel = UILabel(forAutoLayout: ());
     
@@ -35,7 +35,7 @@ class ObservationImportantView: UIView {
         flagImage.tintColor = UIColor.black.withAlphaComponent(0.87);
     }
     
-    public convenience init(observation: Observation?, cornerRadius: CGFloat, scheme: MDCContainerScheming? = nil) {
+    public convenience init(observation: ObservationCD?, cornerRadius: CGFloat, scheme: MDCContainerScheming? = nil) {
         self.init(frame: CGRect.zero);
         layer.cornerRadius = cornerRadius;
         layer.maskedCorners = [.layerMinXMinYCorner, .layerMaxXMinYCorner];
@@ -65,7 +65,7 @@ class ObservationImportantView: UIView {
         reasonLabel.autoPinEdge(.top, to: .bottom, of: flaggedByLabel, withOffset: 8);
     }
     
-    public func populate(observation: Observation) {
+    public func populate(observation: ObservationCD) {
         self.observation = observation;
         let important: ObservationImportant? = observation.observationImportant;
         if let userId = important?.userId {

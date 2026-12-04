@@ -15,7 +15,7 @@ import Persistence
 
 class ObservationHeaderView : MDCCard {
     var didSetupConstraints = false;
-    weak var observation: Observation?;
+    weak var observation: ObservationCD?;
     weak var observationActionsDelegate: ObservationActionsDelegate?;
     var scheme: MDCContainerScheming?;
     
@@ -72,7 +72,7 @@ class ObservationHeaderView : MDCCard {
         return importantView;
     }()
     
-    public convenience init(observation: Observation, observationActionsDelegate: ObservationActionsDelegate?) {
+    public convenience init(observation: ObservationCD, observationActionsDelegate: ObservationActionsDelegate?) {
         self.init(frame: CGRect.zero);
         self.observation = observation;
         self.observationActionsDelegate = observationActionsDelegate;
@@ -102,7 +102,7 @@ class ObservationHeaderView : MDCCard {
         divider.backgroundColor = scheme.colorScheme.onSurfaceColor.withAlphaComponent(0.12);
     }
     
-    @objc public func populate(observation: Observation, animate: Bool = true, ignoreGeometry: Bool = false) {
+    @objc public func populate(observation: ObservationCD, animate: Bool = true, ignoreGeometry: Bool = false) {
         observationSummaryView.populate(observation: observation);
         
         if (animate) {

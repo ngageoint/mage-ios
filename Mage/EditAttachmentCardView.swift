@@ -18,7 +18,7 @@ import Persistence
 // TODO: This can be removed once all servers are upgraded
 class EditAttachmentCardView: MDCCard {
     var didSetupConstraints = false;
-    var observation: Observation;
+    var observation: ObservationCD;
     weak var viewController: UIViewController?;
     weak var attachmentSelectionDelegate: AttachmentSelectionDelegate?;
     var scheme: MDCContainerScheming?;
@@ -38,7 +38,7 @@ class EditAttachmentCardView: MDCCard {
         return attachmentView;
     }()
     
-    init(observation: Observation, attachmentSelectionDelegate: AttachmentSelectionDelegate? = nil, viewController: UIViewController) {
+    init(observation: ObservationCD, attachmentSelectionDelegate: AttachmentSelectionDelegate? = nil, viewController: UIViewController) {
         self.observation = observation;
         self.viewController = viewController;
         self.attachmentSelectionDelegate = attachmentSelectionDelegate;
@@ -87,7 +87,7 @@ extension EditAttachmentCardView: ObservationFormFieldListener {
         let newProperties = self.observation.properties as? [String: Any];
         
         if (field[FieldKey.name.key] as! String == attachmentField[FieldKey.name.key] as! String) {
-            self.observation.addToAttachments(value as! Set<Attachment>);
+            self.observation.addToAttachments(value as! Set<AttachmentCD>);
         }
         self.observation.properties = newProperties;
     }

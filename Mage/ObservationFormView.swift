@@ -18,7 +18,7 @@ import MaterialComponents.MaterialTextControls_OutlinedTextAreasTheming
 
 class ObservationFormView: UIStackView {
     
-    var observation: Observation!;
+    var observation: ObservationCD!;
     public weak var containingCard: ExpandableCard?;
     private var eventForm: Form?;
     private var form: [String: Any]!;
@@ -55,7 +55,7 @@ class ObservationFormView: UIStackView {
         self.spacing = 12;
     }
     
-    convenience init(observation: Observation, form: [String: Any], eventForm: Form? = nil, formIndex: Int, editMode: Bool = true, viewController: UIViewController, observationFormListener: ObservationFormListener? = nil, delegate: FieldSelectionDelegate? = nil, attachmentSelectionDelegate: AttachmentSelectionDelegate? = nil, observationActionsDelegate: ObservationActionsDelegate? = nil, includeAttachmentFields: Bool = true) {
+    convenience init(observation: ObservationCD, form: [String: Any], eventForm: Form? = nil, formIndex: Int, editMode: Bool = true, viewController: UIViewController, observationFormListener: ObservationFormListener? = nil, delegate: FieldSelectionDelegate? = nil, attachmentSelectionDelegate: AttachmentSelectionDelegate? = nil, observationActionsDelegate: ObservationActionsDelegate? = nil, includeAttachmentFields: Bool = true) {
         self.init(frame: .zero)
         self.observation = observation;
         self.form = form;
@@ -102,15 +102,15 @@ class ObservationFormView: UIStackView {
                 if (value != nil) {
                     unsentAttachments = value as? [[String : AnyHashable]] ?? []
                 }
-                value = (self.observation.orderedAttachments)?.filter() { (attachment: Attachment) in
+                value = (self.observation.orderedAttachments)?.filter() { (attachment: AttachmentCD) in
                     guard let ofi = attachment.observationFormId, let fieldName = attachment.fieldName else { return false }
                     return ofi == form[FormKey.id.key] as? String && fieldName == fieldDictionary[FieldKey.name.key] as? String &&
                         !attachment.markedForDeletion;
                 }
                 
-                if let attachmentArray = value as? [Attachment], attachmentArray.count == 0 {
+                if let attachmentArray = value as? [AttachmentCD], attachmentArray.count == 0 {
                     value = nil;
-                } else if !(value is [Attachment]) {
+                } else if !(value is [AttachmentCD]) {
                     value = nil;
                 }
             } else if (!editMode && (value == nil || (value as? String) == "")) {
@@ -129,7 +129,7 @@ class ObservationFormView: UIStackView {
                     continue;
                 }
                 let attachmentCreationCoordinator = AttachmentCreationCoordinator(rootViewController: viewController, observation: observation, fieldName: fieldDictionary[FieldKey.name.key] as? String, observationFormId: form[FormKey.id.key] as? String, scheme: scheme);
-                fieldView = AttachmentFieldView(field: fieldDictionary, editMode: editMode, delegate: self, value: (value as? [Attachment]), attachmentSelectionDelegate: attachmentSelectionDelegate, attachmentCreationCoordinator: attachmentCreationCoordinator);
+                fieldView = AttachmentFieldView(field: fieldDictionary, editMode: editMode, delegate: self, value: (value as? [AttachmentCD]), attachmentSelectionDelegate: attachmentSelectionDelegate, attachmentCreationCoordinator: attachmentCreationCoordinator);
                 (fieldView as! AttachmentFieldView).setUnsentAttachments(attachments: unsentAttachments);
             case FieldType.numberfield.key:
                 fieldView = NumberFieldView(field: fieldDictionary, editMode: editMode, delegate: self, value: (value as? NSNumber)?.stringValue );

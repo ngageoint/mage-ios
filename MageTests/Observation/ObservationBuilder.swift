@@ -13,12 +13,12 @@ import Persistence
 @testable import MAGE
 
 class ObservationBuilder {
-    static func createBlankObservation(_ eventId: NSNumber = 0, context: NSManagedObjectContext? = nil) -> Observation {
-        var observation: Observation!;
+    static func createBlankObservation(_ eventId: NSNumber = 0, context: NSManagedObjectContext? = nil) -> ObservationCD {
+        var observation: ObservationCD!;
         if let safeContext = context {
-            observation = Observation.mr_createEntity(in: safeContext);
+            observation = ObservationCD.mr_createEntity(in: safeContext);
         } else {
-            observation = Observation.mr_createEntity()!;
+            observation = ObservationCD.mr_createEntity()!;
         }
         observation.eventId = eventId;
         let observationProperties: [String:Any] = [:]
@@ -26,7 +26,7 @@ class ObservationBuilder {
         return observation
     }
     
-    static func createObservation(jsonFileName: String, eventId: NSNumber = 0, context: NSManagedObjectContext? = nil) -> Observation {
+    static func createObservation(jsonFileName: String, eventId: NSNumber = 0, context: NSManagedObjectContext? = nil) -> ObservationCD {
         guard let pathString = Bundle(for: ObservationBuilder.self).path(forResource: jsonFileName, ofType: "json") else {
             fatalError("jsonFileName not found")
         }
@@ -52,8 +52,8 @@ class ObservationBuilder {
         return observation;
     }
     
-    static func createGeometryObservation(eventId: NSNumber = 0, jsonFileName: String?, geometry: SFGeometry, context: NSManagedObjectContext? = nil) -> Observation {
-        var observation: Observation;
+    static func createGeometryObservation(eventId: NSNumber = 0, jsonFileName: String?, geometry: SFGeometry, context: NSManagedObjectContext? = nil) -> ObservationCD {
+        var observation: ObservationCD;
         observation = createBlankObservation(eventId, context: context);
         if (jsonFileName != nil) {
             observation = createObservation(jsonFileName: jsonFileName!, eventId: eventId, context: context);
@@ -62,26 +62,26 @@ class ObservationBuilder {
         return observation;
     }
     
-    static func createPointObservation(eventId: NSNumber = 0, jsonFileName: String? = nil, context: NSManagedObjectContext? = nil) -> Observation {
+    static func createPointObservation(eventId: NSNumber = 0, jsonFileName: String? = nil, context: NSManagedObjectContext? = nil) -> ObservationCD {
         let point: SFPoint = SFPoint(x: -105.2678, andY: 40.0085);
         return createGeometryObservation(eventId: eventId, jsonFileName: jsonFileName, geometry: point, context: context);
     }
     
-    static func createLineObservation(eventId: NSNumber = 0, jsonFileName: String? = nil, context: NSManagedObjectContext? = nil) -> Observation {
+    static func createLineObservation(eventId: NSNumber = 0, jsonFileName: String? = nil, context: NSManagedObjectContext? = nil) -> ObservationCD {
         let points: NSMutableArray = [SFPoint(x: -105.2678, andY: 40.0085) as Any, SFPoint(x: -105.2653, andY: 40.0085) as Any]
         
         let line: SFLineString = SFLineString(points: points);
         return createGeometryObservation(eventId: eventId, jsonFileName: jsonFileName, geometry: line, context: context);
     }
     
-    static func createPolygonObservation(eventId: NSNumber = 0, jsonFileName: String? = nil, context: NSManagedObjectContext? = nil) -> Observation {
+    static func createPolygonObservation(eventId: NSNumber = 0, jsonFileName: String? = nil, context: NSManagedObjectContext? = nil) -> ObservationCD {
         let points: NSMutableArray = [SFPoint(x: -105.2678, andY: 40.0085) as Any, SFPoint(x: -105.2653, andY: 40.0085) as Any, SFPoint(x: -105.2653, andY: 40.0102) as Any, SFPoint(x: -105.2678, andY: 40.0102) as Any]
         let line: SFLineString = SFLineString(points: points);
         let poly: SFPolygon = SFPolygon(ring: line);
         return createGeometryObservation(eventId: eventId, jsonFileName: jsonFileName, geometry: poly, context: context);
     }
     
-    static func addObservationProperty(observation: Observation, key: String, value: Any) {
+    static func addObservationProperty(observation: ObservationCD, key: String, value: Any) {
         var observationProperties: [String:Any];
         if (observation.properties == nil) {
             observationProperties = [:]
@@ -93,7 +93,7 @@ class ObservationBuilder {
         observation.properties = observationProperties;
     }
     
-    static func setObservationDate(observation: Observation, date: Date) {
+    static func setObservationDate(observation: ObservationCD, date: Date) {
         let formatter = DateFormatter();
         formatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ss.SSSZ";
         formatter.locale = Locale(identifier: "en_US_POSIX");
@@ -101,8 +101,8 @@ class ObservationBuilder {
         observation.timestamp = date;
     }
     
-    static func createAttachment(eventId: NSNumber, name: String? = nil, remoteId: String? = nil, observationRemoteId: String? = nil) -> Attachment {
-        let attachment: Attachment = Attachment(context: NSManagedObjectContext.mr_default());
+    static func createAttachment(eventId: NSNumber, name: String? = nil, remoteId: String? = nil, observationRemoteId: String? = nil) -> AttachmentCD {
+        let attachment: AttachmentCD = AttachmentCD(context: NSManagedObjectContext.mr_default());
         attachment.localPath = "";
         attachment.name = name;
         attachment.dirty = false;
@@ -117,14 +117,14 @@ class ObservationBuilder {
         return attachment;
     }
     
-    static func addAttachmentToObservation(observation: Observation) -> Attachment{
-        let attachment: Attachment = createAttachment(eventId: observation.eventId!, name: "name\(observation.attachments?.count ?? 0)", remoteId: "remoteid\(observation.attachments?.count ?? 0)", observationRemoteId: observation.remoteId);
+    static func addAttachmentToObservation(observation: ObservationCD) -> AttachmentCD{
+        let attachment: AttachmentCD = createAttachment(eventId: observation.eventId!, name: "name\(observation.attachments?.count ?? 0)", remoteId: "remoteid\(observation.attachments?.count ?? 0)", observationRemoteId: observation.remoteId);
         
         observation.addToAttachments(attachment);
         return attachment;
     }
     
-    static func addFormToObservation(observation: Observation, form: Form, values: [String: Any?]? = nil) {
+    static func addFormToObservation(observation: ObservationCD, form: Form, values: [String: Any?]? = nil) {
         var newProperties: [String: Any] = observation.properties as? [String: Any] ?? [:];
         var observationForms: [Any] = newProperties["forms"] as? [Any] ?? [];
         

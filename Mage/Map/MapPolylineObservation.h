@@ -23,6 +23,6 @@
  *
  *  @return new instance
  */
--(instancetype) initWithObservation: (Observation *) observation andMapShape: (GPKGMapShape *) shape;
+-(instancetype) initWithObservation: (ObservationCD *) observation andMapShape: (GPKGMapShape *) shape;
 
 @end

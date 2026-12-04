@@ -131,7 +131,7 @@ extension MageSplitViewController: UISplitViewControllerDelegate {
 }
 
 extension MageSplitViewController: ObservationActionsDelegate & UserActionsDelegate & AttachmentSelectionDelegate & FeedItemSelectionDelegate & ObservationSelectionDelegate & UserSelectionDelegate {
-    func selectedAttachment(_ attachment: Attachment) {
+    func selectedAttachment(_ attachment: AttachmentCD) {
         if let attachmentCoordinator = self.attachmentCoordinator {
             attachmentCoordinator.setAttachment(attachment: attachment);
         } else if let nav = self.mapViewController?.navigationController {
@@ -149,7 +149,7 @@ extension MageSplitViewController: ObservationActionsDelegate & UserActionsDeleg
         }
     }
     
-    func selectedNotCachedAttachment(_ attachment: Attachment, completionHandler handler: ((Bool) -> Void)) {
+    func selectedNotCachedAttachment(_ attachment: AttachmentCD, completionHandler handler: ((Bool) -> Void)) {
         
     }
     
@@ -158,16 +158,16 @@ extension MageSplitViewController: ObservationActionsDelegate & UserActionsDeleg
         self.masterViewController?.pushViewController(feedItemViewController, animated: true);
     }
     
-    func selectedObservation(_ observation: Observation) {
+    func selectedObservation(_ observation: ObservationCD) {
         let observationViewController: ObservationViewCardCollectionViewController = ObservationViewCardCollectionViewController(observation: observation, scheme: self.scheme!);
         self.masterViewController?.pushViewController(observationViewController, animated: true);
     }
     
-    func selectedObservation(_ observation: Observation, region: MKCoordinateRegion) {
+    func selectedObservation(_ observation: ObservationCD, region: MKCoordinateRegion) {
         let observationViewController: ObservationViewCardCollectionViewController = ObservationViewCardCollectionViewController(observation: observation, scheme: self.scheme!);
         self.masterViewController?.pushViewController(observationViewController, animated: true);    }
     
-    func observationDetailSelected(_ observation: Observation) {
+    func observationDetailSelected(_ observation: ObservationCD) {
         let observationViewController: ObservationViewCardCollectionViewController = ObservationViewCardCollectionViewController(observation: observation, scheme: self.scheme!);
         self.masterViewController?.pushViewController(observationViewController, animated: true);
     }
@@ -187,7 +187,7 @@ extension MageSplitViewController: ObservationActionsDelegate & UserActionsDeleg
         self.masterViewController?.pushViewController(userViewController, animated: true);
     }
     
-    func viewObservation(_ observation: Observation) {
+    func viewObservation(_ observation: ObservationCD) {
         let observationViewController: ObservationViewCardCollectionViewController = ObservationViewCardCollectionViewController(observation: observation, scheme: self.scheme!);
         self.masterViewController?.pushViewController(observationViewController, animated: true);
     }

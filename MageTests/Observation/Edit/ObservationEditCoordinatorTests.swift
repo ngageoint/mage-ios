@@ -74,7 +74,7 @@ class ObservationEditCoordinatorTests: KIFSpec {
                     let observation = ObservationBuilder.createPointObservation(context: localContext);
                     ObservationBuilder.setObservationDate(observation: observation, date: Date(timeIntervalSince1970: 10000000));
                 })
-                let observation: Observation! = Observation.mr_findFirst(in: .mr_default());
+                let observation: ObservationCD! = ObservationCD.mr_findFirst(in: .mr_default());
                 let initialContext = observation.managedObjectContext;
 
                 let delegate: ObservationEditDelegate = MockObservationEditDelegate();
@@ -99,7 +99,7 @@ class ObservationEditCoordinatorTests: KIFSpec {
                     let observation = ObservationBuilder.createPointObservation(context: localContext);
                     ObservationBuilder.setObservationDate(observation: observation, date: Date(timeIntervalSince1970: 10000000));
                 })
-                let observation: Observation! = Observation.mr_findFirst(in: .mr_default());
+                let observation: ObservationCD! = ObservationCD.mr_findFirst(in: .mr_default());
                 
                 let delegate: ObservationEditDelegate = MockObservationEditDelegate();
                 
@@ -124,7 +124,7 @@ class ObservationEditCoordinatorTests: KIFSpec {
                     let observation = ObservationBuilder.createPointObservation(eventId: 1, context: localContext);
                     ObservationBuilder.setObservationDate(observation: observation, date: Date(timeIntervalSince1970: 10000000));
                 })
-                let observation: Observation! = Observation.mr_findFirst(in: .mr_default());
+                let observation: ObservationCD! = ObservationCD.mr_findFirst(in: .mr_default());
                 
                 let delegate: ObservationEditDelegate = MockObservationEditDelegate();
                 
@@ -387,7 +387,7 @@ class ObservationEditCoordinatorTests: KIFSpec {
                     let observation = ObservationBuilder.createPointObservation(eventId: 1, context: localContext);
                     ObservationBuilder.setObservationDate(observation: observation, date: Date(timeIntervalSince1970: 10000000));
                 })
-                let observation: Observation! = Observation.mr_findFirst(in: .mr_default());
+                let observation: ObservationCD! = ObservationCD.mr_findFirst(in: .mr_default());
                 
                 let delegate: ObservationEditDelegate = MockObservationEditDelegate();
                 

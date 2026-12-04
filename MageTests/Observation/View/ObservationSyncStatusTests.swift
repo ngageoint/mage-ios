@@ -67,9 +67,9 @@ class ObservationSyncStatusTests: KIFSpec {
                 let observationJson: [AnyHashable : Any] = MageCoreDataFixtures.loadObservationsJson();
                 MageCoreDataFixtures.addObservationToCurrentEvent(observationJson: observationJson)
                 
-                let observations = Observation.mr_findAll();
+                let observations = ObservationCD.mr_findAll();
                 expect(observations?.count).to(equal(1));
-                let observation: Observation = observations![0] as! Observation;
+                let observation: ObservationCD = observations![0] as! ObservationCD;
                 NSManagedObjectContext.mr_default().mr_saveToPersistentStoreAndWait();
                 
                 let syncStatus = ObservationSyncStatus(observation: observation);
@@ -90,9 +90,9 @@ class ObservationSyncStatusTests: KIFSpec {
                 let observationJson: [AnyHashable : Any] = MageCoreDataFixtures.loadObservationsJson();
                 MageCoreDataFixtures.addObservationToCurrentEvent(observationJson: observationJson)
                 
-                let observations = Observation.mr_findAll();
+                let observations = ObservationCD.mr_findAll();
                 expect(observations?.count).to(equal(1));
-                let observation: Observation = observations![0] as! Observation;
+                let observation: ObservationCD = observations![0] as! ObservationCD;
                 NSManagedObjectContext.mr_default().mr_saveToPersistentStoreAndWait();
                 
                 let syncStatus = ObservationSyncStatus(observation: observation);
@@ -116,9 +116,9 @@ class ObservationSyncStatusTests: KIFSpec {
                 let observationJson: [AnyHashable : Any] = MageCoreDataFixtures.loadObservationsJson();
                 MageCoreDataFixtures.addObservationToCurrentEvent(observationJson: observationJson)
                 
-                let observations = Observation.mr_findAll();
+                let observations = ObservationCD.mr_findAll();
                 expect(observations?.count).to(equal(1));
-                let observation: Observation = observations![0] as! Observation;
+                let observation: ObservationCD = observations![0] as! ObservationCD;
                 observation.dirty = true;
                 NSManagedObjectContext.mr_default().mr_saveToPersistentStoreAndWait();
                 
@@ -144,9 +144,9 @@ class ObservationSyncStatusTests: KIFSpec {
                 let observationJson: [AnyHashable : Any] = MageCoreDataFixtures.loadObservationsJson();
                 MageCoreDataFixtures.addObservationToCurrentEvent(observationJson: observationJson)
                 
-                let observations = Observation.mr_findAll();
+                let observations = ObservationCD.mr_findAll();
                 expect(observations?.count).to(equal(1));
-                let observation: Observation = observations![0] as! Observation;
+                let observation: ObservationCD = observations![0] as! ObservationCD;
                 observation.dirty = true;
                 observation.error = [
                     ObservationPushService.ObservationErrorStatusCode: 503,
@@ -183,9 +183,9 @@ class ObservationSyncStatusTests: KIFSpec {
                     return HTTPStubsResponse(jsonObject: response, statusCode: 200, headers: nil);
                 }
                 
-                let observations = Observation.mr_findAll();
+                let observations = ObservationCD.mr_findAll();
                 expect(observations?.count).to(equal(1));
-                let observation: Observation = observations![0] as! Observation;
+                let observation: ObservationCD = observations![0] as! ObservationCD;
                 observation.dirty = true;
                 NSManagedObjectContext.mr_default().mr_saveToPersistentStoreAndWait();
                 
@@ -211,9 +211,9 @@ class ObservationSyncStatusTests: KIFSpec {
                 let observationJson: [AnyHashable : Any] = MageCoreDataFixtures.loadObservationsJson();
                 MageCoreDataFixtures.addObservationToCurrentEvent(observationJson: observationJson)
                 
-                let observations = Observation.mr_findAll();
+                let observations = ObservationCD.mr_findAll();
                 expect(observations?.count).to(equal(1));
-                let observation: Observation = observations![0] as! Observation;
+                let observation: ObservationCD = observations![0] as! ObservationCD;
                 observation.dirty = true;
                 NSManagedObjectContext.mr_default().mr_saveToPersistentStoreAndWait();
                 

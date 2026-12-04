@@ -11,7 +11,7 @@ import MaterialComponents.MaterialRipple
 @objc class AttachmentCell: UICollectionViewCell {
 
     private var button: MDCFloatingButton?;
-    private var attachment: Attachment?;
+    private var attachment: AttachmentCD?;
     private var messageExpanded = false;
     private var hintLabel: UILabel?;
     private var hintLabelHeightConstraint: NSLayoutConstraint?;
@@ -113,7 +113,7 @@ import MaterialComponents.MaterialRipple
         }
     }
     
-    func getAttachmentUrl(attachment: Attachment) -> URL? {
+    func getAttachmentUrl(attachment: AttachmentCD) -> URL? {
         if let localPath = attachment.localPath, FileManager.default.fileExists(atPath: localPath) {
             return URL(fileURLWithPath: localPath);
         } else if let url = attachment.url {
@@ -122,7 +122,7 @@ import MaterialComponents.MaterialRipple
         return nil;
     }
 
-    func getAttachmentUrl(size: Int, attachment: Attachment) -> URL? {
+    func getAttachmentUrl(size: Int, attachment: AttachmentCD) -> URL? {
         if let localPath = attachment.localPath, FileManager.default.fileExists(atPath: localPath) {
             return URL(fileURLWithPath: localPath);
         } else if let url = attachment.url {
@@ -191,7 +191,7 @@ import MaterialComponents.MaterialRipple
         }
     }
     
-    @objc public func setImage(attachment: Attachment, formatName:NSString, button: MDCFloatingButton? = nil, scheme: MDCContainerScheming? = nil) {
+    @objc public func setImage(attachment: AttachmentCD, formatName:NSString, button: MDCFloatingButton? = nil, scheme: MDCContainerScheming? = nil) {
         layoutSubviews();
         self.button = button;
         self.attachment = attachment;
@@ -372,7 +372,7 @@ import MaterialComponents.MaterialRipple
     }
 }
 
-extension Attachment {
+extension AttachmentCD {
     var hasLocalFile: Bool {
         guard let localPath = localPath else { return false }
         return FileManager.default.fileExists(atPath: localPath);
@@ -382,11 +382,11 @@ extension Attachment {
 // Shared upload-status UI for attachments that are still uploading or waiting on server processing.
 enum AttachmentStatusView {
 
-    private static func statusText(for attachment: Attachment) -> String {
+    private static func statusText(for attachment: AttachmentCD) -> String {
         return attachment.isUploading ? "Uploading" : "Upload Pending";
     }
 
-    private static func statusSymbol(for attachment: Attachment) -> String {
+    private static func statusSymbol(for attachment: AttachmentCD) -> String {
         return attachment.isUploading ? "arrow.up.circle" : "icloud.and.arrow.up";
     }
 
@@ -402,7 +402,7 @@ enum AttachmentStatusView {
         return icon;
     }
 
-    static func placeholder(for attachment: Attachment, scheme: MDCContainerScheming?) -> UIView {
+    static func placeholder(for attachment: AttachmentCD, scheme: MDCContainerScheming?) -> UIView {
         let iconConfig = UIImage.SymbolConfiguration(pointSize: 32, weight: .regular);
         let icon = UIImageView(image: UIImage(systemName: statusSymbol(for: attachment), withConfiguration: iconConfig));
         icon.tintColor = scheme?.colorScheme.onSurfaceColor.withAlphaComponent(0.6);

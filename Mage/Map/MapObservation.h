@@ -7,7 +7,7 @@
 //
 
 #import <Foundation/Foundation.h>
-@class Observation;
+@class ObservationCD;
 @import MapKit;
 
 /**
@@ -24,14 +24,14 @@
  *
  *  @return new instance
  */
--(instancetype) initWithObservation: (Observation *) observation;
+-(instancetype) initWithObservation: (ObservationCD *) observation;
 
 /**
  * Get the observation
  *
  * @return observation
  */
--(Observation *) observation;
+-(ObservationCD *) observation;
 
 /**
  * Remove the observation from the map

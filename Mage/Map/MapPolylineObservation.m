@@ -17,7 +17,7 @@
 
 @implementation MapPolylineObservation
 
--(instancetype) initWithObservation: (Observation *) observation andMapShape: (GPKGMapShape *) shape{
+-(instancetype) initWithObservation: (ObservationCD *) observation andMapShape: (GPKGMapShape *) shape{
     self = [super initWithObservation:observation andMapShape:shape];
     if(self){
         self.polyline = (MKPolyline *)shape.shape;

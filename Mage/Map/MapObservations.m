@@ -44,12 +44,12 @@
     return [_observationIds objectForKey:observationId];
 }
 
--(Observation *) observationOfAnnotationId: (NSUInteger) annotationId {
+-(ObservationCD *) observationOfAnnotationId: (NSUInteger) annotationId {
     return [self observationOfAnnotationIdNumber:[NSNumber numberWithUnsignedInteger:annotationId]];
 }
 
--(Observation *) observationOfAnnotationIdNumber: (NSNumber *) annotationId {
-    Observation *observation = nil;
+-(ObservationCD *) observationOfAnnotationIdNumber: (NSNumber *) annotationId {
+    ObservationCD *observation = nil;
     MapAnnotationObservation *mapAnnotationObservation = [_annotationIds objectForKey:annotationId];
     if (mapAnnotationObservation != nil) {
         observation = [mapAnnotationObservation observation];

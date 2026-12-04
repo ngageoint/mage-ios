@@ -13,7 +13,7 @@ import Persistence
 
 class ObservationListActionsView: UIView {
     var didSetupConstraints = false;
-    var observation: Observation?;
+    var observation: ObservationCD?;
     weak var observationActionsDelegate: ObservationActionsDelegate?;
     internal var currentUserFavorited: Bool = false;
     internal var isImportant: Bool = false;
@@ -76,7 +76,7 @@ class ObservationListActionsView: UIView {
         self.backgroundColor = scheme.colorScheme.surfaceColor;
     }
     
-    public convenience init(observation: Observation?, observationActionsDelegate: ObservationActionsDelegate?, scheme: MDCContainerScheming?) {
+    public convenience init(observation: ObservationCD?, observationActionsDelegate: ObservationActionsDelegate?, scheme: MDCContainerScheming?) {
         self.init(frame: CGRect.zero);
         self.scheme = scheme;
         self.observation = observation;
@@ -114,7 +114,7 @@ class ObservationListActionsView: UIView {
         super.updateConstraints();
     }
     
-    public func populate(observation: Observation!, delegate: ObservationActionsDelegate?) {
+    public func populate(observation: ObservationCD!, delegate: ObservationActionsDelegate?) {
         self.observation = observation;
         self.observationActionsDelegate = delegate;
         if let geometry = self.observation?.geometry {

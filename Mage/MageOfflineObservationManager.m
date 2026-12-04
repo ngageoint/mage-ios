@@ -21,7 +21,7 @@
         _offlineObservationCount = -1;
         _delegate = delegate;
         
-        _observationFetchedResultsController = [Observation MR_fetchAllSortedBy:@"timestamp"
+        _observationFetchedResultsController = [ObservationCD MR_fetchAllSortedBy:@"timestamp"
                                                                       ascending:NO
                                                                   withPredicate:[NSPredicate predicateWithFormat:@"eventId == %@ AND error != nil", [Server currentEventId]]
                                                                         groupBy:nil
@@ -33,7 +33,7 @@
 }
 
 + (NSUInteger) offlineObservationCount {
-    NSUInteger count = [Observation MR_countOfEntitiesWithPredicate:[NSPredicate predicateWithFormat:@"error != nil"]];
+    NSUInteger count = [ObservationCD MR_countOfEntitiesWithPredicate:[NSPredicate predicateWithFormat:@"error != nil"]];
     return count;
 }
 

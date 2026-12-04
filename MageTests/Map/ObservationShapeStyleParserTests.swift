@@ -51,7 +51,7 @@ class ObservationShapeStyleParserTests: KIFSpec {
                 ]
             ]
 
-            func lineObservation(type: String, color: String) -> Observation {
+            func lineObservation(type: String, color: String) -> ObservationCD {
                 let observation = ObservationBuilder.createLineObservation(eventId: 1)
                 observation.properties!["forms"] = [
                     ["formId": 26, "type": type, "color": color]

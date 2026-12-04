@@ -32,7 +32,7 @@
  * @param observation observation
  * @return map observation
  */
--(MapObservation *) addToMapWithObservation: (Observation *) observation;
+-(MapObservation *) addToMapWithObservation: (ObservationCD *) observation;
 
 
 /**
@@ -42,7 +42,7 @@
  * @param animateDrop should animate or not
  * @return map observation
  */
--(MapObservation *) addToMapWithObservation:(Observation *)observation andAnimateDrop: (BOOL) animateDrop;
+-(MapObservation *) addToMapWithObservation:(ObservationCD *)observation andAnimateDrop: (BOOL) animateDrop;
 
 /**
  * Add an observation to the map as an annotation or shape
@@ -51,7 +51,7 @@
  * @param hidden     hidden state
  * @return map observation
  */
--(MapObservation *) addToMapWithObservation: (Observation *) observation andHidden: (BOOL) hidden;
+-(MapObservation *) addToMapWithObservation: (ObservationCD *) observation andHidden: (BOOL) hidden;
 
 /**
  * Add an observation using the geometry to the map as an annotation or shape
@@ -60,7 +60,7 @@
  * @param geometry    geometry
  * @return map observation
  */
--(MapObservation *) addToMapWithObservation: (Observation *) observation withGeometry: (SFGeometry *) geometry;
+-(MapObservation *) addToMapWithObservation: (ObservationCD *) observation withGeometry: (SFGeometry *) geometry;
 
 /**
  * Add an observation using the geometry to the map as an annotation or shape
@@ -71,7 +71,7 @@
  * @param animateDrop should animate or not
  * @return map observation
  */
--(MapObservation *) addToMapWithObservation: (Observation *) observation withGeometry: (SFGeometry *) geometry andHidden: (BOOL) hidden andAnimateDrop: (BOOL) animateDrop;
+-(MapObservation *) addToMapWithObservation: (ObservationCD *) observation withGeometry: (SFGeometry *) geometry andHidden: (BOOL) hidden andAnimateDrop: (BOOL) animateDrop;
 
 /**
  * Add a shape annotation to the map at the location.  A shape annotation is a transparent icon for shape info windows.
@@ -81,6 +81,6 @@
  * @param hidden hidden state
  * @return map annotation
  */
--(MapAnnotation *) addShapeAnnotationAtLocation: (CLLocationCoordinate2D) location forObservation: (Observation *) observation andHidden: (BOOL) hidden;
+-(MapAnnotation *) addShapeAnnotationAtLocation: (CLLocationCoordinate2D) location forObservation: (ObservationCD *) observation andHidden: (BOOL) hidden;
 
 @end

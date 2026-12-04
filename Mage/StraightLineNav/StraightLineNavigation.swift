@@ -16,7 +16,7 @@ struct StraightLineNavigationNotification {
     var coordinate: CLLocationCoordinate2D
     var user: User? = nil
     var feedItem: FeedItem? = nil
-    var observation: Observation? = nil
+    var observation: ObservationCD? = nil
 }
 
 protocol StraightLineNavigationDelegate {

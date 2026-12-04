@@ -195,7 +195,7 @@ class GeometryViewTests: KIFSpec {
             }
             
             it("initial value set wtih observation without geometry") {
-                let observation: Observation = ObservationBuilder.createBlankObservation()
+                let observation: ObservationCD = ObservationBuilder.createBlankObservation()
                 
                 geometryFieldView = GeometryView(field: field, observation: observation);
                 geometryFieldView?.applyTheme(withScheme: MAGEScheme.scheme());
@@ -209,7 +209,7 @@ class GeometryViewTests: KIFSpec {
             }
             
             it("initial value set wtih observation") {
-                let observation: Observation = ObservationBuilder.createPointObservation();
+                let observation: ObservationCD = ObservationBuilder.createPointObservation();
             
                 geometryFieldView = GeometryView(field: field, observation: observation);
                 geometryFieldView?.applyTheme(withScheme: MAGEScheme.scheme());
@@ -228,7 +228,7 @@ class GeometryViewTests: KIFSpec {
             }
             
             it("initial value set wtih observation with accuracy") {
-                let observation: Observation = ObservationBuilder.createPointObservation();
+                let observation: ObservationCD = ObservationBuilder.createPointObservation();
                 ObservationBuilder.addObservationProperty(observation: observation, key: "provider", value: "gps")
                 ObservationBuilder.addObservationProperty(observation: observation, key: "accuracy", value: 100.487235)
                      
@@ -249,7 +249,7 @@ class GeometryViewTests: KIFSpec {
             }
             
             it("initial value set wtih observation with accuracy and provider") {
-                let observation: Observation = ObservationBuilder.createPointObservation();
+                let observation: ObservationCD = ObservationBuilder.createPointObservation();
                 ObservationBuilder.addObservationProperty(observation: observation, key: "accuracy", value: 100.487235)
                 ObservationBuilder.addObservationProperty(observation: observation, key: "provider", value: "gps")
                      
@@ -270,7 +270,7 @@ class GeometryViewTests: KIFSpec {
             }
             
             it("initial value set wtih observation line") {
-                let observation: Observation = ObservationBuilder.createLineObservation();
+                let observation: ObservationCD = ObservationBuilder.createLineObservation();
            
                 geometryFieldView = GeometryView(field: field, observation: observation);
                 geometryFieldView?.applyTheme(withScheme: MAGEScheme.scheme());
@@ -289,7 +289,7 @@ class GeometryViewTests: KIFSpec {
             }
             
             it("initial value set wtih observation polygon") {
-                let observation: Observation = ObservationBuilder.createPolygonObservation();
+                let observation: ObservationCD = ObservationBuilder.createPolygonObservation();
                 geometryFieldView = GeometryView(field: field, observation: observation);
                 geometryFieldView?.applyTheme(withScheme: MAGEScheme.scheme());
                 
@@ -306,7 +306,7 @@ class GeometryViewTests: KIFSpec {
             }
             
             it("set value later wtih observation with accuracy and provider") {
-                let observation: Observation = ObservationBuilder.createPointObservation();
+                let observation: ObservationCD = ObservationBuilder.createPointObservation();
                 ObservationBuilder.addObservationProperty(observation: observation, key: "accuracy", value: 100.487235)
                 ObservationBuilder.addObservationProperty(observation: observation, key: "provider", value: "gps")
                                     

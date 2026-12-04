@@ -22,35 +22,35 @@ class MockObservationActionsDelegate: ObservationActionsDelegate {
     var locationStringCopied: String?;
     var copyLocationCalled = false;
     
-    var observationSent: Observation?;
+    var observationSent: ObservationCD?;
     
-    func showFavorites(_ observation: Observation) {
+    func showFavorites(_ observation: ObservationCD) {
         showFavoritesCalled = true;
         observationSent = observation;
     }
     
-    func favoriteObservation(_ observation: Observation, completion: ((Observation?) -> Void)?) {
+    func favoriteObservation(_ observation: ObservationCD, completion: ((ObservationCD?) -> Void)?) {
         favoriteCalled = true;
         observationSent = observation;
     }
     
-    func getDirections(_ observation: Observation, sourceView: UIView?) {
+    func getDirections(_ observation: ObservationCD, sourceView: UIView?) {
         getDirectionsCalled = true;
         observationSent = observation;
     }
     
-    func getDirectionsToObservation(_ observation: Observation, sourceView: UIView? = nil) {
+    func getDirectionsToObservation(_ observation: ObservationCD, sourceView: UIView? = nil) {
         getDirectionsToObservationsCalled = true;
         observationSent = observation;
     }
     
-    func makeImportant(_ observation: Observation, reason: String) {
+    func makeImportant(_ observation: ObservationCD, reason: String) {
         makeImportantCalled = true;
         observationSent = observation;
         makeImportantReason = reason;
     }
     
-    func removeImportant(_ observation: Observation) {
+    func removeImportant(_ observation: ObservationCD) {
         removeImportantCalled = true;
         observationSent = observation;
     }

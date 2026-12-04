@@ -114,7 +114,7 @@ extension CanCreateObservationMixin: ObservationEditDelegate {
         editCoordinator = nil
     }
     
-    func editComplete(_ observation: Observation, coordinator: NSObject) {
+    func editComplete(_ observation: ObservationCD, coordinator: NSObject) {
         editCoordinator = nil
     }
 }

@@ -27,10 +27,10 @@ class MockObservationEditCardDelegate: ObservationEditCardDelegate, FieldSelecti
     var viewControllerToLaunch: UIViewController?;
     var reorderFormsCalled = false;
     
-    var selectedAttachment: Attachment?;
+    var selectedAttachment: AttachmentCD?;
     var selectedField: [String : Any]?;
     var selectedFieldCurrentValue: Any?;
-    var observationSaved: Observation?;
+    var observationSaved: ObservationCD?;
     
     func addVoiceAttachment() {
         addVoiceAttachmentCalled = true;
@@ -57,7 +57,7 @@ class MockObservationEditCardDelegate: ObservationEditCardDelegate, FieldSelecti
         selectedField = field;
     }
     
-    func attachmentSelected(attachment: Attachment) {
+    func attachmentSelected(attachment: AttachmentCD) {
         attachmentSelectedCalled = true;
         selectedAttachment = attachment;
     }
@@ -66,7 +66,7 @@ class MockObservationEditCardDelegate: ObservationEditCardDelegate, FieldSelecti
         addFormCalled = true;
     }
     
-    func saveObservation(observation: Observation) {
+    func saveObservation(observation: ObservationCD) {
         saveObservationCalled = true;
         observationSaved = observation;
     }
@@ -75,7 +75,7 @@ class MockObservationEditCardDelegate: ObservationEditCardDelegate, FieldSelecti
         cancelEditCalled = true;
     }
     
-    func reorderForms(observation: Observation) {
+    func reorderForms(observation: ObservationCD) {
         print("reorder forms called")
         reorderFormsCalled = true;
     }

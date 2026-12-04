@@ -253,7 +253,7 @@ class MageBottomSheetViewController: UIViewController {
             if let bottomSheetItem = item.item as? GeoPackageFeatureItem {
                 self.currentBottomSheetView = GeoPackageFeatureBottomSheetView(geoPackageFeatureItem: bottomSheetItem, actionsDelegate: item.actionDelegate as? FeatureActionsDelegate, scheme: self.scheme);
                 self.stackView.addArrangedSubview(self.currentBottomSheetView!);
-            } else if let bottomSheetItem = item.item as? Observation {
+            } else if let bottomSheetItem = item.item as? ObservationCD {
                 self.currentBottomSheetView = ObservationBottomSheetView(observation: bottomSheetItem, actionsDelegate: item.actionDelegate as? ObservationActionsDelegate, scheme: self.scheme);
                 self.stackView.addArrangedSubview(self.currentBottomSheetView!);
             } else if let bottomSheetItem = item.item as? User {

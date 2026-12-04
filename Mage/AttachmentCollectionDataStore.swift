@@ -16,7 +16,7 @@ final class AttachmentCollectionDataStore: NSObject {
 
     weak var attachmentCollection: UICollectionView?
 
-    var attachments: [Attachment] = []
+    var attachments: [AttachmentCD] = []
     var unsentAttachments: [[String: AnyHashable]] = []
 
     weak var attachmentSelectionDelegate: AttachmentSelectionDelegate?
@@ -38,7 +38,7 @@ final class AttachmentCollectionDataStore: NSObject {
         attachmentCollection?.reloadData()
     }
 
-    private var filteredAttachments: [Attachment] {
+    private var filteredAttachments: [AttachmentCD] {
         attachments.filter { !$0.markedForDeletion }
     }
 
@@ -48,7 +48,7 @@ final class AttachmentCollectionDataStore: NSObject {
         }
     }
 
-    private func attachment(at index: Int) -> Attachment? {
+    private func attachment(at index: Int) -> AttachmentCD? {
         filteredAttachments.indices.contains(index)
             ? filteredAttachments[index]
             : nil

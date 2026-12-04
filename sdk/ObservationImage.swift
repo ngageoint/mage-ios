@@ -23,7 +23,7 @@ import Persistence
         return documentsDirectory as String
     }
     
-    @objc public static func imageName(observation: Observation?) -> String? {
+    @objc public static func imageName(observation: ObservationCD?) -> String? {
         guard let observation = observation, let eventId = observation.eventId else {
             return nil
         }
@@ -84,7 +84,7 @@ import Persistence
         return nil
     }
     
-    @objc public static func image(observation: Observation) -> UIImage {
+    @objc public static func image(observation: ObservationCD) -> UIImage {
         guard let imagePath = ObservationImage.imageName(observation: observation) as NSString? else {
             return UIImage(named: "defaultMarker")!
         }

@@ -67,9 +67,9 @@ class FilteredObservationsMapTests: KIFSpec {
                     UserDefaults.standard.themeOverride = 0;
                     UserDefaults.standard.locationDisplay = .latlng;
                     
-                    expect(Observation.mr_findAll(in: NSManagedObjectContext.mr_default())?.count).toEventually(equal(0), timeout: DispatchTimeInterval.seconds(2), pollInterval: DispatchTimeInterval.milliseconds(200), description: "Observations still exist in default");
+                    expect(ObservationCD.mr_findAll(in: NSManagedObjectContext.mr_default())?.count).toEventually(equal(0), timeout: DispatchTimeInterval.seconds(2), pollInterval: DispatchTimeInterval.milliseconds(200), description: "Observations still exist in default");
                     
-                    expect(Observation.mr_findAll(in: NSManagedObjectContext.mr_rootSaving())?.count).toEventually(equal(0), timeout: DispatchTimeInterval.seconds(10), pollInterval: DispatchTimeInterval.milliseconds(200), description: "Observations still exist in root");
+                    expect(ObservationCD.mr_findAll(in: NSManagedObjectContext.mr_rootSaving())?.count).toEventually(equal(0), timeout: DispatchTimeInterval.seconds(10), pollInterval: DispatchTimeInterval.milliseconds(200), description: "Observations still exist in root");
                     UserDefaults.standard.baseServerUrl = "https://magetest";
                     
                     MageCoreDataFixtures.addEvent(remoteId: 1, name: "Event", formsJsonFile: "oneForm")
@@ -129,13 +129,13 @@ class FilteredObservationsMapTests: KIFSpec {
                 
                 it("initialize the FilteredObservationsMap with current user observations") {
                     let longAgo = Date(timeIntervalSince1970: 1)
-                    _ = Observation.create(geometry: SFPoint(x: 16, andY: 21), date: longAgo, accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
+                    _ = ObservationCD.create(geometry: SFPoint(x: 16, andY: 21), date: longAgo, accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
 
-                    _ = Observation.create(geometry: SFPoint(x: 15, andY: 20), accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
+                    _ = ObservationCD.create(geometry: SFPoint(x: 15, andY: 20), accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
                     
                     UserDefaults.standard.currentUserId = "userdef";
                     
-                    _ = Observation.create(geometry: SFPoint(x: 14, andY: 21), accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
+                    _ = ObservationCD.create(geometry: SFPoint(x: 14, andY: 21), accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
                     
                     UserDefaults.standard.observationTimeFilterKey = .all
                     
@@ -167,9 +167,9 @@ class FilteredObservationsMapTests: KIFSpec {
                     UserDefaults.standard.themeOverride = 0;
                     UserDefaults.standard.locationDisplay = .latlng;
                     
-                    expect(Observation.mr_findAll(in: NSManagedObjectContext.mr_default())?.count).toEventually(equal(0), timeout: DispatchTimeInterval.seconds(2), pollInterval: DispatchTimeInterval.milliseconds(200), description: "Observations still exist in default");
+                    expect(ObservationCD.mr_findAll(in: NSManagedObjectContext.mr_default())?.count).toEventually(equal(0), timeout: DispatchTimeInterval.seconds(2), pollInterval: DispatchTimeInterval.milliseconds(200), description: "Observations still exist in default");
                     
-                    expect(Observation.mr_findAll(in: NSManagedObjectContext.mr_rootSaving())?.count).toEventually(equal(0), timeout: DispatchTimeInterval.seconds(10), pollInterval: DispatchTimeInterval.milliseconds(200), description: "Observations still exist in root");
+                    expect(ObservationCD.mr_findAll(in: NSManagedObjectContext.mr_rootSaving())?.count).toEventually(equal(0), timeout: DispatchTimeInterval.seconds(10), pollInterval: DispatchTimeInterval.milliseconds(200), description: "Observations still exist in root");
                     UserDefaults.standard.baseServerUrl = "https://magetest";
                     
                     MageCoreDataFixtures.addEvent(remoteId: 1, name: "Event", formsJsonFile: "oneForm")
@@ -226,8 +226,8 @@ class FilteredObservationsMapTests: KIFSpec {
                 
                 it("initialize the FilteredObservationsMap filtering on all") {
                     let longAgo = Date(timeIntervalSince1970: 1)
-                    _ = Observation.create(geometry: SFPoint(x: 16, andY: 21), date: longAgo, accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
-                    _ = Observation.create(geometry: SFPoint(x: 15, andY: 20), accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
+                    _ = ObservationCD.create(geometry: SFPoint(x: 16, andY: 21), date: longAgo, accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
+                    _ = ObservationCD.create(geometry: SFPoint(x: 15, andY: 20), accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
                     
                     UserDefaults.standard.observationTimeFilterKey = .all
                     
@@ -238,8 +238,8 @@ class FilteredObservationsMapTests: KIFSpec {
                 
                 it("initialize the FilteredObservationsMap filtering on last 24 hours") {
                     let longAgo = Date(timeIntervalSince1970: 1)
-                    _ = Observation.create(geometry: SFPoint(x: 16, andY: 21), date: longAgo, accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
-                    let two = Observation.create(geometry: SFPoint(x: 15, andY: 20), accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
+                    _ = ObservationCD.create(geometry: SFPoint(x: 16, andY: 21), date: longAgo, accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
+                    let two = ObservationCD.create(geometry: SFPoint(x: 15, andY: 20), accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
                     
                     UserDefaults.standard.observationTimeFilterKey = .last24Hours
                     
@@ -253,8 +253,8 @@ class FilteredObservationsMapTests: KIFSpec {
                 
                 it("initialize the FilteredObservationsMap filtering on last week") {
                     let longAgo = Date(timeIntervalSince1970: 1)
-                    _ = Observation.create(geometry: SFPoint(x: 16, andY: 21), date: longAgo, accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
-                    let two = Observation.create(geometry: SFPoint(x: 15, andY: 20), accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
+                    _ = ObservationCD.create(geometry: SFPoint(x: 16, andY: 21), date: longAgo, accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
+                    let two = ObservationCD.create(geometry: SFPoint(x: 15, andY: 20), accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
                     
                     UserDefaults.standard.observationTimeFilterKey = .lastWeek
                     
@@ -268,8 +268,8 @@ class FilteredObservationsMapTests: KIFSpec {
                 
                 it("initialize the FilteredObservationsMap filtering on last month") {
                     let longAgo = Date(timeIntervalSince1970: 1)
-                    _ = Observation.create(geometry: SFPoint(x: 16, andY: 21), date: longAgo, accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
-                    let two = Observation.create(geometry: SFPoint(x: 15, andY: 20), accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
+                    _ = ObservationCD.create(geometry: SFPoint(x: 16, andY: 21), date: longAgo, accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
+                    let two = ObservationCD.create(geometry: SFPoint(x: 15, andY: 20), accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
                     
                     UserDefaults.standard.observationTimeFilterKey = .lastWeek
                     
@@ -287,8 +287,8 @@ class FilteredObservationsMapTests: KIFSpec {
                     fomixin.setupMixin()
                     
                     let longAgo = Date(timeIntervalSince1970: 1)
-                    let one = Observation.create(geometry: SFPoint(x: 16, andY: 21), date: longAgo, accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
-                    let two = Observation.create(geometry: SFPoint(x: 15, andY: 20), accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
+                    let one = ObservationCD.create(geometry: SFPoint(x: 16, andY: 21), date: longAgo, accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
+                    let two = ObservationCD.create(geometry: SFPoint(x: 15, andY: 20), accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
                     expect(testimpl.mapView?.annotations.count).toEventually(equal(2))
                     
                     one.mr_deleteEntity()
@@ -305,8 +305,8 @@ class FilteredObservationsMapTests: KIFSpec {
                     fomixin.setupMixin()
                     
                     let longAgo = Date(timeIntervalSince1970: 1)
-                    _ = Observation.create(geometry: SFPoint(x: 16, andY: 21), date: longAgo, accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
-                    let two = Observation.create(geometry: SFPoint(x: 15, andY: 20), accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
+                    _ = ObservationCD.create(geometry: SFPoint(x: 16, andY: 21), date: longAgo, accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
+                    let two = ObservationCD.create(geometry: SFPoint(x: 15, andY: 20), accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
                     expect(testimpl.mapView?.annotations.count).toEventually(equal(2))
                     
                     UserDefaults.standard.observationTimeFilterKey = .lastWeek
@@ -324,7 +324,7 @@ class FilteredObservationsMapTests: KIFSpec {
                     fomixin.setupMixin()
                     
                     let longAgo = Date(timeIntervalSince1970: 1)
-                    let one = Observation.create(geometry: SFPoint(x: 16, andY: 21), date: longAgo, accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
+                    let one = ObservationCD.create(geometry: SFPoint(x: 16, andY: 21), date: longAgo, accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
                     expect(testimpl.mapView?.annotations.count).toEventually(equal(1))
                     
                     one.geometry = SFPoint(x: 20, andY: 30)
@@ -340,9 +340,9 @@ class FilteredObservationsMapTests: KIFSpec {
                 it("get the observation close to the location") {
                     let longAgo = Date(timeIntervalSince1970: 1)
                     let geometryone = SFPolygon(ring: SFLineString(points: [SFPoint(x: 16.1, andY: 21.1) as Any, SFPoint(x: 15.9, andY: 21.1) as Any, SFPoint(x: 15.9, andY: 20.9) as Any, SFPoint(x: 16.1, andY: 20.9) as Any, SFPoint(x: 16.1, andY: 21.1) as Any]))
-                    let one = Observation.create(geometry: geometryone, date: longAgo, accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
+                    let one = ObservationCD.create(geometry: geometryone, date: longAgo, accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
                     let geometrytwo = SFPolygon(ring: SFLineString(points: [SFPoint(x: 15.1, andY: 20.1) as Any, SFPoint(x: 14.9, andY: 20.1) as Any, SFPoint(x: 14.9, andY: 19.9) as Any, SFPoint(x: 15.1, andY: 19.9) as Any, SFPoint(x: 15.1, andY: 20.1) as Any]))
-                    _ = Observation.create(geometry: geometrytwo, accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
+                    _ = ObservationCD.create(geometry: geometrytwo, accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
                     
                     UserDefaults.standard.observationTimeFilterKey = .all
                     
@@ -361,8 +361,8 @@ class FilteredObservationsMapTests: KIFSpec {
                     
                     let items = fomixin.items(at: CLLocationCoordinate2D(latitude: 21, longitude: 16))
                     expect(items?.count).to(equal(1))
-                    expect(items?[0]).to(beAKindOf(Observation.self))
-                    expect(items?[0] as? Observation).to(equal(one))
+                    expect(items?[0]).to(beAKindOf(ObservationCD.self))
+                    expect(items?[0] as? ObservationCD).to(equal(one))
                     
                     fomixin.cleanupMixin()
                 }
@@ -370,12 +370,12 @@ class FilteredObservationsMapTests: KIFSpec {
                 it("get a polygon and a polyline close to the location") {
                     let longAgo = Date(timeIntervalSince1970: 1)
                     let geometryone = SFPolygon(ring: SFLineString(points: [SFPoint(x: 16.1, andY: 21.1) as Any, SFPoint(x: 15.9, andY: 21.1) as Any, SFPoint(x: 15.9, andY: 20.9) as Any, SFPoint(x: 16.1, andY: 20.9) as Any, SFPoint(x: 16.1, andY: 21.1) as Any]))
-                    let one = Observation.create(geometry: geometryone, date: longAgo, accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
+                    let one = ObservationCD.create(geometry: geometryone, date: longAgo, accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
                     let geometrytwo = SFLineString(points: [SFPoint(x: 15, andY: 22) as Any, SFPoint(x: 17, andY: 20) as Any])
-                    let two = Observation.create(geometry: geometrytwo, accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
+                    let two = ObservationCD.create(geometry: geometrytwo, accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
                     
                     let geometrythree = SFLineString(points: [SFPoint(x: 15, andY: 21.1) as Any, SFPoint(x: 17, andY: 21.1) as Any])
-                    _ = Observation.create(geometry: geometrythree, accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
+                    _ = ObservationCD.create(geometry: geometrythree, accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
                     
                     UserDefaults.standard.observationTimeFilterKey = .all
                     
@@ -394,10 +394,10 @@ class FilteredObservationsMapTests: KIFSpec {
                                     
                     let items = fomixin.items(at: CLLocationCoordinate2D(latitude: 21, longitude: 16))
                     expect(items?.count).to(equal(2))
-                    expect(items?[0]).to(beAKindOf(Observation.self))
-                    expect(items?[0] as? Observation).to(equal(two))
-                    expect(items?[1]).to(beAKindOf(Observation.self))
-                    expect(items?[1] as? Observation).to(equal(one))
+                    expect(items?[0]).to(beAKindOf(ObservationCD.self))
+                    expect(items?[0] as? ObservationCD).to(equal(two))
+                    expect(items?[1]).to(beAKindOf(ObservationCD.self))
+                    expect(items?[1] as? ObservationCD).to(equal(one))
                     
                     fomixin.cleanupMixin()
                 }
@@ -405,7 +405,7 @@ class FilteredObservationsMapTests: KIFSpec {
                 it("zoom and center the map") {
                     let longAgo = Date(timeIntervalSince1970: 1)
                     let geometryone = SFPolygon(ring: SFLineString(points: [SFPoint(x: 16.1, andY: 21.1) as Any, SFPoint(x: 15.9, andY: 21.1) as Any, SFPoint(x: 15.9, andY: 20.9) as Any, SFPoint(x: 16.1, andY: 20.9) as Any, SFPoint(x: 16.1, andY: 21.1) as Any]))
-                    let one = Observation.create(geometry: geometryone, date: longAgo, accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
+                    let one = ObservationCD.create(geometry: geometryone, date: longAgo, accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
                     UserDefaults.standard.observationTimeFilterKey = .all
                     
                     testimpl.mapView?.delegate = testimpl
@@ -423,7 +423,7 @@ class FilteredObservationsMapTests: KIFSpec {
                 it("zoom and center the map on a point") {
                     let longAgo = Date(timeIntervalSince1970: 1)
                     let geometryone = SFPoint(x: 16, andY: 21)
-                    let one = Observation.create(geometry: geometryone, date: longAgo, accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
+                    let one = ObservationCD.create(geometry: geometryone, date: longAgo, accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
                     UserDefaults.standard.observationTimeFilterKey = .all
                     
                     testimpl.mapView?.delegate = testimpl
@@ -453,7 +453,7 @@ class FilteredObservationsMapTests: KIFSpec {
                 it("focus on an annotation then clear focus") {
                     let longAgo = Date(timeIntervalSince1970: 1)
                     let geometryone = SFPoint(x: 16, andY: 21)
-                    let one = Observation.create(geometry: geometryone, date: longAgo, accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
+                    let one = ObservationCD.create(geometry: geometryone, date: longAgo, accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
                     UserDefaults.standard.observationTimeFilterKey = .all
 
                     testimpl.mapView?.delegate = testimpl
@@ -506,10 +506,10 @@ class FilteredObservationsMapTests: KIFSpec {
                 it("focus on an annotation then change focus to another one") {
                     let longAgo = Date(timeIntervalSince1970: 1)
                     let geometryone = SFPoint(x: 16, andY: 21)
-                    let one = Observation.create(geometry: geometryone, date: longAgo, accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
+                    let one = ObservationCD.create(geometry: geometryone, date: longAgo, accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
                     
                     let geometrytwo = SFPoint(x: 15, andY: 20)
-                    let two = Observation.create(geometry: geometrytwo, accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
+                    let two = ObservationCD.create(geometry: geometrytwo, accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
                     UserDefaults.standard.observationTimeFilterKey = .all
                     
                     testimpl.mapView?.delegate = testimpl
@@ -620,10 +620,10 @@ class FilteredObservationsMapTests: KIFSpec {
                 it("focus on an annotation then refocus and ensure the size stays the same") {
                     let longAgo = Date(timeIntervalSince1970: 1)
                     let geometryone = SFPoint(x: 16, andY: 21)
-                    let one = Observation.create(geometry: geometryone, date: longAgo, accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
+                    let one = ObservationCD.create(geometry: geometryone, date: longAgo, accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
                     
                     let geometrytwo = SFPoint(x: 15, andY: 20)
-                    _ = Observation.create(geometry: geometrytwo, accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
+                    _ = ObservationCD.create(geometry: geometrytwo, accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
                     UserDefaults.standard.observationTimeFilterKey = .all
                     
                     testimpl.mapView?.delegate = testimpl
@@ -786,7 +786,7 @@ final class FilteredObservationsOverlayIdentityTests: XCTestCase {
     }
 
     func testLocalPolygonRedrawKeepsSingleOverlay() {
-        let observation = Observation.create(geometry: polygonGeometry(centerLongitude: 16, centerLatitude: 21), accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default())
+        let observation = ObservationCD.create(geometry: polygonGeometry(centerLongitude: 16, centerLatitude: 21), accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default())
 
         filteredObservationsMapMixin.updateObservation(observation: observation)
         expect(self.overlayCount(of: StyledPolygon.self)).toEventually(equal(1))
@@ -800,8 +800,8 @@ final class FilteredObservationsOverlayIdentityTests: XCTestCase {
     }
 
     func testDeletingOneLocalPolygonKeepsOtherPolygonVisible() {
-        let first = Observation.create(geometry: polygonGeometry(centerLongitude: 16, centerLatitude: 21), accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default())
-        let second = Observation.create(geometry: polygonGeometry(centerLongitude: 18, centerLatitude: 23), accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default())
+        let first = ObservationCD.create(geometry: polygonGeometry(centerLongitude: 16, centerLatitude: 21), accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default())
+        let second = ObservationCD.create(geometry: polygonGeometry(centerLongitude: 18, centerLatitude: 23), accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default())
 
         filteredObservationsMapMixin.updateObservation(observation: first)
         filteredObservationsMapMixin.updateObservation(observation: second)
@@ -816,7 +816,7 @@ final class FilteredObservationsOverlayIdentityTests: XCTestCase {
     }
 
     func testDeletingLocalPolygonClearsBookkeeping() {
-        let observation = Observation.create(geometry: polygonGeometry(centerLongitude: 16, centerLatitude: 21), accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default())
+        let observation = ObservationCD.create(geometry: polygonGeometry(centerLongitude: 16, centerLatitude: 21), accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default())
 
         filteredObservationsMapMixin.updateObservation(observation: observation)
         expect(self.overlayCount(of: StyledPolygon.self)).toEventually(equal(1))
@@ -829,7 +829,7 @@ final class FilteredObservationsOverlayIdentityTests: XCTestCase {
     }
 
     func testLocalPolygonRemoteIdTransitionKeepsSingleOverlay() {
-        let observation = Observation.create(geometry: polygonGeometry(centerLongitude: 16, centerLatitude: 21), accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default())
+        let observation = ObservationCD.create(geometry: polygonGeometry(centerLongitude: 16, centerLatitude: 21), accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default())
 
         filteredObservationsMapMixin.updateObservation(observation: observation)
         expect(self.overlayCount(of: StyledPolygon.self)).toEventually(equal(1))
@@ -846,7 +846,7 @@ final class FilteredObservationsOverlayIdentityTests: XCTestCase {
     }
 
     func testFetchedPolygonRedrawsDoNotAccumulateOverlays() {
-        let observation = Observation.create(geometry: polygonGeometry(centerLongitude: 16, centerLatitude: 21), accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default())
+        let observation = ObservationCD.create(geometry: polygonGeometry(centerLongitude: 16, centerLatitude: 21), accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default())
         observation.remoteId = "server-polygon"
         UserDefaults.standard.observationTimeFilterKey = .all
 
@@ -865,7 +865,7 @@ final class FilteredObservationsOverlayIdentityTests: XCTestCase {
     }
 
     func testLocalPolylineRedrawKeepsSingleOverlay() {
-        let observation = Observation.create(geometry: polylineGeometry(startLongitude: 16, startLatitude: 21, endLongitude: 17, endLatitude: 22), accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default())
+        let observation = ObservationCD.create(geometry: polylineGeometry(startLongitude: 16, startLatitude: 21, endLongitude: 17, endLatitude: 22), accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default())
 
         filteredObservationsMapMixin.updateObservation(observation: observation)
         expect(self.overlayCount(of: StyledPolyline.self)).toEventually(equal(1))
@@ -879,8 +879,8 @@ final class FilteredObservationsOverlayIdentityTests: XCTestCase {
     }
 
     func testDeletingOneLocalPolylineKeepsOtherPolylineVisible() {
-        let first = Observation.create(geometry: polylineGeometry(startLongitude: 16, startLatitude: 21, endLongitude: 17, endLatitude: 22), accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default())
-        let second = Observation.create(geometry: polylineGeometry(startLongitude: 18, startLatitude: 23, endLongitude: 19, endLatitude: 24), accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default())
+        let first = ObservationCD.create(geometry: polylineGeometry(startLongitude: 16, startLatitude: 21, endLongitude: 17, endLatitude: 22), accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default())
+        let second = ObservationCD.create(geometry: polylineGeometry(startLongitude: 18, startLatitude: 23, endLongitude: 19, endLatitude: 24), accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default())
 
         filteredObservationsMapMixin.updateObservation(observation: first)
         filteredObservationsMapMixin.updateObservation(observation: second)
@@ -895,7 +895,7 @@ final class FilteredObservationsOverlayIdentityTests: XCTestCase {
     }
 
     func testDeletingLocalPolylineClearsBookkeeping() {
-        let observation = Observation.create(geometry: polylineGeometry(startLongitude: 16, startLatitude: 21, endLongitude: 17, endLatitude: 22), accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default())
+        let observation = ObservationCD.create(geometry: polylineGeometry(startLongitude: 16, startLatitude: 21, endLongitude: 17, endLatitude: 22), accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default())
 
         filteredObservationsMapMixin.updateObservation(observation: observation)
         expect(self.overlayCount(of: StyledPolyline.self)).toEventually(equal(1))
@@ -908,7 +908,7 @@ final class FilteredObservationsOverlayIdentityTests: XCTestCase {
     }
 
     func testLocalPolylineRemoteIdTransitionKeepsSingleOverlay() {
-        let observation = Observation.create(geometry: polylineGeometry(startLongitude: 16, startLatitude: 21, endLongitude: 17, endLatitude: 22), accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default())
+        let observation = ObservationCD.create(geometry: polylineGeometry(startLongitude: 16, startLatitude: 21, endLongitude: 17, endLatitude: 22), accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default())
 
         filteredObservationsMapMixin.updateObservation(observation: observation)
         expect(self.overlayCount(of: StyledPolyline.self)).toEventually(equal(1))
@@ -925,7 +925,7 @@ final class FilteredObservationsOverlayIdentityTests: XCTestCase {
     }
 
     func testFetchedPolylineRedrawsDoNotAccumulateOverlays() {
-        let observation = Observation.create(geometry: polylineGeometry(startLongitude: 16, startLatitude: 21, endLongitude: 17, endLatitude: 22), accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default())
+        let observation = ObservationCD.create(geometry: polylineGeometry(startLongitude: 16, startLatitude: 21, endLongitude: 17, endLatitude: 22), accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default())
         observation.remoteId = "server-polyline"
         UserDefaults.standard.observationTimeFilterKey = .all
 

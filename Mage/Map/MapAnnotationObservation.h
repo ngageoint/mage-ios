@@ -31,7 +31,7 @@
  *
  *  @return new instance
  */
--(instancetype) initWithObservation: (Observation *) observation andAnnotation: (ObservationAnnotation *) annotation;
+-(instancetype) initWithObservation: (ObservationCD *) observation andAnnotation: (ObservationAnnotation *) annotation;
 
 /**
  * Get the observation annotation

@@ -17,18 +17,18 @@ import Persistence
 @testable import MAGE
 
 class MockAttachmentSelectionDelegate: AttachmentSelectionDelegate {
-    func selectedNotCachedAttachment(_ attachment: Attachment, completionHandler handler: ((Bool) -> Void)) {
+    func selectedNotCachedAttachment(_ attachment: AttachmentCD, completionHandler handler: ((Bool) -> Void)) {
         
     }
     
     var selectedAttachmentCalled = false;
-    var attachmentSelected: Attachment?;
+    var attachmentSelected: AttachmentCD?;
     
     func selectedUnsentAttachment(_ unsentAttachment: [AnyHashable : Any]) {
         
     }
     
-    func selectedAttachment(_ attachment: Attachment) {
+    func selectedAttachment(_ attachment: AttachmentCD) {
         selectedAttachmentCalled = true;
         attachmentSelected = attachment;
     }
@@ -66,8 +66,8 @@ class AttachmentFieldViewTests: KIFSpec {
                     TestHelpers.clearAndSetUpStack();
                     stackSetup = true;
                 }
-                Observation.mr_truncateAll(in: NSManagedObjectContext.mr_default());
-                Attachment.mr_truncateAll(in: NSManagedObjectContext.mr_default());
+                ObservationCD.mr_truncateAll(in: NSManagedObjectContext.mr_default());
+                AttachmentCD.mr_truncateAll(in: NSManagedObjectContext.mr_default());
                 NSManagedObjectContext.mr_default().mr_saveToPersistentStoreAndWait();
                 TestHelpers.clearImageCache();
                 window = TestHelpers.getKeyWindowVisible();
@@ -824,7 +824,7 @@ class AttachmentFieldViewTests: KIFSpec {
             it("should tap camera button to add attachment") {
                 window.rootViewController = controller;
                 controller.view.addSubview(view);
-                let coordinator = MockAttachmentCreationCoordinator(rootViewController: controller, observation: Observation())
+                let coordinator = MockAttachmentCreationCoordinator(rootViewController: controller, observation: ObservationCD())
                 attachmentFieldView = AttachmentFieldView(field: field, attachmentCreationCoordinator: coordinator);
                 attachmentFieldView.applyTheme(withScheme: MAGEScheme.scheme());
                 
@@ -838,7 +838,7 @@ class AttachmentFieldViewTests: KIFSpec {
             it("should tap video button to add attachment") {
                 window.rootViewController = controller;
                 controller.view.addSubview(view);
-                let coordinator = MockAttachmentCreationCoordinator(rootViewController: controller, observation: Observation())
+                let coordinator = MockAttachmentCreationCoordinator(rootViewController: controller, observation: ObservationCD())
                 attachmentFieldView = AttachmentFieldView(field: field, attachmentCreationCoordinator: coordinator);
                 attachmentFieldView.applyTheme(withScheme: MAGEScheme.scheme());
                 
@@ -852,7 +852,7 @@ class AttachmentFieldViewTests: KIFSpec {
             it("should tap audio button to add attachment") {
                 window.rootViewController = controller;
                 controller.view.addSubview(view);
-                let coordinator = MockAttachmentCreationCoordinator(rootViewController: controller, observation: Observation())
+                let coordinator = MockAttachmentCreationCoordinator(rootViewController: controller, observation: ObservationCD())
                 attachmentFieldView = AttachmentFieldView(field: field, attachmentCreationCoordinator: coordinator);
                 attachmentFieldView.applyTheme(withScheme: MAGEScheme.scheme());
                 
@@ -866,7 +866,7 @@ class AttachmentFieldViewTests: KIFSpec {
             it("should tap gallery button to add attachment") {
                 window.rootViewController = controller;
                 controller.view.addSubview(view);
-                let coordinator = MockAttachmentCreationCoordinator(rootViewController: controller, observation: Observation())
+                let coordinator = MockAttachmentCreationCoordinator(rootViewController: controller, observation: ObservationCD())
                 attachmentFieldView = AttachmentFieldView(field: field, attachmentCreationCoordinator: coordinator);
                 attachmentFieldView.applyTheme(withScheme: MAGEScheme.scheme());
                 
@@ -892,7 +892,7 @@ class AttachmentFieldViewTests: KIFSpec {
                 
                 window.rootViewController = controller;
                 controller.view.addSubview(view);
-                let coordinator = MockAttachmentCreationCoordinator(rootViewController: controller, observation: Observation())
+                let coordinator = MockAttachmentCreationCoordinator(rootViewController: controller, observation: ObservationCD())
                 attachmentFieldView = AttachmentFieldView(field: field, attachmentCreationCoordinator: coordinator);
                 attachmentFieldView.applyTheme(withScheme: MAGEScheme.scheme());
                 
@@ -920,7 +920,7 @@ class AttachmentFieldViewTests: KIFSpec {
                     "dirty": 1
                 ]
                                 
-                let attachment = Attachment.attachment(json: attachmentJson, context: NSManagedObjectContext.mr_default())!;
+                let attachment = AttachmentCD.attachment(json: attachmentJson, context: NSManagedObjectContext.mr_default())!;
                 coordinator.delegate?.attachmentCreated(attachment: attachment);
                 tester().waitForAnimationsToFinish(withTimeout: 0.01);
 

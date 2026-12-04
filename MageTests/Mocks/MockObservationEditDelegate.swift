@@ -18,13 +18,13 @@ class MockObservationEditDelegate: ObservationEditDelegate {
     
     var editCompleteCalled = false;
     var editCompleteCoordinator: NSObject?;
-    var editCompleteObservation: Observation?;
+    var editCompleteObservation: ObservationCD?;
     
     func editCancel(_ coordinator: NSObject) {
         editCancelCalled = true;
     }
     
-    func editComplete(_ observation: Observation, coordinator: NSObject) {
+    func editComplete(_ observation: ObservationCD, coordinator: NSObject) {
         editCompleteCalled = true;
         editCompleteObservation = observation;
         editCompleteCoordinator = coordinator;

@@ -14,9 +14,9 @@ import Persistence
 
 @objc protocol ObservationEditCardDelegate {
     @objc func addForm();
-    @objc func saveObservation(observation: Observation);
+    @objc func saveObservation(observation: ObservationCD);
     @objc func cancelEdit();
-    @objc func reorderForms(observation: Observation);
+    @objc func reorderForms(observation: ObservationCD);
 }
 
 @objc protocol ObservationFormListener {
@@ -27,7 +27,7 @@ import Persistence
     
     var delegate: (ObservationEditCardDelegate & FieldSelectionDelegate)?;
     var attachmentViewCoordinator: AttachmentViewCoordinator?;
-    var observation: Observation?;
+    var observation: ObservationCD?;
     var observationForms: [[String: Any]] = [];
     var observationProperties: [String: Any] = [ : ];
     var newObservation: Bool = false;
@@ -240,7 +240,7 @@ import Persistence
         super.init(nibName: nil, bundle: nil);
     }
     
-    @objc convenience public init(delegate: ObservationEditCardDelegate & FieldSelectionDelegate, observation: Observation, newObservation: Bool, containerScheme: MDCContainerScheming?) {
+    @objc convenience public init(delegate: ObservationEditCardDelegate & FieldSelectionDelegate, observation: ObservationCD, newObservation: Bool, containerScheme: MDCContainerScheming?) {
         self.init(frame: CGRect.zero);
         self.scheme = containerScheme;
         self.delegate = delegate;
@@ -271,7 +271,7 @@ import Persistence
         formsHeader.reorderButton.isHidden = realFormCount <= 1;
     }
     
-    func setupObservation(observation: Observation) {
+    func setupObservation(observation: ObservationCD) {
         self.observation = observation;
         if let properties = self.observation?.properties as? [String: Any] {
             if (properties.keys.contains(ObservationKey.forms.key)) {
@@ -335,13 +335,13 @@ import Persistence
         var formSecondaryValue: String? = nil;
         if let primaryField = eventForm?.primaryFeedField, let primaryFieldName = primaryField[FieldKey.name.key] as? String {
             if let obsfield = observationForm[primaryFieldName] {
-                formPrimaryValue = Observation.fieldValueText(value: obsfield, field: primaryField)
+                formPrimaryValue = ObservationCD.fieldValueText(value: obsfield, field: primaryField)
             }
         }
         
         if let secondaryField = eventForm?.secondaryFeedField, let secondaryFieldName = secondaryField[FieldKey.name.key] as? String {
             if let obsfield = observationForm[secondaryFieldName] {
-                formSecondaryValue = Observation.fieldValueText(value: obsfield, field: secondaryField)
+                formSecondaryValue = ObservationCD.fieldValueText(value: obsfield, field: secondaryField)
             }
         }
         
@@ -421,13 +421,13 @@ import Persistence
         var formSecondaryValue: String? = nil;
         if let primaryField = eventForm?.primaryFeedField, let primaryFieldName = primaryField[FieldKey.name.key] as? String {
             if let obsfield = form[primaryFieldName] {
-                formPrimaryValue = Observation.fieldValueText(value: obsfield, field: primaryField)
+                formPrimaryValue = ObservationCD.fieldValueText(value: obsfield, field: primaryField)
             }
         }
         
         if let secondaryField = eventForm?.secondaryFeedField, let secondaryFieldName = secondaryField[FieldKey.name.key] as? String {
             if let obsfield = form[secondaryFieldName] {
-                formSecondaryValue = Observation.fieldValueText(value: obsfield, field: secondaryField)
+                formSecondaryValue = ObservationCD.fieldValueText(value: obsfield, field: secondaryField)
             }
         }
         
@@ -669,7 +669,7 @@ import Persistence
         setupFormDependentButtons();
     }
     
-    func formsReordered(observation: Observation) {
+    func formsReordered(observation: ObservationCD) {
         for card in cards {
             card.removeFromSuperview();
         }
@@ -720,7 +720,7 @@ extension ObservationEditCardCollectionViewController: ObservationCommonProperti
 
 extension ObservationEditCardCollectionViewController: AttachmentSelectionDelegate {
     
-    func attachmentFabTapped(_ attachment: Attachment, completionHandler handler: @escaping ((Bool) -> Void)) {
+    func attachmentFabTapped(_ attachment: AttachmentCD, completionHandler handler: @escaping ((Bool) -> Void)) {
         // delete the attachment
         attachment.markedForDeletion = true;
         attachment.dirty = true;
@@ -751,7 +751,7 @@ extension ObservationEditCardCollectionViewController: AttachmentSelectionDelega
         MDCSnackbarManager.default.show(message);
     }
     
-    func selectedAttachment(_ attachment: Attachment) {
+    func selectedAttachment(_ attachment: AttachmentCD) {
         if (attachment.url == nil && !attachment.hasLocalFile) {
             return;
         }
@@ -770,7 +770,7 @@ extension ObservationEditCardCollectionViewController: AttachmentSelectionDelega
         attachmentViewCoordinator?.start();
     }
     
-    func selectedNotCachedAttachment(_ attachment: Attachment, completionHandler handler: ((Bool) -> Void)) {
+    func selectedNotCachedAttachment(_ attachment: AttachmentCD, completionHandler handler: ((Bool) -> Void)) {
         if (attachment.url == nil) {
             return;
         }

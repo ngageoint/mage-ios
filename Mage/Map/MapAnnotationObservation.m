@@ -17,7 +17,7 @@
 
 @implementation MapAnnotationObservation
 
--(instancetype) initWithObservation: (Observation *) observation andAnnotation: (ObservationAnnotation *) annotation{
+-(instancetype) initWithObservation: (ObservationCD *) observation andAnnotation: (ObservationAnnotation *) annotation{
     self = [super initWithObservation:observation];
     if(self){
         self.annotation = annotation;
@@ -44,7 +44,7 @@
 -(MKCoordinateRegion) viewRegionOfMapView: (MKMapView *) mapView{
     CLLocationDistance latitudeMeters = 2500;
     CLLocationDistance longitudeMeters = 2500;
-    Observation *observation = [self observation];
+    ObservationCD *observation = [self observation];
     NSDictionary *properties = observation.properties;
     id accuracyProperty = [properties valueForKeyPath:@"accuracy"];
     if (accuracyProperty != nil) {

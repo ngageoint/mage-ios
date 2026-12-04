@@ -19,6 +19,6 @@ public extension ObservationImportant {
     @NSManaged var timestamp: Date?
     @NSManaged var reason: String?
     @NSManaged var userId: String?
-    @NSManaged var observation: Observation?
+    @NSManaged var observation: ObservationCD?
     
 }

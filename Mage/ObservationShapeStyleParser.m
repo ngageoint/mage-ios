@@ -20,7 +20,7 @@ static NSString * const STROKE_OPACITY_ELEMENT = @"strokeOpacity";
 static NSString * const STROKE_WIDTH_ELEMENT = @"strokeWidth";
 
 +(ObservationShapeStyle *) styleOfObservation: (NSManagedObject *) observation{
-    Observation *strongObservation = (Observation *)observation;
+    ObservationCD *strongObservation = (ObservationCD *)observation;
     ObservationShapeStyle *style = [[ObservationShapeStyle alloc] init];
     
     Form *form = strongObservation.primaryEventForm;

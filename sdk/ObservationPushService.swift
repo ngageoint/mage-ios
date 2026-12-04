@@ -23,7 +23,7 @@ public class ObservationPushService: NSObject {
     var fetchedResultsController: NSFetchedResultsController<NSFetchRequestResult>?;
     var favoritesFetchedResultsController: NSFetchedResultsController<NSFetchRequestResult>?;
     var importantFetchedResultsController: NSFetchedResultsController<NSFetchRequestResult>?;
-    var pushingObservations: [NSManagedObjectID : Observation] = [:]
+    var pushingObservations: [NSManagedObjectID : ObservationCD] = [:]
     var pushingFavorites: [NSManagedObjectID : ObservationFavorite] = [:]
     var pushingImportant: [String : ObservationImportant] = [:]
     
@@ -35,7 +35,7 @@ public class ObservationPushService: NSObject {
         self.started = true;
         let context = NSManagedObjectContext.mr_default();
         
-        self.fetchedResultsController = Observation.mr_fetchAllSorted(by: ObservationKey.timestamp.key,
+        self.fetchedResultsController = ObservationCD.mr_fetchAllSorted(by: ObservationKey.timestamp.key,
                                                                       ascending: false,
                                                                       with: NSPredicate(format: "\(ObservationKey.dirty.key) == true"),
                                                                       groupBy: nil,
@@ -89,7 +89,7 @@ public class ObservationPushService: NSObject {
     
     @objc func onTimerFire() {
         if !UserUtility.singleton.isTokenExpired && DataConnectionUtilities.shouldPushObservations() {
-            pushObservations(observations: fetchedResultsController?.fetchedObjects as? [Observation])
+            pushObservations(observations: fetchedResultsController?.fetchedObjects as? [ObservationCD])
             pushFavorites(favorites: self.favoritesFetchedResultsController?.fetchedObjects as? [ObservationFavorite])
             pushImportant(importants: self.importantFetchedResultsController?.fetchedObjects as? [ObservationImportant])
         }
@@ -109,7 +109,7 @@ public class ObservationPushService: NSObject {
         });
     }
     
-    public func pushObservations(observations: [Observation]?) {
+    public func pushObservations(observations: [ObservationCD]?) {
         guard let observations = observations else {
             return
         }
@@ -120,7 +120,7 @@ public class ObservationPushService: NSObject {
         NSLog("currently still pushing \(self.pushingObservations.count) observations")
         
         // only push observations that haven't already been told to be pushed
-        var observationsToPush: [NSManagedObjectID : Observation] = [:]
+        var observationsToPush: [NSManagedObjectID : ObservationCD] = [:]
         for observation in observations {
             do {
                 try observation.managedObjectContext?.obtainPermanentIDs(for: [observation])
@@ -140,7 +140,7 @@ public class ObservationPushService: NSObject {
         let manager = MageSessionManager.shared();
         for observation in observationsToPush.values {
             let observationID = observation.objectID;
-            let observationPushTask = Observation.operationToPushObservation(observation: observation) { task, response in
+            let observationPushTask = ObservationCD.operationToPushObservation(observation: observation) { task, response in
                 NSLog("Successfully submitted observation")
                 
                 guard let response = response as? [AnyHashable : Any] else {
@@ -183,7 +183,7 @@ public class ObservationPushService: NSObject {
                                         if let fieldAttachment = unfilteredFieldAttachments.first(where: { attachmentJson in
                                             return attachmentJson[AttachmentKey.name.key] as? String == name
                                         }) {
-                                            let attachment = Attachment.attachment(json: attachmentResponse, context: context)
+                                            let attachment = AttachmentCD.attachment(json: attachmentResponse, context: context)
                                             attachment?.observation = localObservation;
                                             attachment?.observationRemoteId = localObservation.remoteId;
                                             attachment?.dirty = true;
@@ -265,7 +265,7 @@ public class ObservationPushService: NSObject {
         NSLog("about to push an additional \(favoritesToPush.count) favorites")
         let manager = MageSessionManager.shared()
         for favorite in favoritesToPush.values {
-            let favoritePushTask = Observation.operationToPushFavorite(favorite: favorite) { task, response in
+            let favoritePushTask = ObservationCD.operationToPushFavorite(favorite: favorite) { task, response in
                 NSLog("Successfuly submitted favorite")
                 MagicalRecord.save { context in
                     let localFavorite = favorite.mr_(in: context)
@@ -301,7 +301,7 @@ public class ObservationPushService: NSObject {
         NSLog("about to push an additional \(importantsToPush.count) importants")
         let manager = MageSessionManager.shared();
         for (observationId, important) in importantsToPush {
-            let importantPushTask = Observation.operationToPushImportant(important: important) { task, response in
+            let importantPushTask = ObservationCD.operationToPushImportant(important: important) { task, response in
                 // verify that the current state in our data is the same as returned from the server
                 MagicalRecord.save { context in
                     if let response = response as? [AnyHashable : Any], let localImportant = important.mr_(in: context) {
@@ -345,7 +345,7 @@ public class ObservationPushService: NSObject {
 extension ObservationPushService : NSFetchedResultsControllerDelegate {
     public func controller(_ controller: NSFetchedResultsController<NSFetchRequestResult>, didChange anObject: Any, at indexPath: IndexPath?, for type: NSFetchedResultsChangeType, newIndexPath: IndexPath?) {
         
-        if let observation = anObject as? Observation {
+        if let observation = anObject as? ObservationCD {
             switch type {
             case .insert:
                 NSLog("observations inserted, push em")

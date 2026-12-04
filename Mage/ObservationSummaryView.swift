@@ -9,9 +9,9 @@
 import Foundation
 import Persistence
 
-class ObservationSummaryView: CommonSummaryView<Observation, ObservationActionsDelegate> {
+class ObservationSummaryView: CommonSummaryView<ObservationCD, ObservationActionsDelegate> {
     
-    private weak var observation: Observation?;
+    private weak var observation: ObservationCD?;
     private var didSetUpConstraints = false;
     private var timeText: String = ""
     private var fetchedResultsController: NSFetchedResultsController<User>?
@@ -104,7 +104,7 @@ class ObservationSummaryView: CommonSummaryView<Observation, ObservationActionsD
         super.updateConstraints();
     }
     
-    func populate(observation: Observation, actionsDelegate: ObservationActionsDelegate? = nil) {
+    func populate(observation: ObservationCD, actionsDelegate: ObservationActionsDelegate? = nil) {
         self.observation = observation;
         
         if (self.imageOverride != nil) {

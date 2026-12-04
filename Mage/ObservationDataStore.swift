@@ -83,7 +83,7 @@ extension ObservationDataStore: UITableViewDataSource {
     }
     
     func configure(cell: ObservationListCardCell, at indexPath: IndexPath) {
-        let observation: Observation = self.observations?.fetchedResultsController.object(at: indexPath) as! Observation;
+        let observation: ObservationCD = self.observations?.fetchedResultsController.object(at: indexPath) as! ObservationCD;
         cell.configure(observation: observation, scheme: scheme, actionsDelegate: observationActionsDelegate, attachmentSelectionDelegate: attachmentSelectionDelegate)
     }
 }

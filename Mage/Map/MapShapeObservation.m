@@ -21,7 +21,7 @@
 
 static float paddingPercentage = .1;
 
-+(MapShapeObservation *) createWithObservation: (Observation *) observation andMapShape: (GPKGMapShape *) shape{
++(MapShapeObservation *) createWithObservation: (ObservationCD *) observation andMapShape: (GPKGMapShape *) shape{
     
     MapShapeObservation *observationShape = nil;
     switch (shape.shapeType) {
@@ -37,7 +37,7 @@ static float paddingPercentage = .1;
     return observationShape;
 }
 
--(instancetype) initWithObservation: (Observation *) observation andMapShape: (GPKGMapShape *) shape{
+-(instancetype) initWithObservation: (ObservationCD *) observation andMapShape: (GPKGMapShape *) shape{
     self = [super initWithObservation:observation];
     if(self){
         self.shape = shape;

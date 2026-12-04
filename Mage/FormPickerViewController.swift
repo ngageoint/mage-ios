@@ -76,7 +76,7 @@ class ButtonFooterView: UICollectionReusableView {
     weak var delegate: FormPickedDelegate?;
     var forms: [Form] = []
     var scheme: MDCContainerScheming?;
-    weak var observation: Observation?;
+    weak var observation: ObservationCD?;
     var formIdCount: [Int : Int] = [ : ];
     var didSetupConstraints = false
     
@@ -120,7 +120,7 @@ class ButtonFooterView: UICollectionReusableView {
         fatalError("This class does not support NSCoding")
     }
     
-    @objc public convenience init(delegate: FormPickedDelegate? = nil, forms: [Form]? = nil, observation: Observation? = nil, scheme: MDCContainerScheming?) {
+    @objc public convenience init(delegate: FormPickedDelegate? = nil, forms: [Form]? = nil, observation: ObservationCD? = nil, scheme: MDCContainerScheming?) {
         self.init(frame: CGRect.zero)
         self.delegate = delegate
         if let forms = forms {

@@ -60,7 +60,7 @@ static NSString *garsTitle = @"GARS";
 @property (strong, nonatomic) MDCFilledTextField *garsField;
 @property (strong, nonatomic) NSNumberFormatter *decimalFormatter;
 @property (nonatomic) double lastAnnotationSelectedTime;
-@property (nonatomic, strong) Observation *observation;
+@property (nonatomic, strong) ObservationCD *observation;
 @property (strong, nonatomic) GPKGMapPoint *selectedMapPoint;
 @property (strong, nonatomic) id<MDCContainerScheming> scheme;
 
@@ -1043,7 +1043,7 @@ static NSString *garsTitle = @"GARS";
                     for (GPKGMapPoint *point in points) {
                         [checkPoints addObject:[self.shapeConverter toPointWithMapPoint:point]];
                     }
-                    formRectangle = [Observation isRectangleWithPoints:checkPoints];
+                    formRectangle = [ObservationCD isRectangleWithPoints:checkPoints];
                 }
                 if (!formRectangle) {
                     // Points currently do not form a rectangle

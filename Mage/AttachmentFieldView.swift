@@ -19,7 +19,7 @@ import Persistence
 }
 
 class AttachmentFieldView : BaseFieldView {
-    private var attachments: [Attachment]?;
+    private var attachments: [AttachmentCD]?;
     private weak var attachmentSelectionDelegate: AttachmentSelectionDelegate?;
     var attachmentCreationCoordinator: AttachmentCreationCoordinator?;
     private var heightConstraint: NSLayoutConstraint?;
@@ -200,7 +200,7 @@ class AttachmentFieldView : BaseFieldView {
         fatalError("This class does not support NSCoding")
     }
     
-    init(field: [String: Any], editMode: Bool = true, delegate: (ObservationFormFieldListener & FieldSelectionDelegate)? = nil, value: [Attachment]? = nil, attachmentSelectionDelegate: AttachmentSelectionDelegate? = nil, attachmentCreationCoordinator: AttachmentCreationCoordinator? = nil) {
+    init(field: [String: Any], editMode: Bool = true, delegate: (ObservationFormFieldListener & FieldSelectionDelegate)? = nil, value: [AttachmentCD]? = nil, attachmentSelectionDelegate: AttachmentSelectionDelegate? = nil, attachmentCreationCoordinator: AttachmentCreationCoordinator? = nil) {
         super.init(field: field, delegate: delegate, value: value, editMode: editMode);
         
         self.min = field[FieldKey.min.key] as? NSNumber;
@@ -309,26 +309,26 @@ class AttachmentFieldView : BaseFieldView {
     }
     
     override func setValue(_ value: Any?) {
-        setValue(value as? [Attachment]);
+        setValue(value as? [AttachmentCD]);
     }
     
-    func setValue(_ value: [Attachment]? = nil) {
+    func setValue(_ value: [AttachmentCD]? = nil) {
         self.attachments = value;
         setCollectionData(attachments: self.attachments);
     }
     
-    func setValue(set: Set<Attachment>? = nil) {
+    func setValue(set: Set<AttachmentCD>? = nil) {
         setValue(Array(set ?? Set()))
     }
     
-    func addAttachment(_ attachment: Attachment) {
+    func addAttachment(_ attachment: AttachmentCD) {
         var attachments = self.attachments ?? [];
         attachments.append(attachment);
         self.attachments = attachments
         setCollectionData(attachments: attachments);
     }
     
-    func removeAttachment(_ attachment: Attachment) {
+    func removeAttachment(_ attachment: AttachmentCD) {
         if var attachments = self.attachments, let index = attachments.firstIndex(of: attachment) {
             attachments.remove(at: index)
             self.attachments = attachments
@@ -336,7 +336,7 @@ class AttachmentFieldView : BaseFieldView {
         }
     }
     
-    func setCollectionData(attachments: [Attachment]?) {
+    func setCollectionData(attachments: [AttachmentCD]?) {
         if let attachments {
             attachmentCollectionDataStore.attachments = attachments;
         }
@@ -431,9 +431,9 @@ class AttachmentFieldView : BaseFieldView {
 }
 
 extension AttachmentFieldView : AttachmentCreationCoordinatorDelegate {
-    func attachmentCreated(attachment: Attachment) {
+    func attachmentCreated(attachment: AttachmentCD) {
         self.addAttachment(attachment);
-        delegate?.fieldValueChanged(field, value: [attachment] as Set<Attachment>);
+        delegate?.fieldValueChanged(field, value: [attachment] as Set<AttachmentCD>);
     }
     
     func attachmentCreated(fieldValue: [String : AnyHashable]) {
@@ -450,7 +450,7 @@ extension AttachmentFieldView : AttachmentCreationCoordinatorDelegate {
 }
 
 extension AttachmentFieldView : AttachmentSelectionDelegate {
-    func selectedAttachment(_ attachment: Attachment) {
+    func selectedAttachment(_ attachment: AttachmentCD) {
         attachmentSelectionDelegate?.selectedAttachment(attachment);
     }
     
@@ -458,11 +458,11 @@ extension AttachmentFieldView : AttachmentSelectionDelegate {
         attachmentSelectionDelegate?.selectedUnsentAttachment(unsentAttachment);
     }
     
-    func selectedNotCachedAttachment(_ attachment: Attachment, completionHandler handler: @escaping ((Bool) -> Void)) {
+    func selectedNotCachedAttachment(_ attachment: AttachmentCD, completionHandler handler: @escaping ((Bool) -> Void)) {
         attachmentSelectionDelegate?.selectedNotCachedAttachment(attachment, completionHandler: handler);
     }
     
-    func attachmentFabTapped(_ attachment: Attachment, completionHandler handler: @escaping ((Bool) -> Void)) {
+    func attachmentFabTapped(_ attachment: AttachmentCD, completionHandler handler: @escaping ((Bool) -> Void)) {
         attachmentSelectionDelegate?.attachmentFabTapped(attachment, completionHandler: { [self] deleted in
             attachmentCollectionView.reloadData();
             setNeedsUpdateConstraints();

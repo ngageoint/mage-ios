@@ -16,23 +16,23 @@ import Persistence
     
     @objc public var timestamp: Date?
     @objc public var name: String?
-    @objc public var _observation: Observation?
+    @objc public var _observation: ObservationCD?
     @objc public var selected: Bool = false
     @objc public var animateDrop: Bool = false
     var point: Bool = false
     var observationId: String?
     
-    @objc public var observation: Observation? {
+    @objc public var observation: ObservationCD? {
         get {
             guard let observationId = observationId else {
                 return _observation
             }
 
-            return Observation.mr_findFirst(byAttribute: "remoteId", withValue: observationId, in: NSManagedObjectContext.mr_default())
+            return ObservationCD.mr_findFirst(byAttribute: "remoteId", withValue: observationId, in: NSManagedObjectContext.mr_default())
         }
     }
     
-    @objc public convenience init(observation: Observation, geometry: SFGeometry? = nil) {
+    @objc public convenience init(observation: ObservationCD, geometry: SFGeometry? = nil) {
         
         let geometry: SFGeometry? = geometry ?? observation.geometry
         guard let geometry = geometry else {
@@ -49,7 +49,7 @@ import Persistence
         }
     }
     
-    @objc public convenience init(observation: Observation, location: CLLocationCoordinate2D) {
+    @objc public convenience init(observation: ObservationCD, location: CLLocationCoordinate2D) {
         self.init()
       
         observationId = observation.remoteId

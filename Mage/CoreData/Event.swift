@@ -66,7 +66,7 @@ extension Event {
         return false;
     }
     
-    @objc public func form(observation: Observation) -> Form? {
+    @objc public func form(observation: ObservationCD) -> Form? {
         return observation.primaryEventForm;
     }
     

@@ -73,12 +73,12 @@ class UserViewController : UITableViewController {
 }
 
 extension UserViewController : ObservationActionsDelegate {
-    func viewObservation(_ observation: Observation) {
+    func viewObservation(_ observation: ObservationCD) {
         let ovc = ObservationViewCardCollectionViewController(observation: observation, scheme: self.scheme);
         self.navigationController?.pushViewController(ovc, animated: true);
     }
     
-    func favoriteObservation(_ observation: Observation, completion: ((Observation?) -> Void)?) {
+    func favoriteObservation(_ observation: ObservationCD, completion: ((ObservationCD?) -> Void)?) {
         observation.toggleFavorite { (_, _) in
             observation.managedObjectContext?.refresh(observation, mergeChanges: false);
             completion?(observation);
@@ -90,7 +90,7 @@ extension UserViewController : ObservationActionsDelegate {
         MDCSnackbarManager.default.show(MDCSnackbarMessage(text: "Location \(locationString) copied to clipboard"))
     }
     
-    func getDirectionsToObservation(_ observation: Observation, sourceView: UIView? = nil) {
+    func getDirectionsToObservation(_ observation: ObservationCD, sourceView: UIView? = nil) {
         guard let observationLocation = observation.location else {
             return;
         }
@@ -104,7 +104,7 @@ extension UserViewController : ObservationActionsDelegate {
 
 extension UserViewController : AttachmentSelectionDelegate {
 
-    func selectedAttachment(_ attachment: Attachment) {
+    func selectedAttachment(_ attachment: AttachmentCD) {
         if (attachment.url != nil) {
             let attachmentCoordinator: AttachmentViewCoordinator = AttachmentViewCoordinator(rootViewController: self.navigationController!, attachment: attachment, delegate: self, scheme: scheme);
             childCoordinators.append(attachmentCoordinator);
@@ -118,7 +118,7 @@ extension UserViewController : AttachmentSelectionDelegate {
         attachmentCoordinator.start();
     }
     
-    func selectedNotCachedAttachment(_ attachment: Attachment, completionHandler handler: ((Bool) -> Void)) {
+    func selectedNotCachedAttachment(_ attachment: AttachmentCD, completionHandler handler: ((Bool) -> Void)) {
         if (attachment.url != nil) {
             let attachmentCoordinator: AttachmentViewCoordinator = AttachmentViewCoordinator(rootViewController: self.navigationController!, attachment: attachment, delegate: self, scheme: scheme);
             childCoordinators.append(attachmentCoordinator);

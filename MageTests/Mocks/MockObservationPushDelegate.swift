@@ -12,11 +12,11 @@ import Persistence
 
 class MockObservationPushDelegate: NSObject, ObservationPushDelegate {
     var didPushCalled = false;
-    var pushedObservation: Observation?;
+    var pushedObservation: ObservationCD?;
     var success = false;
     var error: Error?
     
-    func didPush(observation: Observation, success: Bool, error: Error?) {
+    func didPush(observation: ObservationCD, success: Bool, error: Error?) {
         didPushCalled = true
         pushedObservation = observation
         self.success = success;

@@ -63,7 +63,7 @@
  * @param annotationId annotation id
  * @return observation
  */
--(Observation *) observationOfAnnotationId: (NSUInteger) annotationId;
+-(ObservationCD *) observationOfAnnotationId: (NSUInteger) annotationId;
 
 /**
  * Get an observation by annotation id number, either an annotation observation or a selected shape marker
@@ -71,7 +71,7 @@
  * @param annotationId annotation id
  * @return observation
  */
--(Observation *) observationOfAnnotationIdNumber: (NSNumber *) annotationId;
+-(ObservationCD *) observationOfAnnotationIdNumber: (NSNumber *) annotationId;
 
 /**
  * Check if the map observation is an annotation

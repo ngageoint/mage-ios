@@ -374,9 +374,9 @@ class FormPickerTests: KIFSpec {
                 ];
                 
                 MageCoreDataFixtures.addObservationToCurrentEvent(observationJson: baseObservationJson)
-                let observations = Observation.mr_findAll();
+                let observations = ObservationCD.mr_findAll();
                 expect(observations?.count).to(equal(1));
-                let observation: Observation = observations![0] as! Observation;
+                let observation: ObservationCD = observations![0] as! ObservationCD;
                 
                 formPicker = FormPickerViewController(delegate: delegate, forms: forms, observation: observation, scheme: MAGEScheme.scheme());
                 
@@ -455,9 +455,9 @@ class FormPickerTests: KIFSpec {
                 ];
                 
                 MageCoreDataFixtures.addObservationToCurrentEvent(observationJson: baseObservationJson)
-                let observations = Observation.mr_findAll();
+                let observations = ObservationCD.mr_findAll();
                 expect(observations?.count).to(equal(1));
-                let observation: Observation = observations![0] as! Observation;
+                let observation: ObservationCD = observations![0] as! ObservationCD;
                 
                 formPicker = FormPickerViewController(delegate: delegate, forms: forms, observation: observation, scheme: MAGEScheme.scheme());
                 

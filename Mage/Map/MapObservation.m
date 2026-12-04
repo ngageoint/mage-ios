@@ -10,13 +10,13 @@
 
 @interface MapObservation ()
 
-@property (nonatomic, strong) Observation *observation;
+@property (nonatomic, strong) ObservationCD *observation;
 
 @end
 
 @implementation MapObservation
 
--(instancetype) initWithObservation: (Observation *) observation{
+-(instancetype) initWithObservation: (ObservationCD *) observation{
     self = [super init];
     if(self){
         self.observation = observation;
@@ -24,7 +24,7 @@
     return self;
 }
 
--(Observation *) observation{
+-(ObservationCD *) observation{
     return _observation;
 }
 

@@ -10,5 +10,5 @@ import Foundation
 import Persistence
 
 protocol ObservationPushDelegate where Self: NSObject {
-    func didPush(observation: Observation, success: Bool, error: Error?);
+    func didPush(observation: ObservationCD, success: Bool, error: Error?);
 }

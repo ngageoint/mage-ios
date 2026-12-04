@@ -39,7 +39,7 @@ extension CoreDataTests {
             ]
             
             _ = try await PersistenceContext.current!.persistence.write { context in
-                for observation in (try? context.fetchObjects(Observation.self)) ?? [] {
+                for observation in (try? context.fetchObjects(ObservationCD.self)) ?? [] {
                     context.delete(observation)
                 }
                 for user in (try? context.fetchObjects(User.self)) ?? [] {
@@ -49,7 +49,7 @@ extension CoreDataTests {
             await PersistenceTestUtilities
                 .waitForCountOfEntity(
                     PersistenceContext.current!.persistence,
-                    Observation.self,
+                    ObservationCD.self,
                     0
                 )
             
@@ -61,7 +61,7 @@ extension CoreDataTests {
                 )
             
             try await PersistenceContext.current!.persistence.write { context in
-                Observation
+                ObservationCD
                     .create(
                         feature: json,
                         context: context
@@ -72,7 +72,7 @@ extension CoreDataTests {
             await PersistenceTestUtilities
                 .waitForCountOfEntity(
                     PersistenceContext.current!.persistence,
-                    Observation.self,
+                    ObservationCD.self,
                     1
                 )
             
@@ -108,7 +108,7 @@ extension CoreDataTests {
             ]
             
             _ = try await PersistenceContext.current!.persistence.write { context in
-                for observation in (try? context.fetchObjects(Observation.self)) ?? [] {
+                for observation in (try? context.fetchObjects(ObservationCD.self)) ?? [] {
                     context.delete(observation)
                 }
                 for user in (try? context.fetchObjects(User.self)) ?? [] {
@@ -121,7 +121,7 @@ extension CoreDataTests {
             await PersistenceTestUtilities
                 .waitForCountOfEntity(
                     PersistenceContext.current!.persistence,
-                    Observation.self,
+                    ObservationCD.self,
                     0
                 )
             await PersistenceTestUtilities
@@ -132,7 +132,7 @@ extension CoreDataTests {
                 )
             
             try await PersistenceContext.current!.persistence.write { context in
-                Observation
+                ObservationCD
                     .create(
                         feature: json,
                         context: context
@@ -143,7 +143,7 @@ extension CoreDataTests {
             await PersistenceTestUtilities
                 .waitForCountOfEntity(
                     PersistenceContext.current!.persistence,
-                    Observation.self,
+                    ObservationCD.self,
                     1
                 )
             
@@ -175,10 +175,10 @@ extension CoreDataTests {
             )
             
             try await PersistenceContext.current!.persistence.write { context in
-                for observation in (try? context.fetchObjects(Observation.self)) ?? [] {
+                for observation in (try? context.fetchObjects(ObservationCD.self)) ?? [] {
                     context.delete(observation)
                 }
-                let observation = Observation(context: context)
+                let observation = ObservationCD(context: context)
                 observation.remoteId = "observationabc"
                 observation.dirty = false
                 try context.obtainPermanentIDs(for: [observation])
@@ -187,7 +187,7 @@ extension CoreDataTests {
             await PersistenceTestUtilities
                 .waitForCountOfEntity(
                     PersistenceContext.current!.persistence,
-                    Observation.self,
+                    ObservationCD.self,
                     1
                 )
 
@@ -198,7 +198,7 @@ extension CoreDataTests {
             
 
             try await PersistenceContext.current!.persistence.write { context in
-                Observation
+                ObservationCD
                     .create(
                         feature: json,
                         context: context
@@ -209,7 +209,7 @@ extension CoreDataTests {
             await PersistenceTestUtilities
                 .waitForCountOfEntity(
                     PersistenceContext.current!.persistence,
-                    Observation.self,
+                    ObservationCD.self,
                     1,
                     predicate: NSPredicate(format: "userId = %@", "userabc")
                 )
@@ -240,7 +240,7 @@ extension CoreDataTests {
                 ]
             )
             _ = try await PersistenceContext.current!.persistence.write { context in
-                for observation in (try? context.fetchObjects(Observation.self)) ?? [] {
+                for observation in (try? context.fetchObjects(ObservationCD.self)) ?? [] {
                     context.delete(observation)
                 }
             }
@@ -256,7 +256,7 @@ extension CoreDataTests {
             
             
             try await PersistenceContext.current!.persistence.write { context in
-                let observation = Observation(context: context)
+                let observation = ObservationCD(context: context)
                 observation.remoteId = "observationabc"
                 observation.dirty = false
                 let user = try context.fetchFirst(User.self)
@@ -272,13 +272,13 @@ extension CoreDataTests {
             await PersistenceTestUtilities
                 .waitForCountOfEntity(
                     PersistenceContext.current!.persistence,
-                    Observation.self,
+                    ObservationCD.self,
                     1
                 )
             
 
             try await PersistenceContext.current!.persistence.write { context in
-                Observation
+                ObservationCD
                     .create(
                         feature: json,
                         context: context
@@ -288,7 +288,7 @@ extension CoreDataTests {
             await PersistenceTestUtilities
                 .waitForCountOfEntity(
                     PersistenceContext.current!.persistence,
-                    Observation.self,
+                    ObservationCD.self,
                     1,
                     predicate: NSPredicate(format: "userId = %@", "userabc")
                 )

@@ -14,7 +14,7 @@ import Persistence
     
     private var constructed = false;
     private var didSetUpConstraints = false;
-    private var observation: Observation?;
+    private var observation: ObservationCD?;
     private weak var actionsDelegate: ObservationActionsDelegate?;
     
     private lazy var card: MDCCard = {
@@ -69,7 +69,7 @@ import Persistence
         }
     }
     
-    public func configure(observation: Observation, scheme: MDCContainerScheming?, actionsDelegate: ObservationActionsDelegate?, attachmentSelectionDelegate: AttachmentSelectionDelegate?) {
+    public func configure(observation: ObservationCD, scheme: MDCContainerScheming?, actionsDelegate: ObservationActionsDelegate?, attachmentSelectionDelegate: AttachmentSelectionDelegate?) {
         self.observation = observation;
         card.accessibilityLabel = "observation card \(observation.objectID.uriRepresentation().absoluteString)"
         self.actionsDelegate = actionsDelegate;

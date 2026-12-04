@@ -21,14 +21,14 @@
     return routes;
 }
 
-- (RouteMethod *) push: (Attachment *) attachment {
+- (RouteMethod *) push: (AttachmentCD *) attachment {
     RouteMethod *method = [[RouteMethod alloc] init];
     method.method = @"PUT";
     method.route = [NSString stringWithFormat:@"%@/attachments/%@", attachment.observation.url, attachment.remoteId];
     return method;
 }
 
-- (RouteMethod *) deleteRoute: (Attachment *) attachment {
+- (RouteMethod *) deleteRoute: (AttachmentCD *) attachment {
     RouteMethod *method = [[RouteMethod alloc] init];
     method.method = @"DELETE";
     method.route = [NSString stringWithFormat:@"%@/attachments/%@", attachment.observation.url, attachment.remoteId];

@@ -9,16 +9,16 @@
 #import <Foundation/Foundation.h>
 #import "RouteMethod.h"
 
-@class Attachment;
-@class Observation;
+@class AttachmentCD;
+@class ObservationCD;
 NS_ASSUME_NONNULL_BEGIN
 
 @interface AttachmentRoutes : NSObject
 
 + (instancetype) singleton;
 
-- (RouteMethod *) push: (Attachment *) attachment;
-- (RouteMethod *) deleteRoute: (Attachment *) attachment;
+- (RouteMethod *) push: (AttachmentCD *) attachment;
+- (RouteMethod *) deleteRoute: (AttachmentCD *) attachment;
 
 @end
 

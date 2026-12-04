@@ -141,7 +141,7 @@ class MainMageMapView: MageMapView, FilteredObservationsMap, FilteredUsersMap, B
         initiateMapMixins()
         
         viewObservationNotificationObserver = NotificationCenter.default.addObserver(forName: .ViewObservation, object: nil, queue: .main) { [weak self] notification in
-            if let observation = notification.object as? Observation {
+            if let observation = notification.object as? ObservationCD {
                 self?.viewObservation(observation)
             }
         }
@@ -171,7 +171,7 @@ class MainMageMapView: MageMapView, FilteredObservationsMap, FilteredUsersMap, B
         navigationController?.pushViewController(fivc, animated: true)
     }
     
-    func viewObservation(_ observation: Observation) {
+    func viewObservation(_ observation: ObservationCD) {
         NotificationCenter.default.post(name: .MapAnnotationFocused, object: nil)
         let ovc = ObservationViewCardCollectionViewController(observation: observation, scheme: scheme)
         navigationController?.pushViewController(ovc, animated: true)

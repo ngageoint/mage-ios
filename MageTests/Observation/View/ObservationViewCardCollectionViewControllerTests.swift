@@ -118,9 +118,9 @@ class ObservationViewCardCollectionViewControllerTests: KIFSpec {
                 
                 UserDefaults.standard.currentUserId = "userabc";
                 
-                let observations = Observation.mr_findAll();
+                let observations = ObservationCD.mr_findAll();
                 expect(observations?.count).to(equal(1));
-                let observation: Observation = observations![0] as! Observation;
+                let observation: ObservationCD = observations![0] as! ObservationCD;
                 NSManagedObjectContext.mr_default().mr_saveToPersistentStoreAndWait();
                 let observationViewController: ObservationViewCardCollectionViewController = ObservationViewCardCollectionViewController(observation: observation, scheme: MAGEScheme.scheme());
                 controller.pushViewController(observationViewController, animated: true);
@@ -147,9 +147,9 @@ class ObservationViewCardCollectionViewControllerTests: KIFSpec {
                 
                 UserDefaults.standard.currentUserId = "userabc";
                 
-                let observations = Observation.mr_findAll();
+                let observations = ObservationCD.mr_findAll();
                 expect(observations?.count).to(equal(1));
-                let observation: Observation = observations![0] as! Observation;
+                let observation: ObservationCD = observations![0] as! ObservationCD;
                 observation.dirty = true;
                 NSManagedObjectContext.mr_default().mr_saveToPersistentStoreAndWait();
                 let observationViewController: ObservationViewCardCollectionViewController = ObservationViewCardCollectionViewController(observation: observation, scheme: MAGEScheme.scheme());
@@ -177,9 +177,9 @@ class ObservationViewCardCollectionViewControllerTests: KIFSpec {
                 
                 UserDefaults.standard.currentUserId = "userabc";
                 
-                let observations = Observation.mr_findAll();
+                let observations = ObservationCD.mr_findAll();
                 expect(observations?.count).to(equal(1));
-                let observation: Observation = observations![0] as! Observation;
+                let observation: ObservationCD = observations![0] as! ObservationCD;
                 observation.dirty = true;
                 NSManagedObjectContext.mr_default().mr_saveToPersistentStoreAndWait();
                 let observationViewController: ObservationViewCardCollectionViewController = ObservationViewCardCollectionViewController(observation: observation, scheme: MAGEScheme.scheme());
@@ -212,9 +212,9 @@ class ObservationViewCardCollectionViewControllerTests: KIFSpec {
                 
                 UserDefaults.standard.currentUserId = "userabc";
                 
-                let observations = Observation.mr_findAll();
+                let observations = ObservationCD.mr_findAll();
                 expect(observations?.count).to(equal(1));
-                let observation: Observation = observations![0] as! Observation;
+                let observation: ObservationCD = observations![0] as! ObservationCD;
                 observation.dirty = true;
                 NSManagedObjectContext.mr_default().mr_saveToPersistentStoreAndWait();
                 let observationViewController: ObservationViewCardCollectionViewController = ObservationViewCardCollectionViewController(observation: observation, scheme: MAGEScheme.scheme());
@@ -240,9 +240,9 @@ class ObservationViewCardCollectionViewControllerTests: KIFSpec {
                 
                 UserDefaults.standard.currentUserId = "userabc";
                 
-                let observations = Observation.mr_findAll();
+                let observations = ObservationCD.mr_findAll();
                 expect(observations?.count).to(equal(1));
-                let observation: Observation = observations![0] as! Observation;
+                let observation: ObservationCD = observations![0] as! ObservationCD;
                 observation.dirty = true;
                 NSManagedObjectContext.mr_default().mr_saveToPersistentStoreAndWait();
                 let observationViewController: ObservationViewCardCollectionViewController = ObservationViewCardCollectionViewController(observation: observation, scheme: MAGEScheme.scheme());
@@ -273,9 +273,9 @@ class ObservationViewCardCollectionViewControllerTests: KIFSpec {
                 
                 UserDefaults.standard.currentUserId = "userabc";
                 
-                let observations = Observation.mr_findAll();
+                let observations = ObservationCD.mr_findAll();
                 expect(observations?.count).to(equal(1));
-                let observation: Observation = observations![0] as! Observation;
+                let observation: ObservationCD = observations![0] as! ObservationCD;
                 observation.dirty = true;
                 NSManagedObjectContext.mr_default().mr_saveToPersistentStoreAndWait();
                 controller.pushViewController(UIViewController(), animated: false);
@@ -311,9 +311,9 @@ class ObservationViewCardCollectionViewControllerTests: KIFSpec {
                 
                 UserDefaults.standard.currentUserId = "userabc";
                 
-                let observations = Observation.mr_findAll();
+                let observations = ObservationCD.mr_findAll();
                 expect(observations?.count).to(equal(1));
-                let observation: Observation = observations![0] as! Observation;
+                let observation: ObservationCD = observations![0] as! ObservationCD;
                 observation.dirty = true;
                 NSManagedObjectContext.mr_default().mr_saveToPersistentStoreAndWait();
                 controller.pushViewController(UIViewController(), animated: true);
@@ -343,9 +343,9 @@ class ObservationViewCardCollectionViewControllerTests: KIFSpec {
                 
                 UserDefaults.standard.currentUserId = "userabc";
                 
-                let observations = Observation.mr_findAll();
+                let observations = ObservationCD.mr_findAll();
                 expect(observations?.count).to(equal(1));
-                let observation: Observation = observations![0] as! Observation;
+                let observation: ObservationCD = observations![0] as! ObservationCD;
                 observation.dirty = true;
                 NSManagedObjectContext.mr_default().mr_saveToPersistentStoreAndWait();
                 let observationViewController: ObservationViewCardCollectionViewController = ObservationViewCardCollectionViewController(observation: observation, scheme: MAGEScheme.scheme());
@@ -373,9 +373,9 @@ class ObservationViewCardCollectionViewControllerTests: KIFSpec {
                 
                 UserDefaults.standard.currentUserId = "userabc";
                 
-                let observations = Observation.mr_findAll();
+                let observations = ObservationCD.mr_findAll();
                 expect(observations?.count).to(equal(1));
-                let observation: Observation = observations![0] as! Observation;
+                let observation: ObservationCD = observations![0] as! ObservationCD;
                 observation.dirty = true;
                 NSManagedObjectContext.mr_default().mr_saveToPersistentStoreAndWait();
                 let observationViewController: ObservationViewCardCollectionViewController = ObservationViewCardCollectionViewController(observation: observation, scheme: MAGEScheme.scheme());
@@ -401,9 +401,9 @@ class ObservationViewCardCollectionViewControllerTests: KIFSpec {
                 
                 UserDefaults.standard.currentUserId = "userabc";
                 
-                let observations = Observation.mr_findAll();
+                let observations = ObservationCD.mr_findAll();
                 expect(observations?.count).to(equal(1));
-                let observation: Observation = observations![0] as! Observation;
+                let observation: ObservationCD = observations![0] as! ObservationCD;
                 observation.dirty = true;
                 NSManagedObjectContext.mr_default().mr_saveToPersistentStoreAndWait();
                 let scheme = MAGEScheme.scheme();
@@ -430,9 +430,9 @@ class ObservationViewCardCollectionViewControllerTests: KIFSpec {
                 
                 UserDefaults.standard.currentUserId = "userabc";
                 
-                let observations = Observation.mr_findAll();
+                let observations = ObservationCD.mr_findAll();
                 expect(observations?.count).to(equal(1));
-                let observation: Observation = observations![0] as! Observation;
+                let observation: ObservationCD = observations![0] as! ObservationCD;
                 observation.dirty = true;
                 NSManagedObjectContext.mr_default().mr_saveToPersistentStoreAndWait();
                 let scheme = MAGEScheme.scheme();
@@ -459,9 +459,9 @@ class ObservationViewCardCollectionViewControllerTests: KIFSpec {
                 
                 UserDefaults.standard.currentUserId = "userabc";
                 
-                let observations = Observation.mr_findAll();
+                let observations = ObservationCD.mr_findAll();
                 expect(observations?.count).to(equal(1));
-                let observation: Observation = observations![0] as! Observation;
+                let observation: ObservationCD = observations![0] as! ObservationCD;
                 observation.dirty = true;
                 NSManagedObjectContext.mr_default().mr_saveToPersistentStoreAndWait();
                 let scheme = MAGEScheme.scheme();
@@ -510,9 +510,9 @@ class ObservationViewCardCollectionViewControllerTests: KIFSpec {
                 
                 UserDefaults.standard.currentUserId = "userabc";
                 
-                let observations = Observation.mr_findAll();
+                let observations = ObservationCD.mr_findAll();
                 expect(observations?.count).to(equal(1));
-                let observation: Observation = observations![0] as! Observation;
+                let observation: ObservationCD = observations![0] as! ObservationCD;
                 observation.dirty = true;
                 NSManagedObjectContext.mr_default().mr_saveToPersistentStoreAndWait();
                 let scheme = MAGEScheme.scheme();
@@ -549,9 +549,9 @@ class ObservationViewCardCollectionViewControllerTests: KIFSpec {
                 
                 UserDefaults.standard.currentUserId = "userabc";
                 
-                let observations = Observation.mr_findAll();
+                let observations = ObservationCD.mr_findAll();
                 expect(observations?.count).to(equal(1));
-                let observation: Observation = observations![0] as! Observation;
+                let observation: ObservationCD = observations![0] as! ObservationCD;
                 observation.dirty = true;
                 NSManagedObjectContext.mr_default().mr_saveToPersistentStoreAndWait();
                 let scheme = MAGEScheme.scheme();

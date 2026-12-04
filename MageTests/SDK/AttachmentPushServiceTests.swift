@@ -122,7 +122,7 @@ class AttachmentPushServiceTests: QuickSpec {
                 ]
                 MageCoreDataFixtures.addObservationToCurrentEvent(observationJson: observationJsonToSaveInDb)
                 
-                guard let observation: Observation = Observation.mr_findFirst() else {
+                guard let observation: ObservationCD = ObservationCD.mr_findFirst() else {
                     Nimble.fail()
                     return;
                 }
@@ -139,7 +139,7 @@ class AttachmentPushServiceTests: QuickSpec {
                 expect(idStubCalled).toEventually(beTrue());
                 expect(createStubCalled).toEventually(beTrue());
                 
-                expect(Observation.mr_findFirst()!.dirty).toEventually(equal(false));
+                expect(ObservationCD.mr_findFirst()!.dirty).toEventually(equal(false));
             }
         }
     }

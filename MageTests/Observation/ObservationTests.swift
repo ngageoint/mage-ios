@@ -24,9 +24,9 @@ class ObservationTests: KIFSpec {
             
             beforeEach {
                 TestHelpers.clearAndSetUpStack();
-                expect(Observation.mr_findAll(in: NSManagedObjectContext.mr_default())?.count).toEventually(equal(0), timeout: DispatchTimeInterval.seconds(2), pollInterval: DispatchTimeInterval.milliseconds(200), description: "Observations still exist in default");
+                expect(ObservationCD.mr_findAll(in: NSManagedObjectContext.mr_default())?.count).toEventually(equal(0), timeout: DispatchTimeInterval.seconds(2), pollInterval: DispatchTimeInterval.milliseconds(200), description: "Observations still exist in default");
                 
-                expect(Observation.mr_findAll(in: NSManagedObjectContext.mr_rootSaving())?.count).toEventually(equal(0), timeout: DispatchTimeInterval.seconds(10), pollInterval: DispatchTimeInterval.milliseconds(200), description: "Observations still exist in root");
+                expect(ObservationCD.mr_findAll(in: NSManagedObjectContext.mr_rootSaving())?.count).toEventually(equal(0), timeout: DispatchTimeInterval.seconds(10), pollInterval: DispatchTimeInterval.milliseconds(200), description: "Observations still exist in root");
                 UserDefaults.standard.baseServerUrl = "https://magetest";
                 
                 MageCoreDataFixtures.addEvent(remoteId: 1, name: "Event", formsJsonFile: "oneForm")
@@ -46,7 +46,7 @@ class ObservationTests: KIFSpec {
             }
             
             it("should create an observation with geometry") {
-                let observation = Observation.create(geometry: SFPoint(x: 15, andY: 20), accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
+                let observation = ObservationCD.create(geometry: SFPoint(x: 15, andY: 20), accuracy: 4.5, provider: "gps", delta: 2, context: NSManagedObjectContext.mr_default());
                 expect(observation).toNot(beNil());
                 expect(observation.eventId).to(equal(1));
                 expect(observation.user?.username).to(equal("userabc"));
@@ -1228,10 +1228,10 @@ class ObservationTests: KIFSpec {
                 var cleared = false;
                 while (!cleared) {
                     let clearMap = TestHelpers.clearAndSetUpStack()
-                    cleared = (clearMap[String(describing: Observation.self)] ?? false) && (clearMap[String(describing: ObservationImportant.self)] ?? false) && (clearMap[String(describing: User.self)] ?? false)
+                    cleared = (clearMap[String(describing: ObservationCD.self)] ?? false) && (clearMap[String(describing: ObservationImportant.self)] ?? false) && (clearMap[String(describing: User.self)] ?? false)
                         
                     if (!cleared) {
-                        cleared = Observation.mr_findAll(in: NSManagedObjectContext.mr_default())?.count == 0 && ObservationImportant.mr_findAll(in: NSManagedObjectContext.mr_default())?.count == 0 && User.mr_findAll(in: NSManagedObjectContext.mr_default())?.count == 0
+                        cleared = ObservationCD.mr_findAll(in: NSManagedObjectContext.mr_default())?.count == 0 && ObservationImportant.mr_findAll(in: NSManagedObjectContext.mr_default())?.count == 0 && User.mr_findAll(in: NSManagedObjectContext.mr_default())?.count == 0
                     }
                     
                     if (!cleared) {
@@ -1240,9 +1240,9 @@ class ObservationTests: KIFSpec {
                     
                 }
                 
-                expect(Observation.mr_findAll(in: NSManagedObjectContext.mr_default())?.count).toEventually(equal(0), timeout: DispatchTimeInterval.seconds(2), pollInterval: DispatchTimeInterval.milliseconds(200), description: "Observations still exist in default");
+                expect(ObservationCD.mr_findAll(in: NSManagedObjectContext.mr_default())?.count).toEventually(equal(0), timeout: DispatchTimeInterval.seconds(2), pollInterval: DispatchTimeInterval.milliseconds(200), description: "Observations still exist in default");
                 
-                expect(Observation.mr_findAll(in: NSManagedObjectContext.mr_rootSaving())?.count).toEventually(equal(0), timeout: DispatchTimeInterval.seconds(10), pollInterval: DispatchTimeInterval.milliseconds(200), description: "Observations still exist in root");
+                expect(ObservationCD.mr_findAll(in: NSManagedObjectContext.mr_rootSaving())?.count).toEventually(equal(0), timeout: DispatchTimeInterval.seconds(10), pollInterval: DispatchTimeInterval.milliseconds(200), description: "Observations still exist in root");
                 
                 UserDefaults.standard.baseServerUrl = "https://magetest";
                 UserDefaults.standard.serverMajorVersion = 6;
@@ -1282,14 +1282,14 @@ class ObservationTests: KIFSpec {
                 }
                 ObservationFetchService.singleton.start(initial: true);
                 expect(stubCalled).toEventually(beTrue());
-                expect(Observation.mr_findAll(in: NSManagedObjectContext.mr_default())?.count).toEventually(equal(1), timeout: DispatchTimeInterval.seconds(2), pollInterval: DispatchTimeInterval.milliseconds(200), description: "Did not find observation");
+                expect(ObservationCD.mr_findAll(in: NSManagedObjectContext.mr_default())?.count).toEventually(equal(1), timeout: DispatchTimeInterval.seconds(2), pollInterval: DispatchTimeInterval.milliseconds(200), description: "Did not find observation");
                 ObservationFetchService.singleton.stop();
             }
             
             it("should pull the observations as initial and then update one") {
                 var stubCalled = false;
                 
-                expect(Observation.mr_findAll(in: NSManagedObjectContext.mr_default())?.count).toEventually(equal(0), timeout: DispatchTimeInterval.seconds(2), pollInterval: DispatchTimeInterval.milliseconds(200), description: "Observations still exist");
+                expect(ObservationCD.mr_findAll(in: NSManagedObjectContext.mr_default())?.count).toEventually(equal(0), timeout: DispatchTimeInterval.seconds(2), pollInterval: DispatchTimeInterval.milliseconds(200), description: "Observations still exist");
                 
                 stub(condition: isMethodGET() &&
                         isHost("magetest") &&
@@ -1303,9 +1303,9 @@ class ObservationTests: KIFSpec {
                 }
                 ObservationFetchService.singleton.start(initial: true);
                 expect(stubCalled).toEventually(beTrue());
-                expect(Observation.mr_findAll(in: NSManagedObjectContext.mr_default())?.count).toEventually(equal(1), timeout: DispatchTimeInterval.seconds(2), pollInterval: DispatchTimeInterval.milliseconds(200), description: "Did not find observation");
+                expect(ObservationCD.mr_findAll(in: NSManagedObjectContext.mr_default())?.count).toEventually(equal(1), timeout: DispatchTimeInterval.seconds(2), pollInterval: DispatchTimeInterval.milliseconds(200), description: "Did not find observation");
                 ObservationFetchService.singleton.stop();
-                let firstObservation1 = Observation.mr_findFirst();
+                let firstObservation1 = ObservationCD.mr_findFirst();
                 let forms1: [[AnyHashable : Any]] = firstObservation1?.properties!["forms"] as! [[AnyHashable : Any]];
                 expect(forms1[0]["field2"] as? String).to(equal("Test"))
                 
@@ -1325,15 +1325,15 @@ class ObservationTests: KIFSpec {
                 }
                 ObservationFetchService.singleton.start(initial: true);
                 expect(updateStubCalled).toEventually(beTrue());
-                expect(Observation.mr_findAll()?.count).toEventually(equal(1), timeout: DispatchTimeInterval.seconds(2), pollInterval: DispatchTimeInterval.milliseconds(200), description: "Did not find observation");
+                expect(ObservationCD.mr_findAll()?.count).toEventually(equal(1), timeout: DispatchTimeInterval.seconds(2), pollInterval: DispatchTimeInterval.milliseconds(200), description: "Did not find observation");
                 ObservationFetchService.singleton.stop();
                 let formatter = DateFormatter();
                 formatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'"
                 formatter.timeZone = TimeZone(secondsFromGMT: 0);
 
                 let date = formatter.date(from: "2020-06-06T17:21:55.220Z")
-                expect(Observation.mr_findFirst(in: NSManagedObjectContext.mr_default())?.lastModified).toEventually(equal(date))
-                let firstObservation = Observation.mr_findFirst();
+                expect(ObservationCD.mr_findFirst(in: NSManagedObjectContext.mr_default())?.lastModified).toEventually(equal(date))
+                let firstObservation = ObservationCD.mr_findFirst();
                 let forms: [[AnyHashable : Any]] = firstObservation?.properties!["forms"] as! [[AnyHashable : Any]];
                 expect(forms[0]["field2"] as? String).to(equal("Buffalo"))
             }
@@ -1357,7 +1357,7 @@ class ObservationTests: KIFSpec {
                 }
                 
                 MagicalRecord.save(blockAndWait: { (localContext: NSManagedObjectContext) in
-                    guard let observation: Observation = Observation.mr_findFirst(in: localContext) else {
+                    guard let observation: ObservationCD = ObservationCD.mr_findFirst(in: localContext) else {
                         Nimble.fail()
                         return;
                     }
@@ -1368,7 +1368,7 @@ class ObservationTests: KIFSpec {
                 
                 expect(stubCalled).toEventually(beTrue());
                 
-                expect(Observation.mr_findFirst(in: NSManagedObjectContext.mr_default())).toEventually(beNil());
+                expect(ObservationCD.mr_findFirst(in: NSManagedObjectContext.mr_default())).toEventually(beNil());
             }
             
             it("should tell the server to delete an observation and remove it if a 404 is returned") {
@@ -1376,7 +1376,7 @@ class ObservationTests: KIFSpec {
                 let observationJson: [AnyHashable : Any] = MageCoreDataFixtures.loadObservationsJson();
                 MageCoreDataFixtures.addObservationToCurrentEvent(observationJson: observationJson)
                 
-                guard let observation: Observation = Observation.mr_findFirst(in: NSManagedObjectContext.mr_default()) else {
+                guard let observation: ObservationCD = ObservationCD.mr_findFirst(in: NSManagedObjectContext.mr_default()) else {
                     Nimble.fail()
                     return;
                 }
@@ -1399,7 +1399,7 @@ class ObservationTests: KIFSpec {
                 
                 expect(stubCalled).toEventually(beTrue());
                 
-                expect(Observation.mr_findFirst(in: NSManagedObjectContext.mr_default())).toEventually(beNil());
+                expect(ObservationCD.mr_findFirst(in: NSManagedObjectContext.mr_default())).toEventually(beNil());
                 expect(ObservationPushService.singleton.isPushingObservations()).toEventually(beFalse(), timeout: DispatchTimeInterval.seconds(10), pollInterval: DispatchTimeInterval.seconds(1), description: "Observation Push Service is still pushing");
             }
             
@@ -1460,7 +1460,7 @@ class ObservationTests: KIFSpec {
                 MageCoreDataFixtures.addObservationToCurrentEvent(observationJson: observationJson)
                 
                 MagicalRecord.save(blockAndWait: { (localContext: NSManagedObjectContext) in
-                    guard let observation: Observation = Observation.mr_findFirst(in: localContext) else {
+                    guard let observation: ObservationCD = ObservationCD.mr_findFirst(in: localContext) else {
                         Nimble.fail()
                         return;
                     }
@@ -1511,7 +1511,7 @@ class ObservationTests: KIFSpec {
                 observationJson["state"] = [
                     "name": "active"
                 ]
-                guard let observation: Observation = MageCoreDataFixtures.addObservationToCurrentEvent(observationJson: observationJson) else {
+                guard let observation: ObservationCD = MageCoreDataFixtures.addObservationToCurrentEvent(observationJson: observationJson) else {
                     Nimble.fail()
                     return;
                 }
@@ -1523,7 +1523,7 @@ class ObservationTests: KIFSpec {
                 
                 expect(updateStubCalled).toEventually(beTrue(), timeout: DispatchTimeInterval.seconds(5), pollInterval: DispatchTimeInterval.seconds(1), description: "Update never called")
 
-                expect((Observation.mr_findFirst(in: NSManagedObjectContext.mr_default())!.dirty)).toEventually(equal(false), timeout: DispatchTimeInterval.seconds(5), pollInterval: DispatchTimeInterval.seconds(1), description: "Did not find observation");
+                expect((ObservationCD.mr_findFirst(in: NSManagedObjectContext.mr_default())!.dirty)).toEventually(equal(false), timeout: DispatchTimeInterval.seconds(5), pollInterval: DispatchTimeInterval.seconds(1), description: "Did not find observation");
             }
             
             it("should tell the server to add an observation favorite") {
@@ -1548,7 +1548,7 @@ class ObservationTests: KIFSpec {
                 observationJson["state"] = [
                     "name": "active"
                 ]
-                guard let observation: Observation = MageCoreDataFixtures.addObservationToCurrentEvent(observationJson: observationJson) else {
+                guard let observation: ObservationCD = MageCoreDataFixtures.addObservationToCurrentEvent(observationJson: observationJson) else {
                     Nimble.fail()
                     return;
                 }
@@ -1580,20 +1580,20 @@ class ObservationTests: KIFSpec {
                 observationJson["state"] = [
                     "name": "active"
                 ]
-                guard let observation: Observation = MageCoreDataFixtures.addObservationToCurrentEvent(observationJson: observationJson) else {
+                guard let observation: ObservationCD = MageCoreDataFixtures.addObservationToCurrentEvent(observationJson: observationJson) else {
                     Nimble.fail()
                     return;
                 }
                 
                 expect(observation).toNot(beNil());
-                expect(Observation.mr_findFirst(in: NSManagedObjectContext.mr_default())!.favorites?.count).toEventually(equal(1), timeout: DispatchTimeInterval.seconds(2), pollInterval: DispatchTimeInterval.milliseconds(200), description: "Did not find observation");
+                expect(ObservationCD.mr_findFirst(in: NSManagedObjectContext.mr_default())!.favorites?.count).toEventually(equal(1), timeout: DispatchTimeInterval.seconds(2), pollInterval: DispatchTimeInterval.milliseconds(200), description: "Did not find observation");
 
                 observation.toggleFavorite(completion: nil);
                 
                 expect(stubCalled).toEventually(beTrue());
                 
-                expect(((Observation.mr_findFirst()!.favorites!).first! as ObservationFavorite).favorite).toEventually(beFalse(), timeout: DispatchTimeInterval.seconds(2), pollInterval: DispatchTimeInterval.milliseconds(200), description: "Did not find observation");
-                expect(((Observation.mr_findFirst()!.favorites!).first! as ObservationFavorite).dirty).toEventually(beFalse(), timeout: DispatchTimeInterval.seconds(2), pollInterval: DispatchTimeInterval.milliseconds(200), description: "Did not find observation");
+                expect(((ObservationCD.mr_findFirst()!.favorites!).first! as ObservationFavorite).favorite).toEventually(beFalse(), timeout: DispatchTimeInterval.seconds(2), pollInterval: DispatchTimeInterval.milliseconds(200), description: "Did not find observation");
+                expect(((ObservationCD.mr_findFirst()!.favorites!).first! as ObservationFavorite).dirty).toEventually(beFalse(), timeout: DispatchTimeInterval.seconds(2), pollInterval: DispatchTimeInterval.milliseconds(200), description: "Did not find observation");
                 expect(ObservationPushService.singleton.isPushingFavorites()).toEventually(beFalse(), timeout: DispatchTimeInterval.seconds(10), pollInterval: DispatchTimeInterval.seconds(1), description: "Observation Push Service is still pushing");
             }
             
@@ -1618,7 +1618,7 @@ class ObservationTests: KIFSpec {
                 observationJson["state"] = [
                     "name": "active"
                 ]
-                guard let observation: Observation = MageCoreDataFixtures.addObservationToCurrentEvent(observationJson: observationJson) else {
+                guard let observation: ObservationCD = MageCoreDataFixtures.addObservationToCurrentEvent(observationJson: observationJson) else {
                     Nimble.fail()
                     return;
                 }
@@ -1630,7 +1630,7 @@ class ObservationTests: KIFSpec {
                 localObservation.flagImportant(description: "new important", completion: nil)
                 
                 expect(stubCalled).toEventually(beTrue());
-                expect(Observation.mr_findFirst()!.isImportant).toEventually(beTrue(), timeout: DispatchTimeInterval.seconds(2), pollInterval: DispatchTimeInterval.milliseconds(200), description: "Did not find observation");
+                expect(ObservationCD.mr_findFirst()!.isImportant).toEventually(beTrue(), timeout: DispatchTimeInterval.seconds(2), pollInterval: DispatchTimeInterval.milliseconds(200), description: "Did not find observation");
                 expect(ObservationPushService.singleton.isPushingImportant()).toEventually(beFalse(), timeout: DispatchTimeInterval.seconds(10), pollInterval: DispatchTimeInterval.seconds(1), description: "Observation Push Service is still pushing");
             }
             
@@ -1657,7 +1657,7 @@ class ObservationTests: KIFSpec {
                 observationJson["state"] = [
                     "name": "active"
                 ]
-                guard let observation: Observation = MageCoreDataFixtures.addObservationToCurrentEvent(observationJson: observationJson) else {
+                guard let observation: ObservationCD = MageCoreDataFixtures.addObservationToCurrentEvent(observationJson: observationJson) else {
                     Nimble.fail()
                     return;
                 }
@@ -1683,9 +1683,9 @@ class ObservationTests: KIFSpec {
             beforeEach {
                 var cleared = false;
                 while (!cleared) {
-                    cleared = TestHelpers.clearAndSetUpStack()[String(describing: Observation.self)] ?? false
+                    cleared = TestHelpers.clearAndSetUpStack()[String(describing: ObservationCD.self)] ?? false
                     if (!cleared) {
-                        cleared = Observation.mr_findAll(in: NSManagedObjectContext.mr_default())?.count == 0
+                        cleared = ObservationCD.mr_findAll(in: NSManagedObjectContext.mr_default())?.count == 0
                     }
                     
                     if (!cleared) {
@@ -1694,9 +1694,9 @@ class ObservationTests: KIFSpec {
                     
                 }
                 
-                expect(Observation.mr_findAll(in: NSManagedObjectContext.mr_default())?.count).toEventually(equal(0), timeout: DispatchTimeInterval.seconds(2), pollInterval: DispatchTimeInterval.milliseconds(200), description: "Observations still exist in default");
+                expect(ObservationCD.mr_findAll(in: NSManagedObjectContext.mr_default())?.count).toEventually(equal(0), timeout: DispatchTimeInterval.seconds(2), pollInterval: DispatchTimeInterval.milliseconds(200), description: "Observations still exist in default");
                 
-                expect(Observation.mr_findAll(in: NSManagedObjectContext.mr_rootSaving())?.count).toEventually(equal(0), timeout: DispatchTimeInterval.seconds(10), pollInterval: DispatchTimeInterval.milliseconds(200), description: "Observations still exist in root");
+                expect(ObservationCD.mr_findAll(in: NSManagedObjectContext.mr_rootSaving())?.count).toEventually(equal(0), timeout: DispatchTimeInterval.seconds(10), pollInterval: DispatchTimeInterval.milliseconds(200), description: "Observations still exist in root");
                 
                 UserDefaults.standard.baseServerUrl = "https://magetest";
                 UserDefaults.standard.serverMajorVersion = 6;
@@ -1771,7 +1771,7 @@ class ObservationTests: KIFSpec {
                 
                 _ = MageCoreDataFixtures.addObservationToCurrentEvent(observationJson: baseObservationJson);
                 MagicalRecord.save(blockAndWait: { (localContext: NSManagedObjectContext) in
-                    guard let observation: Observation = Observation.mr_findFirst(in: localContext) else {
+                    guard let observation: ObservationCD = ObservationCD.mr_findFirst(in: localContext) else {
                         Nimble.fail()
                         return;
                     }
@@ -1870,7 +1870,7 @@ class ObservationTests: KIFSpec {
                 
                 _ = MageCoreDataFixtures.addObservationToCurrentEvent(observationJson: baseObservationJson);
                 MagicalRecord.save(blockAndWait: { (localContext: NSManagedObjectContext) in
-                    guard let observation: Observation = Observation.mr_findFirst(in: localContext) else {
+                    guard let observation: ObservationCD = ObservationCD.mr_findFirst(in: localContext) else {
                         Nimble.fail()
                         return;
                     }
@@ -1949,7 +1949,7 @@ class ObservationTests: KIFSpec {
                 
                 _ = MageCoreDataFixtures.addObservationToCurrentEvent(observationJson: baseObservationJson);
                 MagicalRecord.save(blockAndWait: { (localContext: NSManagedObjectContext) in
-                    guard let observation: Observation = Observation.mr_findFirst(in: localContext) else {
+                    guard let observation: ObservationCD = ObservationCD.mr_findFirst(in: localContext) else {
                         Nimble.fail()
                         return;
                     }

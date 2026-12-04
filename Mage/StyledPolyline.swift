@@ -20,15 +20,15 @@ import Persistence
     @objc public var lineColor: UIColor = .black
     @objc public var lineWidth: CGFloat = 1.0
     @objc var observationRemoteId: String?
-    public var _observation: Observation?
+    public var _observation: ObservationCD?
     
-    public var observation: Observation? {
+    public var observation: ObservationCD? {
         get {
             guard let observationRemoteId = observationRemoteId else {
                 return _observation
             }
             
-            return Observation.mr_findFirst(byAttribute: "remoteId", withValue: observationRemoteId, in: NSManagedObjectContext.mr_default())
+            return ObservationCD.mr_findFirst(byAttribute: "remoteId", withValue: observationRemoteId, in: NSManagedObjectContext.mr_default())
         }
         set {
             if let remoteId = newValue?.remoteId {
