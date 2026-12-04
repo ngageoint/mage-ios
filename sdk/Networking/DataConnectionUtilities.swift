@@ -155,5 +155,9 @@ import SystemConfiguration.CaptiveNetwork
     @objc public static func shouldFetchAvatars() -> Bool {
         return DataConnectionUtilities.shouldPerformNetworkOperation("attachmentFetchNetworkOption");
     }
+    
+    public static func getAttachmentPushFrequency() -> Duration {
+        Duration.seconds(UserDefaults.standard.attachmentPushFrequency)
+    }
   
 }

@@ -400,6 +400,7 @@
 		F783AD3518B812AC00BCED14 /* SettingsTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = F783AD3418B812AC00BCED14 /* SettingsTableViewController.m */; };
 		F784500D302CE62A000A9ED5 /* FetchOperation in Frameworks */ = {isa = PBXBuildFile; productRef = F784500C302CE62A000A9ED5 /* FetchOperation */; };
 		F784500F302CE62A000A9ED5 /* Pipeline in Frameworks */ = {isa = PBXBuildFile; productRef = F784500E302CE62A000A9ED5 /* Pipeline */; };
+		F785A77430C34B170005D367 /* Attachment in Frameworks */ = {isa = PBXBuildFile; productRef = F785A77330C34B170005D367 /* Attachment */; };
 		F786492E273BFF16002D3DC2 /* LayerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F786492D273BFF16002D3DC2 /* LayerTests.swift */; };
 		F7864930273C5E71002D3DC2 /* staticFeatures.geojson in Resources */ = {isa = PBXBuildFile; fileRef = F786492F273C5E71002D3DC2 /* staticFeatures.geojson */; };
 		F7874BA0302F66EF001C5FC9 /* ObserveSettingsUseCaseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7874B9F302F66EF001C5FC9 /* ObserveSettingsUseCaseTests.swift */; };
@@ -1159,6 +1160,7 @@
 		F7845008302CE098000A9ED5 /* FetchOperation */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = FetchOperation; sourceTree = "<group>"; };
 		F7845009302CE372000A9ED5 /* TestUtilities */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = TestUtilities; sourceTree = "<group>"; };
 		F784500B302CE60F000A9ED5 /* CoreDataContext.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreDataContext.swift; sourceTree = "<group>"; };
+		F785A77230C34AEC0005D367 /* Attachment */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = Attachment; sourceTree = "<group>"; };
 		F786492D273BFF16002D3DC2 /* LayerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LayerTests.swift; sourceTree = "<group>"; };
 		F786492F273C5E71002D3DC2 /* staticFeatures.geojson */ = {isa = PBXFileReference; lastKnownFileType = text; path = staticFeatures.geojson; sourceTree = "<group>"; };
 		F7874B9F302F66EF001C5FC9 /* ObserveSettingsUseCaseTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ObserveSettingsUseCaseTests.swift; path = SwiftTesting/ObserveSettingsUseCaseTests.swift; sourceTree = SOURCE_ROOT; };
@@ -1456,6 +1458,7 @@
 				F7A94DAB18B5100B00CB9EE0 /* QuartzCore.framework in Frameworks */,
 				F725E8FC3052FBAC00C8DC3B /* Event in Frameworks */,
 				F71814933037699100E033AB /* LocationFetch in Frameworks */,
+				F785A77430C34B170005D367 /* Attachment in Frameworks */,
 				F74BDACD302D18CD00F3E499 /* UseCaseFactory in Frameworks */,
 				F7A94D6C18AD9CB000CB9EE0 /* CoreGraphics.framework in Frameworks */,
 				F784500D302CE62A000A9ED5 /* FetchOperation in Frameworks */,
@@ -2651,6 +2654,7 @@
 		F7A94D5D18AD9CAF00CB9EE0 = {
 			isa = PBXGroup;
 			children = (
+				F785A77230C34AEC0005D367 /* Attachment */,
 				F725E8FA3052F15500C8DC3B /* Event */,
 				F725E8F43052EB7100C8DC3B /* EventFetch */,
 				F725E0B1304C4E5500C8DC3B /* LayerFetch */,
@@ -3114,6 +3118,9 @@
 			dependencies = (
 			);
 			name = MAGE;
+			packageProductDependencies = (
+				F785A77330C34B170005D367 /* Attachment */,
+			);
 			productName = Mage;
 			productReference = F7A94D6618AD9CB000CB9EE0 /* MAGE.app */;
 			productType = "com.apple.product-type.application";
@@ -4731,6 +4738,10 @@
 		F784500E302CE62A000A9ED5 /* Pipeline */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = Pipeline;
+		};
+		F785A77330C34B170005D367 /* Attachment */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Attachment;
 		};
 		F7CB01413048BFB200C29FE0 /* Form */ = {
 			isa = XCSwiftPackageProductDependency;

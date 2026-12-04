@@ -61,6 +61,7 @@ public protocol PersistenceProtocol: Sendable {
     func read<T: Sendable>(
         _ block: @escaping @Sendable (NSManagedObjectContext) throws -> T
     ) async rethrows -> T
+    @discardableResult
     func write<T: Sendable>(
         _ block: @escaping @Sendable (NSManagedObjectContext) throws -> T?
     ) async throws -> PersistenceResult<T>
@@ -68,6 +69,11 @@ public protocol PersistenceProtocol: Sendable {
         name: String?,
         _ block: @escaping @Sendable (NSManagedObjectContext) throws -> T
     ) async rethrows -> PersistenceResult<T>
+    func makeFetchedStream<T: CoreDataDomainModelConvertible>(
+        request: @escaping @Sendable () -> NSFetchRequest<T.Entity>,
+        sectionNameKeyPath: String?,
+        bufferingPolicy: AsyncStream<[T]>.Continuation.BufferingPolicy
+    ) async throws -> FetchedResultsAsyncStream<T>
     
     func fetchAllSortedBy<T: NSManagedObject>(
         sortTerm: String,
@@ -81,4 +87,7 @@ public protocol PersistenceProtocol: Sendable {
         request: @escaping @Sendable () -> NSFetchRequest<T.Entity>,
         sectionNameKeyPath: String?
     ) throws -> FetchedResultsChangesAsyncStream<T>
+    func objectID(
+        from uri: URL
+    ) async -> NSManagedObjectID?
 }

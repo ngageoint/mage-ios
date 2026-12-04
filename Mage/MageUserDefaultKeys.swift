@@ -637,6 +637,15 @@ extension Notification.Name {
         }
     }
     
+    var attachmentPushFrequency: TimeInterval {
+        get {
+            return double(forKey: #function)
+        }
+        set {
+            set(newValue, forKey: #function)
+        }
+    }
+    
     var wifiNetworkRestrictionType: WIFIRestrictionType {
         get {
             return WIFIRestrictionType(rawValue: integer(forKey: #function)) ?? WIFIRestrictionType.NoRestrictions
