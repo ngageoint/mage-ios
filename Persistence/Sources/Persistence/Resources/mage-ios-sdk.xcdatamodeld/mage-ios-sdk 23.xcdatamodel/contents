@@ -168,6 +168,13 @@
     <entity name="StaticLayer" representedClassName="Persistence.StaticLayer" parentEntity="Layer" syncable="YES">
         <attribute name="data" optional="YES" attributeType="Transformable" valueTransformerName="NSSecureUnarchiveFromDataTransformer" syncable="YES"/>
     </entity>
+    <entity name="SyncStatus" representedClassName="SyncStatus" syncable="YES" codeGenerationType="class">
+        <attribute name="entityType" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="entityURI" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="error" optional="YES" attributeType="Transformable" valueTransformerName="NSSecureUnarchiveFromDataTransformer" customClassName="[String : AnyHashable]" syncable="YES"/>
+        <attribute name="success" optional="YES" attributeType="Boolean" usesScalarValueType="YES" syncable="YES"/>
+        <attribute name="timestamp" optional="YES" attributeType="Date" usesScalarValueType="NO" syncable="YES"/>
+    </entity>
     <entity name="Team" representedClassName="Persistence.Team" syncable="YES">
         <attribute name="name" optional="YES" attributeType="String" syncable="YES"/>
         <attribute name="remoteId" optional="YES" attributeType="String" syncable="YES"/>

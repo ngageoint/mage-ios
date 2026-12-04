@@ -94,8 +94,11 @@ public enum UserIDTag: Sendable {}
 public enum TeamIDTag: Sendable {}
 public enum FeedIDTag: Sendable {}
 public enum ObservationIDTag: Sendable {}
+public enum ObservationFormIDTag: Sendable, Equatable {}
 
 public typealias EventFormID = ID<EventFormIDTag>
 public typealias TeamID = StringID<TeamIDTag>
 public typealias FeedID = StringID<FeedIDTag>
 public typealias ObservationID = StringID<ObservationIDTag>
+public typealias ObservationFormID = StringID<ObservationFormIDTag>
+
