@@ -638,42 +638,6 @@ extension Notification.Name {
         }
     }
     
-    var attachmentPushFrequency: TimeInterval {
-        get {
-            return double(forKey: #function)
-        }
-        set {
-            set(newValue, forKey: #function)
-        }
-    }
-    
-    var wifiNetworkRestrictionType: WIFIRestrictionType {
-        get {
-            return WIFIRestrictionType(rawValue: integer(forKey: #function)) ?? WIFIRestrictionType.NoRestrictions
-        }
-        set {
-            set(newValue.rawValue, forKey: #function)
-        }
-    }
-    
-    var wifiWhitelist: [String] {
-        get {
-            return array(forKey: #function) as? [String] ?? []
-        }
-        set {
-            set(newValue, forKey: #function)
-        }
-    }
-    
-    var wifiBlacklist: [String] {
-        get {
-            return array(forKey: #function) as? [String] ?? []
-        }
-        set {
-            set(newValue, forKey: #function)
-        }
-    }
-    
     var currentEventSelectedFeeds: [String] {
         get {
             return array(forKey: "selectedFeeds-\(Server.currentEventId() ?? -1)") as? [String] ?? []
