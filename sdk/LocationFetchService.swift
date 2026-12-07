@@ -9,6 +9,7 @@ import Persistence
 import ServerDTO
 import UseCaseFactory
 import LocationFetch
+import APIRouter
 
 public class LocationFetchService: NSObject {
     
@@ -62,16 +63,13 @@ public class LocationFetchService: NSObject {
     }
     
     func pullLocations() {
-        if !DataConnectionUtilities.shouldFetchLocations() {
-            scheduleTimer()
-            return
-        }
-        
         Task { [weak self] in
             defer {
                 self?.scheduleTimer()
             }
-            guard let currentEvent = Server.currentEventId() else {
+            guard let currentEvent = Server.currentEventId(),
+                    await DataConnectionUtilities.shared
+                .shouldFetchLocations() else {
                 return
             }
             do {

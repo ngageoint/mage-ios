@@ -10,6 +10,8 @@
 #import "ValuePickerTableViewController.h"
 #import "MAGE-Swift.h"
 
+@import APIRouter;
+
 @interface AdvancedWiFiTableViewController ()
 
 @property (assign, nonatomic) NSNumber *wifiNetworkRestrictionType;
@@ -170,7 +172,7 @@ static NSInteger NOT_THESE_WIFI_NETWORKS_CELL_ROW = 2;
     
     [alertController addTextFieldWithConfigurationHandler:^(UITextField * _Nonnull textField) {
         // only actually add it if it doesn't already exist in the list
-        NSString *currentSSID = [DataConnectionUtilities getCurrentWifiSsid];
+        NSString *currentSSID = [[DataConnectionUtilities shared] getCurrentWifiSsid];
         textField.placeholder = @"WiFi SSID";
         textField.secureTextEntry = NO;
         textField.text = currentSSID;

@@ -9,6 +9,7 @@
 import Foundation
 import MaterialComponents.MaterialSnackbar
 import Persistence
+import APIRouter
 
 class ObservationTableViewController: UITableViewController {
     
@@ -296,7 +297,7 @@ extension ObservationTableViewController: AttachmentSelectionDelegate {
         if let attachmentDelegate = self.attachmentDelegate {
             attachmentDelegate.selectedNotCachedAttachment(attachment, completionHandler: handler);
         } else {
-            if (!DataConnectionUtilities.shouldFetchAttachments()) {
+            if (!DataConnectionUtilities.shared.shouldFetchAttachments()) {
                 if (attachment.contentType?.hasPrefix("image") == true) {
                     let alert = UIAlertController(title: "View Image", message: "Your attachment fetch settings do not allow auto downloading of images.  Would you like to view the image?", preferredStyle: .alert)
                     alert.addAction(UIAlertAction(title: "Yes", style: .default, handler: { _ in

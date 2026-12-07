@@ -31,7 +31,12 @@ import Network
 }
 
 @MainActor
-public final class DataConnectionUtilities: Sendable {
+@objc public final class DataConnectionUtilities: NSObject, Sendable {
+    
+    @objc public static let shared = DataConnectionUtilities(
+        userDefaults: .standard
+    )
+    
     let monitor = NWPathMonitor()
     let queue = DispatchQueue.global(qos: .background)
     let userDefaults: UserDefaultsActor
@@ -44,6 +49,8 @@ public final class DataConnectionUtilities: Sendable {
     ) {
         self.userDefaults = UserDefaultsActor(userDefaults: userDefaults)
         self.wifiSsidProvider = wifiSsidProvider
+        
+        super.init()
         monitor.pathUpdateHandler = { [weak self] path in
             Task { @MainActor [weak self] in
                 guard let self else { return }
@@ -65,11 +72,11 @@ public final class DataConnectionUtilities: Sendable {
         }
     }
     
-    public func connectionType() -> ConnectionType {
+    @objc public func connectionType() -> ConnectionType {
         return currentConnectionType
     }
     
-    public func getCurrentWifiSsid() -> String? {
+    @objc public func getCurrentWifiSsid() -> String? {
         if connectionType() != .wiFi {
             return nil
         }
@@ -147,7 +154,7 @@ public final class DataConnectionUtilities: Sendable {
         return shouldPerformNetworkOperation("observationFetchNetworkOption");
     }
     
-    public func shouldPushLocations() -> Bool {
+    @objc public func shouldPushLocations() -> Bool {
         return shouldPerformNetworkOperation("locationPushNetworkOption");
     }
     
@@ -159,7 +166,7 @@ public final class DataConnectionUtilities: Sendable {
         return shouldPerformNetworkOperation("locationFetchNetworkOption");
     }
     
-    public func shouldPushAttachments() -> Bool {
+    @objc public func shouldPushAttachments() -> Bool {
         return shouldPerformNetworkOperation("attachmentPushNetworkOption");
     }
     

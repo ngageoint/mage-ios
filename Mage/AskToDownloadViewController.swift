@@ -9,6 +9,7 @@
 import Foundation
 import Kingfisher
 import Persistence
+import APIRouter
 
 @objc protocol AskToDownloadDelegate {
     @objc func downloadApproved()
@@ -101,7 +102,7 @@ import Persistence
         viewButton.autoPinEdge(.top, to: .bottom, of: descriptionLabel, withOffset: 16);
         
         self.downloadBlock.isHidden = true;
-        if (!DataConnectionUtilities.shouldFetchAttachments()) {
+        if (!DataConnectionUtilities.shared.shouldFetchAttachments()) {
             if (self.attachment.contentType?.hasPrefix("image") == true) {
                 self.descriptionLabel.text = "Your attachment fetch settings do not allow auto downloading full size images.  Would you like to view the image?";
             } else if (self.attachment.contentType?.hasPrefix("video") == true) {

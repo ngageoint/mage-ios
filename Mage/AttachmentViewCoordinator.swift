@@ -11,6 +11,7 @@ import MagicalRecord;
 import Kingfisher
 import QuickLook
 import Persistence
+import APIRouter
 
 @objc protocol AttachmentViewDelegate {
     @objc func doneViewing(coordinator: NSObject);
@@ -66,10 +67,13 @@ import Persistence
     }
     
     @objc public func start() {
-        self.start(true);
+        Task {
+            await self.start(true);
+        }
     }
     
-    @objc public func start(_ animated: Bool = true) {
+    @MainActor
+    public func start(_ animated: Bool = true) {
         if UIDevice.current.userInterfaceIdiom == .pad {
             let navigationController = UINavigationController();
             navigationController.view.backgroundColor = scheme?.colorScheme.surfaceColor
@@ -79,8 +83,8 @@ import Persistence
         if let theAttachment = self.attachment {
             if ((theAttachment.localPath != nil
                 && FileManager.default.fileExists(atPath: theAttachment.localPath!) == true)
-                || DataConnectionUtilities.shouldFetchAttachments()) {
-                return self.showAttachment(animated: animated);
+                || DataConnectionUtilities.shared.shouldFetchAttachments()) {
+                self.showAttachment(animated: animated);
             } else {
                 let vc: AskToDownloadViewController = AskToDownloadViewController(attachment: theAttachment, delegate: self);
                 vc.applyTheme(withContainerScheme: scheme);
@@ -92,7 +96,7 @@ import Persistence
                 }
             }
         } else if let urlToLoad = self.urlToLoad {
-            if (urlToLoad.isFileURL == true || DataConnectionUtilities.shouldFetchAvatars() ||
+            if (urlToLoad.isFileURL == true || DataConnectionUtilities.shared.shouldFetchAvatars() ||
                 ImageCache.default.isCached(forKey: urlToLoad.absoluteString)
             ) {
                 return self.loadURL(animated: animated);
@@ -116,7 +120,9 @@ import Persistence
             FadeTransitionSegue.addFadeTransition(to: self.rootViewController.view);
             self.rootViewController.popViewController(animated: false);
         }
-        start(false);
+        Task {
+            await start(false);
+        }
     }
     
     func loadURL(animated: Bool = false) {

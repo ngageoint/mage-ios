@@ -7,6 +7,7 @@
 //
 import AVKit
 import Kingfisher
+import APIRouter
 
 extension CGImage {
     var png: Data? {
@@ -50,7 +51,7 @@ struct VideoImageProvider: ImageDataProvider {
                 }
                 return;
             }
-            if (!DataConnectionUtilities.shouldFetchAttachments()) {
+            if (!DataConnectionUtilities.shared.shouldFetchAttachments()) {
                 return handler(.failure(NSError(domain: "MAGE", code: -1, userInfo: [ NSLocalizedDescriptionKey: "attachment fetching is disabled" ])))
             }
             let token: String = StoredPassword.retrieveStoredToken();

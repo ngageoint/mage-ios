@@ -8,6 +8,7 @@
 
 import Foundation
 import Persistence
+import APIRouter
 
 extension Notification.Name {
     public static let StartStraightLineNavigation = Notification.Name("StartStraightLineNavigation")

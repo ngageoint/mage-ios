@@ -11,6 +11,7 @@ import PureLayout
 import CoreData
 import Kingfisher
 import Persistence
+import APIRouter
 
 class UserTableHeaderView : UIView, UINavigationControllerDelegate {
     var didSetupConstraints = false;
@@ -296,7 +297,7 @@ class UserTableHeaderView : UIView, UINavigationControllerDelegate {
         
         self.avatarImage.kf.indicatorType = .activity;
         avatarImage.setUser(user: user);
-        let cacheOnly = DataConnectionUtilities.shouldFetchAvatars();
+        let cacheOnly = DataConnectionUtilities.shared.shouldFetchAvatars();
         avatarImage.showImage(cacheOnly: cacheOnly);
     }
 
