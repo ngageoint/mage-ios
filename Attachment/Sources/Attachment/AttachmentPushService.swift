@@ -104,7 +104,7 @@ protocol AttachmentPushService {
                     await attachmentRepository.pushAttachment(attachment: attachment)
                 }
                 if let uri = attachment.attachmentUri {
-                    attachmentsToPush.removeValue(forKey: uri)
+                    self.pushingAttachments.removeValue(forKey: uri)
                 }
             }
         }
