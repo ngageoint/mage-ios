@@ -4336,7 +4336,7 @@
 				GCC_PREFIX_HEADER = "Mage/MAGE-Prefix.pch";
 				INFOPLIST_FILE = "Mage/MAGE-Info.plist";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
-				IPHONEOS_DEPLOYMENT_TARGET = 18.6;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				MARKETING_VERSION = 4.4.0;
 				OTHER_LDFLAGS = "$(inherited)";
 				OTHER_MODULE_VERIFIER_FLAGS = "$(inherited) \"-F${PODS_CONFIGURATION_BUILD_DIR}/DateTools\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/HexColors\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/Kingfisher\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/MDFInternationalization\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/MDFTextAccessibility\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/MagicalRecord\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/MaterialComponents\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/MotionAnimator\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/MotionInterchange\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/PureLayout\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/UIImage-Categories\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/libPhoneNumber-iOS\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/zxcvbn-ios\"";
@@ -4380,7 +4380,7 @@
 				GCC_PREFIX_HEADER = "Mage/MAGE-Prefix.pch";
 				INFOPLIST_FILE = "Mage/MAGE-Info.plist";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
-				IPHONEOS_DEPLOYMENT_TARGET = 18.6;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				MARKETING_VERSION = 4.4.0;
 				OTHER_LDFLAGS = "$(inherited)";
 				OTHER_MODULE_VERIFIER_FLAGS = "$(inherited) \"-F${PODS_CONFIGURATION_BUILD_DIR}/DateTools\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/HexColors\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/Kingfisher\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/MDFInternationalization\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/MDFTextAccessibility\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/MagicalRecord\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/MaterialComponents\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/MotionAnimator\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/MotionInterchange\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/PureLayout\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/UIImage-Categories\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/libPhoneNumber-iOS\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/zxcvbn-ios\"";
@@ -4458,7 +4458,7 @@
 					"\"${PODS_CONFIGURATION_BUILD_DIR}/zxcvbn-ios/zxcvbn_ios.framework/Headers\"",
 				);
 				INFOPLIST_FILE = MAGETests/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 18.6;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -4511,7 +4511,7 @@
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				INFOPLIST_FILE = MAGETests/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 18.6;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
