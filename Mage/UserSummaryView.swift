@@ -10,6 +10,7 @@ import Foundation
 import CoreImage
 import Kingfisher
 import Persistence
+import APIRouter
 
 class UserSummaryView: CommonSummaryView<User, UserActionsDelegate> {
     
@@ -58,7 +59,7 @@ class UserSummaryView: CommonSummaryView<User, UserActionsDelegate> {
         } else {
             self.avatarImage.kf.indicatorType = .activity;
             (avatarImage as! UserAvatarUIImageView).setUser(user: item);
-            let cacheOnly = DataConnectionUtilities.shouldFetchAvatars();
+            let cacheOnly = DataConnectionUtilities.shared.shouldFetchAvatars();
             (avatarImage as! UserAvatarUIImageView).showImage(cacheOnly: cacheOnly);
         }
         if let name = item.name {

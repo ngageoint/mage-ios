@@ -6,6 +6,7 @@
 
 import Foundation
 import Persistence
+import APIRouter
 
 public class ObservationFetchService: NSObject {
     
@@ -59,27 +60,29 @@ public class ObservationFetchService: NSObject {
     }
     
     func pullObservations(initial: Bool = false) {
-        if !DataConnectionUtilities.shouldFetchObservations() {
-            scheduleTimer()
-            return
-        }
-        var observationFetchTask: URLSessionTask?;
-        
-        if initial {
-            observationFetchTask = ObservationCD.operationToPullInitialObservations(success: { _, _ in
-                self.scheduleTimer()
-            }, failure: { _, _ in
-                self.scheduleTimer()
-            })
-        } else {
-            observationFetchTask = ObservationCD.operationToPullObservations(success: { _, _ in
-                self.scheduleTimer()
-            }, failure: { _, _ in
-                self.scheduleTimer()
-            })
-        }
-        if let observationFetchTask = observationFetchTask {
-            MageSessionManager.shared().addTask(observationFetchTask);
+        Task { @MainActor in
+            if await !DataConnectionUtilities.shared.shouldFetchObservations() {
+                scheduleTimer()
+                return
+            }
+            var observationFetchTask: URLSessionTask?;
+            
+            if initial {
+                observationFetchTask = ObservationCD.operationToPullInitialObservations(success: { _, _ in
+                    self.scheduleTimer()
+                }, failure: { _, _ in
+                    self.scheduleTimer()
+                })
+            } else {
+                observationFetchTask = ObservationCD.operationToPullObservations(success: { _, _ in
+                    self.scheduleTimer()
+                }, failure: { _, _ in
+                    self.scheduleTimer()
+                })
+            }
+            if let observationFetchTask = observationFetchTask {
+                MageSessionManager.shared().addTask(observationFetchTask);
+            }
         }
     }
     

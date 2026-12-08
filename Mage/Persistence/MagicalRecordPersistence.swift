@@ -100,6 +100,24 @@ extension MagicalRecordPersistence {
         }
     }
     
+    @MainActor
+    public func makeFetchedStream<T: CoreDataDomainModelConvertible>(
+        request: @escaping @Sendable () -> NSFetchRequest<T.Entity>,
+        sectionNameKeyPath: String? = nil,
+        bufferingPolicy: AsyncStream<[T]>.Continuation.BufferingPolicy
+    ) async throws -> FetchedResultsAsyncStream<T> {
+        
+        let context = viewContext
+        
+        let wrapper = try FetchedResultsAsyncStream<T>(
+            fetchRequest: request(),
+            context: context,
+            sectionNameKeyPath: sectionNameKeyPath,
+            bufferingPolicy: bufferingPolicy
+        )
+        return wrapper
+    }
+    
     public func fetchAllSortedBy<T: NSManagedObject>(
         sortTerm: String,
         ascending: Bool,
@@ -129,5 +147,20 @@ extension MagicalRecordPersistence {
             context: context,
             sectionNameKeyPath: sectionNameKeyPath
         )
+    }
+    
+    public func objectID(
+        from uri: URL
+    ) async -> NSManagedObjectID? {
+        
+        let coordinator = viewContext.persistentStoreCoordinator
+        
+        guard let objectID = coordinator?.managedObjectID(forURIRepresentation: uri),
+              !objectID.isTemporaryID
+                else {
+            return nil
+        }
+        
+        return objectID
     }
 }

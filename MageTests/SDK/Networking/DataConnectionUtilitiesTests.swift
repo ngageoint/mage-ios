@@ -10,9 +10,11 @@ import Foundation
 import Quick
 import Nimble
 import OHHTTPStubs
+import APIRouter
 
 @testable import MAGE
 
+@MainActor
 class DataConnectionUtilitiesTests: QuickSpec {
     
     override func spec() {
@@ -31,13 +33,13 @@ class DataConnectionUtilitiesTests: QuickSpec {
             
             it("should get current wifi ssid") {
                 // this is untestable on the simulator
-                let wifiSsid = DataConnectionUtilities.getCurrentWifiSsid()
+                let wifiSsid = DataConnectionUtilities.shared.getCurrentWifiSsid()
                 expect(wifiSsid).to(beNil())
             }
             
             it("should get the connection type") {
                 // this is all that is testable on the simulator
-                let connectionType = DataConnectionUtilities.connectionType()
+                let connectionType = DataConnectionUtilities.shared.connectionType()
                 expect(connectionType).to(equal(ConnectionType.wiFi))
             }
         }

@@ -7,6 +7,7 @@
 #import "LocationService.h"
 #import "MageSessionManager.h"
 #import "MAGE-Swift.h"
+@import APIRouter;
 
 NSString * const kReportLocationKey = @"reportLocation";
 NSString * const kGPSDistanceFilterKey = @"gpsDistanceFilter";
@@ -122,7 +123,7 @@ NSInteger const kLocationPushLimit = 100;
 }
 
 - (void) pushLocations {
-    if (!self.isPushingLocations && [DataConnectionUtilities shouldPushLocations]) {
+    if (!self.isPushingLocations && [[DataConnectionUtilities shared] shouldPushLocations]) {
         
         //TODO, submit in pages
         NSFetchRequest *fetchRequest = [GPSLocation MR_requestAllWhere:@"eventId" isEqualTo:[Server currentEventId] inContext:[NSManagedObjectContext MR_defaultContext]];

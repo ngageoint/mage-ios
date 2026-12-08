@@ -10,6 +10,7 @@ import Foundation
 import Kingfisher
 import UIKit
 import Persistence
+import APIRouter
 
 class MDCActivityIndicatorProgress: Indicator {
     private let progressIndicatorView: IndicatorView
@@ -125,7 +126,8 @@ class AttachmentSlideShow: UIView {
     }
     
     // everything should be set on this already
-    func showThumbnail(imageView: AttachmentUIImageView, cacheOnly: Bool = !DataConnectionUtilities.shouldFetchAttachments()) {
+    func showThumbnail(imageView: AttachmentUIImageView, cacheOnly: Bool? = nil) {
+        let cacheOnly = cacheOnly ?? !DataConnectionUtilities.shared.shouldFetchAttachments()
         imageView.accessibilityLabel = "attachment \(imageView.attachment?.name ?? "")";
 
         let i = MDCActivityIndicatorProgress(parent: imageView);

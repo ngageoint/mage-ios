@@ -8,6 +8,7 @@
 
 import Foundation
 import Persistence
+import APIRouter
 
 extension Notification.Name {
     public static let StartStraightLineNavigation = Notification.Name("StartStraightLineNavigation")
@@ -634,33 +635,6 @@ extension Notification.Name {
         }
         set {
             set(newValue.rawValue, forKey: #function)
-        }
-    }
-    
-    var wifiNetworkRestrictionType: WIFIRestrictionType {
-        get {
-            return WIFIRestrictionType(rawValue: integer(forKey: #function)) ?? WIFIRestrictionType.NoRestrictions
-        }
-        set {
-            set(newValue.rawValue, forKey: #function)
-        }
-    }
-    
-    var wifiWhitelist: [String] {
-        get {
-            return array(forKey: #function) as? [String] ?? []
-        }
-        set {
-            set(newValue, forKey: #function)
-        }
-    }
-    
-    var wifiBlacklist: [String] {
-        get {
-            return array(forKey: #function) as? [String] ?? []
-        }
-        set {
-            set(newValue, forKey: #function)
         }
     }
     

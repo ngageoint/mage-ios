@@ -6,6 +6,7 @@
 import UIKit
 import Kingfisher
 import Persistence
+import APIRouter
 import MaterialComponents.MaterialRipple
 
 @objc class AttachmentCell: UICollectionViewCell {
@@ -147,7 +148,7 @@ import MaterialComponents.MaterialRipple
             return
         }
         if (contentType.hasPrefix("image")) {
-            self.imageView.setImage(url: URL(fileURLWithPath: localPath), cacheOnly: !DataConnectionUtilities.shouldFetchAttachments())
+            self.imageView.setImage(url: URL(fileURLWithPath: localPath), cacheOnly: !DataConnectionUtilities.shared.shouldFetchAttachments())
             self.imageView.accessibilityLabel = "attachment \(localPath) loaded"
         } else if (contentType.hasPrefix("video")) {
             let provider: VideoImageProvider = VideoImageProvider(localPath: localPath);
@@ -299,7 +300,7 @@ import MaterialComponents.MaterialRipple
             self.imageView.setAttachment(attachment: attachment);
             self.imageView.tintColor = scheme?.colorScheme.onSurfaceColor.withAlphaComponent(0.87);
             self.imageView.accessibilityLabel = "attachment \(attachment.name ?? "") loading";
-            self.imageView.showThumbnail(cacheOnly: !DataConnectionUtilities.shouldFetchAttachments(),
+            self.imageView.showThumbnail(cacheOnly: !DataConnectionUtilities.shared.shouldFetchAttachments(),
                                          completionHandler:
                                             { result in
                                                 switch result {

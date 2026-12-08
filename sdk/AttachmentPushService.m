@@ -10,6 +10,7 @@
 #import "RouteMethod.h"
 #import "MAGERoutes.h"
 #import "MAGE-Swift.h"
+@import APIRouter;
 
 NSString * const kAttachmentPushFrequencyKey = @"attachmentPushFrequency";
 NSString * const kAttachmentBackgroundSessionIdentifier = @"mil.nga.mage.background.attachment";
@@ -120,7 +121,7 @@ NSString * const kAttachmentBackgroundSessionIdentifier = @"mil.nga.mage.backgro
 }
 
 - (void) pushAttachments:(NSArray *) attachments {
-    if (![DataConnectionUtilities shouldPushAttachments]) return;
+    if (![[DataConnectionUtilities shared] shouldPushAttachments]) return;
     [self.requestSerializer setValue:[NSString stringWithFormat:@"Bearer %@", [StoredPassword retrieveStoredToken]] forHTTPHeaderField:@"Authorization"];
 
     for (AttachmentCD *attachment in attachments) {

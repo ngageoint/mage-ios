@@ -212,7 +212,6 @@
 		F72D42ED2694B60300F9AC3B /* MagicalRecord+MAGE.m in Sources */ = {isa = PBXBuildFile; fileRef = F72D425B2694B60300F9AC3B /* MagicalRecord+MAGE.m */; };
 		F72D42EE2694B60300F9AC3B /* User.swift in Sources */ = {isa = PBXBuildFile; fileRef = F72D425E2694B60300F9AC3B /* User.swift */; };
 		F72D42EF2694B60300F9AC3B /* NSDate+display.m in Sources */ = {isa = PBXBuildFile; fileRef = F72D42612694B60300F9AC3B /* NSDate+display.m */; };
-		F72D42F12694B60300F9AC3B /* DataConnectionUtilities.swift in Sources */ = {isa = PBXBuildFile; fileRef = F72D426C2694B60300F9AC3B /* DataConnectionUtilities.swift */; };
 		F72D42F22694B60300F9AC3B /* SessionTaskQueue.m in Sources */ = {isa = PBXBuildFile; fileRef = F72D426F2694B60300F9AC3B /* SessionTaskQueue.m */; };
 		F72D42F32694B60300F9AC3B /* MageSessionManager.m in Sources */ = {isa = PBXBuildFile; fileRef = F72D42702694B60300F9AC3B /* MageSessionManager.m */; };
 		F72D42F42694B60300F9AC3B /* SessionTask.m in Sources */ = {isa = PBXBuildFile; fileRef = F72D42722694B60300F9AC3B /* SessionTask.m */; };
@@ -400,6 +399,8 @@
 		F783AD3518B812AC00BCED14 /* SettingsTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = F783AD3418B812AC00BCED14 /* SettingsTableViewController.m */; };
 		F784500D302CE62A000A9ED5 /* FetchOperation in Frameworks */ = {isa = PBXBuildFile; productRef = F784500C302CE62A000A9ED5 /* FetchOperation */; };
 		F784500F302CE62A000A9ED5 /* Pipeline in Frameworks */ = {isa = PBXBuildFile; productRef = F784500E302CE62A000A9ED5 /* Pipeline */; };
+		F785A77430C34B170005D367 /* Attachment in Frameworks */ = {isa = PBXBuildFile; productRef = F785A77330C34B170005D367 /* Attachment */; };
+		F785A77930C75A380005D367 /* APIRouter in Frameworks */ = {isa = PBXBuildFile; productRef = F785A77830C75A380005D367 /* APIRouter */; };
 		F786492E273BFF16002D3DC2 /* LayerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F786492D273BFF16002D3DC2 /* LayerTests.swift */; };
 		F7864930273C5E71002D3DC2 /* staticFeatures.geojson in Resources */ = {isa = PBXBuildFile; fileRef = F786492F273C5E71002D3DC2 /* staticFeatures.geojson */; };
 		F7874BA0302F66EF001C5FC9 /* ObserveSettingsUseCaseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7874B9F302F66EF001C5FC9 /* ObserveSettingsUseCaseTests.swift */; };
@@ -946,7 +947,6 @@
 		F72D42652694B60300F9AC3B /* NotificationRequester.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NotificationRequester.h; sourceTree = "<group>"; };
 		F72D42672694B60300F9AC3B /* NSDate+Iso8601.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSDate+Iso8601.h"; sourceTree = "<group>"; };
 		F72D426B2694B60300F9AC3B /* MageSessionManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MageSessionManager.h; sourceTree = "<group>"; };
-		F72D426C2694B60300F9AC3B /* DataConnectionUtilities.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DataConnectionUtilities.swift; sourceTree = "<group>"; };
 		F72D426D2694B60300F9AC3B /* TaskSessionManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TaskSessionManager.h; sourceTree = "<group>"; };
 		F72D426E2694B60300F9AC3B /* SessionTask.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SessionTask.h; sourceTree = "<group>"; };
 		F72D426F2694B60300F9AC3B /* SessionTaskQueue.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SessionTaskQueue.m; sourceTree = "<group>"; };
@@ -1159,6 +1159,7 @@
 		F7845008302CE098000A9ED5 /* FetchOperation */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = FetchOperation; sourceTree = "<group>"; };
 		F7845009302CE372000A9ED5 /* TestUtilities */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = TestUtilities; sourceTree = "<group>"; };
 		F784500B302CE60F000A9ED5 /* CoreDataContext.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreDataContext.swift; sourceTree = "<group>"; };
+		F785A77230C34AEC0005D367 /* Attachment */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = Attachment; sourceTree = "<group>"; };
 		F786492D273BFF16002D3DC2 /* LayerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LayerTests.swift; sourceTree = "<group>"; };
 		F786492F273C5E71002D3DC2 /* staticFeatures.geojson */ = {isa = PBXFileReference; lastKnownFileType = text; path = staticFeatures.geojson; sourceTree = "<group>"; };
 		F7874B9F302F66EF001C5FC9 /* ObserveSettingsUseCaseTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ObserveSettingsUseCaseTests.swift; path = SwiftTesting/ObserveSettingsUseCaseTests.swift; sourceTree = SOURCE_ROOT; };
@@ -1456,6 +1457,7 @@
 				F7A94DAB18B5100B00CB9EE0 /* QuartzCore.framework in Frameworks */,
 				F725E8FC3052FBAC00C8DC3B /* Event in Frameworks */,
 				F71814933037699100E033AB /* LocationFetch in Frameworks */,
+				F785A77430C34B170005D367 /* Attachment in Frameworks */,
 				F74BDACD302D18CD00F3E499 /* UseCaseFactory in Frameworks */,
 				F7A94D6C18AD9CB000CB9EE0 /* CoreGraphics.framework in Frameworks */,
 				F784500D302CE62A000A9ED5 /* FetchOperation in Frameworks */,
@@ -1486,6 +1488,7 @@
 				7BE337090E1E1E71380E1A61 /* libPods-MAGETests.a in Frameworks */,
 				F782549D302E2C5700558A4B /* OHHTTPStubsSwift in Frameworks */,
 				F782549B302E2C5700558A4B /* OHHTTPStubs in Frameworks */,
+				F785A77930C75A380005D367 /* APIRouter in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2151,7 +2154,6 @@
 			isa = PBXGroup;
 			children = (
 				F72D426B2694B60300F9AC3B /* MageSessionManager.h */,
-				F72D426C2694B60300F9AC3B /* DataConnectionUtilities.swift */,
 				F72D426D2694B60300F9AC3B /* TaskSessionManager.h */,
 				F72D426E2694B60300F9AC3B /* SessionTask.h */,
 				F72D426F2694B60300F9AC3B /* SessionTaskQueue.m */,
@@ -2651,6 +2653,7 @@
 		F7A94D5D18AD9CAF00CB9EE0 = {
 			isa = PBXGroup;
 			children = (
+				F785A77230C34AEC0005D367 /* Attachment */,
 				F725E8FA3052F15500C8DC3B /* Event */,
 				F725E8F43052EB7100C8DC3B /* EventFetch */,
 				F725E0B1304C4E5500C8DC3B /* LayerFetch */,
@@ -3114,6 +3117,9 @@
 			dependencies = (
 			);
 			name = MAGE;
+			packageProductDependencies = (
+				F785A77330C34B170005D367 /* Attachment */,
+			);
 			productName = Mage;
 			productReference = F7A94D6618AD9CB000CB9EE0 /* MAGE.app */;
 			productType = "com.apple.product-type.application";
@@ -3134,6 +3140,9 @@
 				F763326C2059CD4F00C5529C /* PBXTargetDependency */,
 			);
 			name = MAGETests;
+			packageProductDependencies = (
+				F785A77830C75A380005D367 /* APIRouter */,
+			);
 			productName = MAGETests;
 			productReference = F7ED5D2420052161007BD768 /* MAGETests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
@@ -3866,7 +3875,6 @@
 				F73886C725894CEA00EDA036 /* KeyboardHelper.swift in Sources */,
 				F7098F28249401E500313703 /* FeedItemTableViewCell.swift in Sources */,
 				F7D43BEC269F8DAD00561A8F /* LocationsTableViewController.swift in Sources */,
-				F72D42F12694B60300F9AC3B /* DataConnectionUtilities.swift in Sources */,
 				2F142891199AB9A400C64A98 /* UINextField.m in Sources */,
 				F7154AC7260CE165002C8617 /* NavigationOverlay.swift in Sources */,
 				2F3C9EE02B179E8F00FF5570 /* HasMapSearchMixin.swift in Sources */,
@@ -4329,7 +4337,7 @@
 				GCC_PREFIX_HEADER = "Mage/MAGE-Prefix.pch";
 				INFOPLIST_FILE = "Mage/MAGE-Info.plist";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
-				IPHONEOS_DEPLOYMENT_TARGET = 18.6;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				MARKETING_VERSION = 4.4.0;
 				OTHER_LDFLAGS = "$(inherited)";
 				OTHER_MODULE_VERIFIER_FLAGS = "$(inherited) \"-F${PODS_CONFIGURATION_BUILD_DIR}/DateTools\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/HexColors\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/Kingfisher\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/MDFInternationalization\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/MDFTextAccessibility\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/MagicalRecord\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/MaterialComponents\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/MotionAnimator\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/MotionInterchange\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/PureLayout\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/UIImage-Categories\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/libPhoneNumber-iOS\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/zxcvbn-ios\"";
@@ -4373,7 +4381,7 @@
 				GCC_PREFIX_HEADER = "Mage/MAGE-Prefix.pch";
 				INFOPLIST_FILE = "Mage/MAGE-Info.plist";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
-				IPHONEOS_DEPLOYMENT_TARGET = 18.6;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				MARKETING_VERSION = 4.4.0;
 				OTHER_LDFLAGS = "$(inherited)";
 				OTHER_MODULE_VERIFIER_FLAGS = "$(inherited) \"-F${PODS_CONFIGURATION_BUILD_DIR}/DateTools\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/HexColors\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/Kingfisher\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/MDFInternationalization\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/MDFTextAccessibility\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/MagicalRecord\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/MaterialComponents\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/MotionAnimator\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/MotionInterchange\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/PureLayout\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/UIImage-Categories\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/libPhoneNumber-iOS\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/zxcvbn-ios\"";
@@ -4451,7 +4459,7 @@
 					"\"${PODS_CONFIGURATION_BUILD_DIR}/zxcvbn-ios/zxcvbn_ios.framework/Headers\"",
 				);
 				INFOPLIST_FILE = MAGETests/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 18.6;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -4504,7 +4512,7 @@
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				INFOPLIST_FILE = MAGETests/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 18.6;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -4731,6 +4739,14 @@
 		F784500E302CE62A000A9ED5 /* Pipeline */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = Pipeline;
+		};
+		F785A77330C34B170005D367 /* Attachment */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Attachment;
+		};
+		F785A77830C75A380005D367 /* APIRouter */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = APIRouter;
 		};
 		F7CB01413048BFB200C29FE0 /* Form */ = {
 			isa = XCSwiftPackageProductDependency;

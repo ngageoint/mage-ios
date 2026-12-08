@@ -7,6 +7,7 @@
 import Foundation
 import CoreData
 import Persistence
+import APIRouter
 
 public class ObservationPushService: NSObject {
     
@@ -88,7 +89,7 @@ public class ObservationPushService: NSObject {
     }
     
     @objc func onTimerFire() {
-        if !UserUtility.singleton.isTokenExpired && DataConnectionUtilities.shouldPushObservations() {
+        if !UserUtility.singleton.isTokenExpired {
             pushObservations(observations: fetchedResultsController?.fetchedObjects as? [ObservationCD])
             pushFavorites(favorites: self.favoritesFetchedResultsController?.fetchedObjects as? [ObservationFavorite])
             pushImportant(importants: self.importantFetchedResultsController?.fetchedObjects as? [ObservationImportant])
@@ -114,133 +115,135 @@ public class ObservationPushService: NSObject {
             return
         }
 
-        if !DataConnectionUtilities.shouldPushObservations() {
-            return;
-        }
-        NSLog("currently still pushing \(self.pushingObservations.count) observations")
-        
-        // only push observations that haven't already been told to be pushed
-        var observationsToPush: [NSManagedObjectID : ObservationCD] = [:]
-        for observation in observations {
-            do {
-                try observation.managedObjectContext?.obtainPermanentIDs(for: [observation])
-            } catch {
-                
+        Task { @MainActor in
+            if await !DataConnectionUtilities.shared.shouldPushObservations() {
+                return;
             }
+            NSLog("currently still pushing \(self.pushingObservations.count) observations")
             
-            if self.pushingObservations[observation.objectID] == nil {
-                self.pushingObservations[observation.objectID] = observation
-                observationsToPush[observation.objectID] = observation;
-                observation.syncing = true;
-            }
-        }
-        
-        NSLog("About to push an additional \(observationsToPush.count) observations")
-        
-        let manager = MageSessionManager.shared();
-        for observation in observationsToPush.values {
-            let observationID = observation.objectID;
-            let observationPushTask = ObservationCD.operationToPushObservation(observation: observation) { task, response in
-                NSLog("Successfully submitted observation")
-                
-                guard let response = response as? [AnyHashable : Any] else {
-                    return;
+            // only push observations that haven't already been told to be pushed
+            var observationsToPush: [NSManagedObjectID : ObservationCD] = [:]
+            for observation in observations {
+                do {
+                    try observation.managedObjectContext?.obtainPermanentIDs(for: [observation])
+                } catch {
+                    
                 }
                 
-                // save the properties of the observation before they get overwritten so we can match the attachments later
-                let propertiesToSave = observation.properties;
-                MagicalRecord.save { context in
-                    guard let localObservation = observation.mr_(in: context) else {
+                if self.pushingObservations[observation.objectID] == nil {
+                    self.pushingObservations[observation.objectID] = observation
+                    observationsToPush[observation.objectID] = observation;
+                    observation.syncing = true;
+                }
+            }
+            
+            NSLog("About to push an additional \(observationsToPush.count) observations")
+            
+            let manager = MageSessionManager.shared();
+            for observation in observationsToPush.values {
+                let observationID = observation.objectID;
+                let observationPushTask = ObservationCD.operationToPushObservation(observation: observation) { task, response in
+                    NSLog("Successfully submitted observation")
+                    
+                    guard let response = response as? [AnyHashable : Any] else {
                         return;
                     }
-                    localObservation.populate(json: response)
-                    localObservation.dirty = false
-                    localObservation.error = nil
                     
-                    if MageServer.isServerVersion5 {
-                        if let attachments = localObservation.attachments {
-                            for attachment in attachments {
-                                attachment.observationRemoteId = localObservation.remoteId
-                            }
+                    // save the properties of the observation before they get overwritten so we can match the attachments later
+                    let propertiesToSave = observation.properties;
+                    MagicalRecord.save { context in
+                        guard let localObservation = observation.mr_(in: context) else {
+                            return;
                         }
-                    } else {
-                        // when the observation comes back from a new server the attachments will have moved from the field to the attachments array
-                        if let attachmentsInResponse = response[ObservationKey.attachments.key] as? [[AnyHashable : Any]] {
-                            // only look for attachments without a url that match a field we tried to save
-                            for attachmentResponse in attachmentsInResponse where (attachmentResponse[ObservationKey.url.key] == nil) {
-                                guard let fieldName = attachmentResponse[AttachmentKey.fieldName.key] as? String,
-                                      let name = attachmentResponse[AttachmentKey.name.key] as? String,
-                                      let forms = propertiesToSave?[ObservationKey.forms.key] as? [[AnyHashable: Any]] else {
-                                    continue;
+                        localObservation.populate(json: response)
+                        localObservation.dirty = false
+                        localObservation.error = nil
+                        
+                        if MageServer.isServerVersion5 {
+                            if let attachments = localObservation.attachments {
+                                for attachment in attachments {
+                                    attachment.observationRemoteId = localObservation.remoteId
                                 }
-                                // search through each form for attachments that needed saving
-                                for form in forms {
-                                    guard let formValue = form[fieldName] else {
+                            }
+                        } else {
+                            // when the observation comes back from a new server the attachments will have moved from the field to the attachments array
+                            if let attachmentsInResponse = response[ObservationKey.attachments.key] as? [[AnyHashable : Any]] {
+                                // only look for attachments without a url that match a field we tried to save
+                                for attachmentResponse in attachmentsInResponse where (attachmentResponse[ObservationKey.url.key] == nil) {
+                                    guard let fieldName = attachmentResponse[AttachmentKey.fieldName.key] as? String,
+                                          let name = attachmentResponse[AttachmentKey.name.key] as? String,
+                                          let forms = propertiesToSave?[ObservationKey.forms.key] as? [[AnyHashable: Any]] else {
                                         continue;
                                     }
-                                    // name will be unique because when the attachment is pulled in, we rename it to MAGE_yyyyMMdd_HHmmss.extension
-                                    if let unfilteredFieldAttachments = formValue as? [[AnyHashable: Any]] {
-                                        if let fieldAttachment = unfilteredFieldAttachments.first(where: { attachmentJson in
-                                            return attachmentJson[AttachmentKey.name.key] as? String == name
-                                        }) {
-                                            let attachment = AttachmentCD.attachment(json: attachmentResponse, context: context)
-                                            attachment?.observation = localObservation;
-                                            attachment?.observationRemoteId = localObservation.remoteId;
-                                            attachment?.dirty = true;
-                                            attachment?.localPath = fieldAttachment[AttachmentKey.localPath.key] as? String
+                                    // search through each form for attachments that needed saving
+                                    for form in forms {
+                                        guard let formValue = form[fieldName] else {
+                                            continue;
+                                        }
+                                        // name will be unique because when the attachment is pulled in, we rename it to MAGE_yyyyMMdd_HHmmss.extension
+                                        if let unfilteredFieldAttachments = formValue as? [[AnyHashable: Any]] {
+                                            if let fieldAttachment = unfilteredFieldAttachments.first(where: { attachmentJson in
+                                                return attachmentJson[AttachmentKey.name.key] as? String == name
+                                            }) {
+                                                let attachment = AttachmentCD.attachment(json: attachmentResponse, context: context)
+                                                attachment?.observation = localObservation;
+                                                attachment?.observationRemoteId = localObservation.remoteId;
+                                                attachment?.dirty = true;
+                                                attachment?.localPath = fieldAttachment[AttachmentKey.localPath.key] as? String
+                                            }
                                         }
                                     }
                                 }
                             }
                         }
+                    } completion: { contextDidSave, error in
+                        self.pushingObservations.removeValue(forKey: observationID);
+                        for delegate in self.delegates {
+                            delegate.didPush(observation: observation, success: contextDidSave, error: error)
+                        }
                     }
-                } completion: { contextDidSave, error in
-                    self.pushingObservations.removeValue(forKey: observationID);
-                    for delegate in self.delegates {
-                        delegate.didPush(observation: observation, success: contextDidSave, error: error)
-                    }
-                }
-            } failure: { task, error in
-                NSLog("Error submitting observation");
-                // TODO: check for 400
-                if error == nil {
-                    NSLog("Error submitting observation, no error returned");
-                    
-                    self.pushingObservations.removeValue(forKey: observationID);
-                    for delegate in self.delegates {
-                        delegate.didPush(observation: observation, success: false, error: error)
-                    }
-                    return;
-                }
-                
-                MagicalRecord.save { context in
-                    guard let error = error as NSError?, let localObservation = observation.mr_(in: context) else {
+                } failure: { task, error in
+                    NSLog("Error submitting observation");
+                    // TODO: check for 400
+                    if error == nil {
+                        NSLog("Error submitting observation, no error returned");
+                        
+                        self.pushingObservations.removeValue(forKey: observationID);
+                        for delegate in self.delegates {
+                            delegate.didPush(observation: observation, success: false, error: error)
+                        }
                         return;
                     }
                     
-                    var localError = localObservation.error ?? [:]
-                    localError[ObservationPushService.ObservationErrorDescription] = error.localizedDescription;
-                    if let response: HTTPURLResponse = error.userInfo[AFNetworkingOperationFailingURLResponseErrorKey] as? HTTPURLResponse {
-                        localError[ObservationPushService.ObservationErrorStatusCode] = response.statusCode;
-                        if let data = error.userInfo[AFNetworkingOperationFailingURLResponseDataErrorKey] as? Data {
-                            localError[ObservationPushService.ObservationErrorMessage] = String(data: data, encoding: .utf8)
+                    MagicalRecord.save { context in
+                        guard let error = error as NSError?, let localObservation = observation.mr_(in: context) else {
+                            return;
+                        }
+                        
+                        var localError = localObservation.error ?? [:]
+                        localError[ObservationPushService.ObservationErrorDescription] = error.localizedDescription;
+                        if let response: HTTPURLResponse = error.userInfo[AFNetworkingOperationFailingURLResponseErrorKey] as? HTTPURLResponse {
+                            localError[ObservationPushService.ObservationErrorStatusCode] = response.statusCode;
+                            if let data = error.userInfo[AFNetworkingOperationFailingURLResponseDataErrorKey] as? Data {
+                                localError[ObservationPushService.ObservationErrorMessage] = String(data: data, encoding: .utf8)
+                            }
+                        }
+                        localObservation.error = localError;
+                        // TODO: verify this if we set the error, the push service sees it as an update so it tries to resend immediately
+                        // we need to put in some kind of throttle
+                    } completion: { contextDidSave, recordSaveError in
+                        self.pushingObservations.removeValue(forKey: observationID);
+                        for delegate in self.delegates {
+                            delegate.didPush(observation: observation, success: false, error: error)
                         }
                     }
-                    localObservation.error = localError;
-                    // TODO: verify this if we set the error, the push service sees it as an update so it tries to resend immediately
-                    // we need to put in some kind of throttle
-                } completion: { contextDidSave, recordSaveError in
-                    self.pushingObservations.removeValue(forKey: observationID);
-                    for delegate in self.delegates {
-                        delegate.didPush(observation: observation, success: false, error: error)
-                    }
                 }
+                
+                if let observationPushTask = observationPushTask {
+                    manager?.addTask(observationPushTask);
+                }
+                
             }
-            
-            if let observationPushTask = observationPushTask {
-                manager?.addTask(observationPushTask);
-            }
-
         }
     }
     
@@ -249,36 +252,38 @@ public class ObservationPushService: NSObject {
             return
         }
 
-        if !DataConnectionUtilities.shouldPushObservations() {
-            return
-        }
-        
-        // only push favorites that haven't already been told to be pushed
-        var favoritesToPush: [NSManagedObjectID : ObservationFavorite] = [:]
-        for favorite in favorites {
-            if pushingFavorites[favorite.objectID] == nil {
-                pushingFavorites[favorite.objectID] = favorite
-                favoritesToPush[favorite.objectID] = favorite
+        Task { @MainActor in
+            if await !DataConnectionUtilities.shared.shouldPushObservations() {
+                return
             }
-        }
-        
-        NSLog("about to push an additional \(favoritesToPush.count) favorites")
-        let manager = MageSessionManager.shared()
-        for favorite in favoritesToPush.values {
-            let favoritePushTask = ObservationCD.operationToPushFavorite(favorite: favorite) { task, response in
-                NSLog("Successfuly submitted favorite")
-                MagicalRecord.save { context in
-                    let localFavorite = favorite.mr_(in: context)
-                    localFavorite?.dirty = false;
-                } completion: { contextDidSave, error in
+            
+            // only push favorites that haven't already been told to be pushed
+            var favoritesToPush: [NSManagedObjectID : ObservationFavorite] = [:]
+            for favorite in favorites {
+                if pushingFavorites[favorite.objectID] == nil {
+                    pushingFavorites[favorite.objectID] = favorite
+                    favoritesToPush[favorite.objectID] = favorite
+                }
+            }
+            
+            NSLog("about to push an additional \(favoritesToPush.count) favorites")
+            let manager = MageSessionManager.shared()
+            for favorite in favoritesToPush.values {
+                let favoritePushTask = ObservationCD.operationToPushFavorite(favorite: favorite) { task, response in
+                    NSLog("Successfuly submitted favorite")
+                    MagicalRecord.save { context in
+                        let localFavorite = favorite.mr_(in: context)
+                        localFavorite?.dirty = false;
+                    } completion: { contextDidSave, error in
+                        self.pushingFavorites.removeValue(forKey: favorite.objectID)
+                    }
+                } failure: { task, error in
+                    NSLog("Error submitting favorite")
                     self.pushingFavorites.removeValue(forKey: favorite.objectID)
                 }
-            } failure: { task, error in
-                NSLog("Error submitting favorite")
-                self.pushingFavorites.removeValue(forKey: favorite.objectID)
-            }
-            if let favoritePushTask = favoritePushTask {
-                manager?.addTask(favoritePushTask);
+                if let favoritePushTask = favoritePushTask {
+                    manager?.addTask(favoritePushTask);
+                }
             }
         }
     }
@@ -287,44 +292,48 @@ public class ObservationPushService: NSObject {
         guard let importants = importants else {
             return
         }
-
-        // only push important changes that haven't already been told to be pushed
-        var importantsToPush: [String : ObservationImportant] = [:]
-        for important in importants {
-            if let observationRemoteId = important.observation?.remoteId, pushingImportant[observationRemoteId] == nil {
-                NSLog("adding important to push \(observationRemoteId)")
-                pushingImportant[observationRemoteId] = important
-                importantsToPush[observationRemoteId] = important
+        Task { @MainActor in
+            if await !DataConnectionUtilities.shared.shouldPushObservations() {
+                return;
             }
-        }
-        
-        NSLog("about to push an additional \(importantsToPush.count) importants")
-        let manager = MageSessionManager.shared();
-        for (observationId, important) in importantsToPush {
-            let importantPushTask = ObservationCD.operationToPushImportant(important: important) { task, response in
-                // verify that the current state in our data is the same as returned from the server
-                MagicalRecord.save { context in
-                    if let response = response as? [AnyHashable : Any], let localImportant = important.mr_(in: context) {
-                        let serverImportant = response[ObservationKey.important.key] != nil
-                        if localImportant.important == serverImportant {
-                            localImportant.dirty = false
-                        } else {
-                            // force a push again
-                            localImportant.timestamp = Date()
+            // only push important changes that haven't already been told to be pushed
+            var importantsToPush: [String : ObservationImportant] = [:]
+            for important in importants {
+                if let observationRemoteId = important.observation?.remoteId, pushingImportant[observationRemoteId] == nil {
+                    NSLog("adding important to push \(observationRemoteId)")
+                    pushingImportant[observationRemoteId] = important
+                    importantsToPush[observationRemoteId] = important
+                }
+            }
+            
+            NSLog("about to push an additional \(importantsToPush.count) importants")
+            let manager = MageSessionManager.shared();
+            for (observationId, important) in importantsToPush {
+                let importantPushTask = ObservationCD.operationToPushImportant(important: important) { task, response in
+                    // verify that the current state in our data is the same as returned from the server
+                    MagicalRecord.save { context in
+                        if let response = response as? [AnyHashable : Any], let localImportant = important.mr_(in: context) {
+                            let serverImportant = response[ObservationKey.important.key] != nil
+                            if localImportant.important == serverImportant {
+                                localImportant.dirty = false
+                            } else {
+                                // force a push again
+                                localImportant.timestamp = Date()
+                            }
+                            if let observation = localImportant.observation {
+                                localImportant.managedObjectContext?.refresh(observation, mergeChanges: false);
+                            }
                         }
-                        if let observation = localImportant.observation {
-                            localImportant.managedObjectContext?.refresh(observation, mergeChanges: false);
-                        }
+                    } completion: { contextDidSave, error in
+                        self.pushingImportant.removeValue(forKey: observationId)
                     }
-                } completion: { contextDidSave, error in
+                } failure: { task, error in
+                    NSLog("Error submitting important")
                     self.pushingImportant.removeValue(forKey: observationId)
                 }
-            } failure: { task, error in
-                NSLog("Error submitting important")
-                self.pushingImportant.removeValue(forKey: observationId)
-            }
-            if let importantPushTask = importantPushTask {
-                manager?.addTask(importantPushTask);
+                if let importantPushTask = importantPushTask {
+                    manager?.addTask(importantPushTask);
+                }
             }
         }
     }

@@ -2,6 +2,10 @@ import Foundation
 import CoreData
 
 public extension NSManagedObjectContext {
+    func fetch<T: NSManagedObject>(request: NSFetchRequest<T>) -> [T]? {
+        let fetchedResult = try? self.fetch(request)
+        return fetchedResult
+    }
     func fetchFirst <T: NSManagedObject>(_ entityClass: T.Type,
                                          sortBy: [NSSortDescriptor]? = nil,
                                          predicate: NSPredicate? = nil) throws -> T? {
