@@ -60,7 +60,7 @@ public class ObservationFetchService: NSObject {
     }
     
     func pullObservations(initial: Bool = false) {
-        Task {
+        Task { @MainActor in
             if await !DataConnectionUtilities.shared.shouldFetchObservations() {
                 scheduleTimer()
                 return

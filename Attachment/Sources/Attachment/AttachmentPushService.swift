@@ -34,6 +34,7 @@ protocol AttachmentPushService {
     var timerTask: Task<(), Never>?
     
     @objc func start() async {
+        guard !started else { return }
         self.started = true;
         
         await observeDirtyAttachments()
@@ -73,9 +74,12 @@ protocol AttachmentPushService {
     
     @objc func stop() {
         timerTask?.cancel()
-        self.started = false;
-        pushingAttachments = [:]
+        timerTask = nil
+        pusher?.cancel()
+        pusher = nil
         dirtyAttachmentsObserver?.stop()
+        dirtyAttachmentsObserver = nil
+        self.started = false;
     }
     
     func pushAttachments(_ attachments: [Attachment]) async {

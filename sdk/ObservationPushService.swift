@@ -115,7 +115,7 @@ public class ObservationPushService: NSObject {
             return
         }
 
-        Task {
+        Task { @MainActor in
             if await !DataConnectionUtilities.shared.shouldPushObservations() {
                 return;
             }
@@ -252,7 +252,7 @@ public class ObservationPushService: NSObject {
             return
         }
 
-        Task {
+        Task { @MainActor in
             if await !DataConnectionUtilities.shared.shouldPushObservations() {
                 return
             }
@@ -292,7 +292,7 @@ public class ObservationPushService: NSObject {
         guard let importants = importants else {
             return
         }
-        Task {
+        Task { @MainActor in
             if await !DataConnectionUtilities.shared.shouldPushObservations() {
                 return;
             }
