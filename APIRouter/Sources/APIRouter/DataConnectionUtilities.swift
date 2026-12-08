@@ -16,6 +16,8 @@ import Network
     case none
     case cell
     case wiFi
+    case wiredEthernet
+    case loopback
 }
 
 @objc public enum WIFIRestrictionType : Int {
@@ -66,6 +68,12 @@ import Network
                 self.currentConnectionType = .wiFi
             } else if path.usesInterfaceType(.cellular) {
                 self.currentConnectionType = .cell
+            } else if path.usesInterfaceType(.wiredEthernet) {
+                self.currentConnectionType = .wiredEthernet
+            } else if path.usesInterfaceType(.loopback) {
+                self.currentConnectionType = .loopback
+            } else {
+                self.currentConnectionType = .unknown
             }
         } else {
             self.currentConnectionType = .none
