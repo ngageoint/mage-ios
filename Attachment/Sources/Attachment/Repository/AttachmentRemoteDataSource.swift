@@ -36,21 +36,27 @@ final class AttachmentRemoteDataSource: Sendable {
             attachmentRemoteId: attachmentRemoteId
         ))
         
-        do {
-            let dto = try await session.session
-                .upload(multipartFormData: { formData in
-                    formData.append(data, withName: "attachment", fileName: name, mimeType: contentType)
-                }, with: request)
-                .uploadProgress { progress in
-                    print("progress \(progress)")
-                    closure(progress)
-                }
-                .validate(session.validateResponse())
-                .serializingDecodable(AttachmentDTO.self)
-                .value
+        let response = await session.session
+            .upload(multipartFormData: { formData in
+                formData.append(data, withName: "attachment", fileName: name, mimeType: contentType)
+            }, with: request)
+            .uploadProgress { progress in
+                closure(progress)
+            }
+            .validate(session.validateResponse())
+            .serializingDecodable(AttachmentDTO.self)
+            .response
+
+        if let statusCode = response.response?.statusCode, !(200..<300).contains(statusCode) {
+            let message = response.data.flatMap { String(data: $0, encoding: .utf8) }
+            return .failure(AttachmentError.uploadFailedWithCode(statusCode: statusCode, message: message))
+        }
+
+        switch response.result {
+        case .success(let dto):
             return .success(dto)
-        } catch {
-            return .failure(error.asAFError?.underlyingError ?? error)
+        case .failure(let error):
+            return .failure(error.underlyingError ?? error)
         }
     }
     

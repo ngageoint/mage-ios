@@ -48,16 +48,9 @@ actor AttachmentCoreDataDataSource: AttachmentLocalDataSource {
                 var localError: [String: AnyHashable] = [:]
                 localError[AttachmentErrorKeys.errorDescription.rawValue] = error?.localizedDescription
                 
-                if let error = error as? NSError {
-                    let statusString: String? = {
-                        return error.userInfo[AttachmentErrorKeys.errorMessage.rawValue] as? String
-                    }()
-                    localError[AttachmentErrorKeys.errorMessage.rawValue] = statusString
-                    
-                    let statusCode: Int? = {
-                        return error.userInfo[AttachmentErrorKeys.errorStatusCode.rawValue] as? Int
-                    }()
+                if case let .uploadFailedWithCode(statusCode, message) = error as? AttachmentError {
                     localError[AttachmentErrorKeys.errorStatusCode.rawValue] = statusCode
+                    localError[AttachmentErrorKeys.errorMessage.rawValue] = message
                 }
                 
                 let syncStatus = SyncStatus(context: writeContext)
