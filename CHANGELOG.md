@@ -5,6 +5,11 @@ Adheres to [Semantic Versioning](http://semver.org/).
 ---
 ## Pending on develop
 
+## 4.4.1
+
+##### Bug Fixes
+* Fixed slow observation syncing caused by loading every stored observation for each observation received
+
 ## 4.4.0
 
 ##### Features
