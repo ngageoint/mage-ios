@@ -106,6 +106,7 @@
 		8474FD9726FB8B220041891A /* EmailBuilder.m in Sources */ = {isa = PBXBuildFile; fileRef = 8474FD9626FB8B220041891A /* EmailBuilder.m */; };
 		8474FD9A26FB8B890041891A /* LinkGenerator.m in Sources */ = {isa = PBXBuildFile; fileRef = 8474FD9926FB8B890041891A /* LinkGenerator.m */; };
 		8474FD9D26FB8C410041891A /* ContactInfo.m in Sources */ = {isa = PBXBuildFile; fileRef = 8474FD9C26FB8C410041891A /* ContactInfo.m */; };
+		A1B2C3D4E5F6071829304A5C /* RecentEventsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6071829304A5B /* RecentEventsTests.swift */; };
 		BFC94C4360074DCC5E09B8EA /* libPods-MAGE.a in Frameworks */ = {isa = PBXBuildFile; fileRef = B61E70D96990B16652014926 /* libPods-MAGE.a */; };
 		F70039442006BA1700E6E660 /* apiSuccess.json in Resources */ = {isa = PBXBuildFile; fileRef = F7614DA92006902000676366 /* apiSuccess.json */; };
 		F70039462006CCA400E6E660 /* apiFail.json in Resources */ = {isa = PBXBuildFile; fileRef = F70039452006CB0700E6E660 /* apiFail.json */; };
@@ -314,7 +315,6 @@
 		F74BDADC302D1C3700F3E499 /* Settings in Frameworks */ = {isa = PBXBuildFile; productRef = F74BDADB302D1C3700F3E499 /* Settings */; };
 		F74BDAE3302E19B200F3E499 /* MageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F74BDAE2302E19B200F3E499 /* MageTests.swift */; };
 		F74BDAE5302E233A00F3E499 /* PersistenceTestUtilities.swift in Sources */ = {isa = PBXBuildFile; fileRef = F74BDAE4302E233A00F3E499 /* PersistenceTestUtilities.swift */; };
-		A1B2C3D4E5F6071829304A5C /* RecentEventsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6071829304A5B /* RecentEventsTests.swift */; };
 		F74BDAE7302E272400F3E499 /* TestUtilities in Frameworks */ = {isa = PBXBuildFile; productRef = F74BDAE6302E272400F3E499 /* TestUtilities */; };
 		F74F026025DF0280006BCF23 /* DisplaySettingsHeader.m in Sources */ = {isa = PBXBuildFile; fileRef = F74F025E25DF0280006BCF23 /* DisplaySettingsHeader.m */; };
 		F7521DE82672317700C52318 /* GeometryEditViewControllerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7521DE72672317700C52318 /* GeometryEditViewControllerTests.swift */; };
@@ -819,6 +819,7 @@
 		9ABC96505F9E30DDA75EDBBC /* Pods_MAGE_MAGETests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_MAGE_MAGETests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		9AFA650362160E2EDC7666C5 /* Pods-SwiftTestingTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SwiftTestingTests.release.xcconfig"; path = "Pods/Target Support Files/Pods-SwiftTestingTests/Pods-SwiftTestingTests.release.xcconfig"; sourceTree = "<group>"; };
 		9D090CC74251BF6C219BBBD0 /* Pods-MAGE.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MAGE.debug.xcconfig"; path = "Pods/Target Support Files/Pods-MAGE/Pods-MAGE.debug.xcconfig"; sourceTree = "<group>"; };
+		A1B2C3D4E5F6071829304A5B /* RecentEventsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecentEventsTests.swift; sourceTree = "<group>"; };
 		AE5061ABB839671E9481AD99 /* Pods-MAGETests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MAGETests.debug.xcconfig"; path = "Pods/Target Support Files/Pods-MAGETests/Pods-MAGETests.debug.xcconfig"; sourceTree = "<group>"; };
 		AEE947E71CFC3CB366C545ED /* Pods-MAGE.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MAGE.release.xcconfig"; path = "Pods/Target Support Files/Pods-MAGE/Pods-MAGE.release.xcconfig"; sourceTree = "<group>"; };
 		B61E70D96990B16652014926 /* libPods-MAGE.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-MAGE.a"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -1066,7 +1067,6 @@
 		F74BDAD9302D1C1900F3E499 /* DependencyError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DependencyError.swift; sourceTree = "<group>"; };
 		F74BDAE2302E19B200F3E499 /* MageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MageTests.swift; sourceTree = "<group>"; };
 		F74BDAE4302E233A00F3E499 /* PersistenceTestUtilities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceTestUtilities.swift; sourceTree = "<group>"; };
-		A1B2C3D4E5F6071829304A5B /* RecentEventsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecentEventsTests.swift; sourceTree = "<group>"; };
 		F74F025E25DF0280006BCF23 /* DisplaySettingsHeader.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DisplaySettingsHeader.m; sourceTree = "<group>"; };
 		F74F025F25DF0280006BCF23 /* DisplaySettingsHeader.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DisplaySettingsHeader.h; sourceTree = "<group>"; };
 		F7521DE72672317700C52318 /* GeometryEditViewControllerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeometryEditViewControllerTests.swift; sourceTree = "<group>"; };
@@ -4326,7 +4326,7 @@
 				INFOPLIST_FILE = "Mage/MAGE-Info.plist";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				IPHONEOS_DEPLOYMENT_TARGET = 18.6;
-				MARKETING_VERSION = 4.4.0;
+				MARKETING_VERSION = 4.4.1;
 				OTHER_LDFLAGS = "$(inherited)";
 				OTHER_MODULE_VERIFIER_FLAGS = "$(inherited) \"-F${PODS_CONFIGURATION_BUILD_DIR}/DateTools\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/HexColors\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/Kingfisher\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/MDFInternationalization\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/MDFTextAccessibility\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/MagicalRecord\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/MaterialComponents\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/MotionAnimator\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/MotionInterchange\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/PureLayout\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/UIImage-Categories\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/libPhoneNumber-iOS\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/zxcvbn-ios\"";
 				OTHER_SWIFT_FLAGS = "$(inherited) -D COCOAPODS -Xcc -fmodule-map-file=\"${PODS_ROOT}/Headers/Public/DateTools/DateTools.modulemap\" -Xcc -fmodule-map-file=\"${PODS_ROOT}/Headers/Public/HexColors/HexColors.modulemap\" -Xcc -fmodule-map-file=\"${PODS_ROOT}/Headers/Public/MDFInternationalization/MDFInternationalization.modulemap\" -Xcc -fmodule-map-file=\"${PODS_ROOT}/Headers/Public/MDFTextAccessibility/MDFTextAccessibility.modulemap\" -Xcc -fmodule-map-file=\"${PODS_ROOT}/Headers/Public/MagicalRecord/MagicalRecord.modulemap\" -Xcc -fmodule-map-file=\"${PODS_ROOT}/Headers/Public/MaterialComponents/MaterialComponents.modulemap\" -Xcc -fmodule-map-file=\"${PODS_ROOT}/Headers/Public/MotionAnimator/MotionAnimator.modulemap\" -Xcc -fmodule-map-file=\"${PODS_ROOT}/Headers/Public/MotionInterchange/MotionInterchange.modulemap\" -Xcc -fmodule-map-file=\"${PODS_ROOT}/Headers/Public/PureLayout/PureLayout.modulemap\" -Xcc -fmodule-map-file=\"${PODS_ROOT}/Headers/Public/UIImage_Categories/UIImage-Categories.modulemap\" -Xcc -fmodule-map-file=\"${PODS_ROOT}/Headers/Public/libPhoneNumber_iOS/libPhoneNumber-iOS.modulemap\" -Xcc -fmodule-map-file=\"${PODS_ROOT}/Headers/Public/zxcvbn_ios/zxcvbn-ios.modulemap\"";
@@ -4370,7 +4370,7 @@
 				INFOPLIST_FILE = "Mage/MAGE-Info.plist";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				IPHONEOS_DEPLOYMENT_TARGET = 18.6;
-				MARKETING_VERSION = 4.4.0;
+				MARKETING_VERSION = 4.4.1;
 				OTHER_LDFLAGS = "$(inherited)";
 				OTHER_MODULE_VERIFIER_FLAGS = "$(inherited) \"-F${PODS_CONFIGURATION_BUILD_DIR}/DateTools\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/HexColors\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/Kingfisher\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/MDFInternationalization\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/MDFTextAccessibility\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/MagicalRecord\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/MaterialComponents\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/MotionAnimator\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/MotionInterchange\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/PureLayout\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/UIImage-Categories\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/libPhoneNumber-iOS\" \"-F${PODS_CONFIGURATION_BUILD_DIR}/zxcvbn-ios\"";
 				PRODUCT_BUNDLE_IDENTIFIER = mil.nga.mage;

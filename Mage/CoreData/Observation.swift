@@ -588,7 +588,6 @@ extension Observation: Navigable {
         let state = Observation.stateFromJson(json: feature);
         
 //        NSLog("TIMING create the observation \(remoteId)")
-        let obs = Observation.mr_findAll(in: context)
         if let remoteId = remoteId, let existingObservation = Observation.mr_findFirst(byAttribute: ObservationKey.remoteId.key, withValue: remoteId, in: context) {
             // if the observation is archived, delete it
             if state == .Archive {
