@@ -185,7 +185,7 @@ class ObservationTableViewController: UITableViewController {
     }
     
     func setNavBarTitle() {
-        let timeFilterString = MageFilter.getString();
+        let timeFilterString = MageFilter.getFilterString();
         self.navigationItem.setTitle("Observations", subtitle: (timeFilterString == "All" ? nil : timeFilterString), scheme: self.scheme);
     }
     

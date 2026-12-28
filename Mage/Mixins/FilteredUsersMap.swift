@@ -86,13 +86,13 @@ class FilteredUsersMapMixin: NSObject, MapMixin {
         }
         
         if let user = user {
-            locations = Locations(forUser: user)
+            locations = Locations.locationsForUser(user)
             locations?.delegate = self
         } else if let locations = locations,
            let locationPredicates = Locations.getPredicatesForLocationsForMap() as? [NSPredicate] {
             locations.fetchedResultsController.fetchRequest.predicate = NSCompoundPredicate(andPredicateWithSubpredicates: locationPredicates)
         } else {
-            locations = Locations.forMap()
+            locations = Locations.locationsForMap()
             locations?.delegate = self
         }
         

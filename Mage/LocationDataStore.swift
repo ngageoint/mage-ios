@@ -33,7 +33,7 @@ class LocationDataStore: NSObject {
     
     func startFetchController(locations: Locations? = nil) {
         if (locations == nil) {
-            self.locations = Locations.forAllUsers();
+            self.locations = Locations.locationsForAllUsers()
         } else {
             self.locations = locations;
         }

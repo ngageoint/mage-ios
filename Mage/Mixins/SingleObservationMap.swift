@@ -42,7 +42,7 @@ class SingleObservationMapMixin: FilteredObservationsMapMixin {
         }
         
         if let observation = observation {
-            observations = Observations(forObservation: observation)
+            observations = Observations.observationsForObservation(observation)
             observations?.delegate = self
         }
         

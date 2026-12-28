@@ -404,12 +404,12 @@ extension Notification.Name {
             if value(forKey: "timeFilterUnitKey") != nil {
                 // migrate the legacy key to the new key.  New key is going out in 4.0.0
                 // this code can probably removed after some amount of time
-                let timeUnit = TimeUnit.init(rawValue: UInt(integer(forKey: "timeFilterUnitKey"))) ?? TimeUnit.Days
+                let timeUnit = TimeUnit.init(rawValue: UInt(integer(forKey: "timeFilterUnitKey"))) ?? TimeUnit.days
                 set(timeUnit.rawValue, forKey: #function)
                 removeObject(forKey: "timeFilterUnitKey")
                 return timeUnit
             }
-            return TimeUnit(rawValue: UInt(integer(forKey: #function))) ?? TimeUnit.Days
+            return TimeUnit(rawValue: UInt(integer(forKey: #function))) ?? TimeUnit.days
         }
         set {
             set(newValue.rawValue, forKey: #function)
@@ -465,12 +465,12 @@ extension Notification.Name {
             if value(forKey: "locationtimeFilterUnitKey") != nil {
                 // migrate the legacy key to the new key.  New key is going out in 4.0.0
                 // this code can probably removed after some amount of time
-                let timeUnit = TimeUnit.init(rawValue: UInt(integer(forKey: "locationtimeFilterUnitKey"))) ?? TimeUnit.Days
+                let timeUnit = TimeUnit.init(rawValue: UInt(integer(forKey: "locationtimeFilterUnitKey"))) ?? TimeUnit.days
                 set(timeUnit.rawValue, forKey: #function)
                 removeObject(forKey: "locationtimeFilterUnitKey")
                 return timeUnit
             }
-            return TimeUnit(rawValue: UInt(integer(forKey: #function))) ?? TimeUnit.Days
+            return TimeUnit(rawValue: UInt(integer(forKey: #function))) ?? TimeUnit.days
         }
         set {
             set(newValue.rawValue, forKey: #function)

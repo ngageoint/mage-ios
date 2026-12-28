@@ -120,14 +120,14 @@ class FilteredObservationsMapMixin: NSObject, MapMixin {
         }
         
         if let user = user {
-            observations = Observations(forUser: user)
+            observations = Observations.observationsForUser(user)
             observations?.delegate = self
         } else if let observations = observations,
            let observationPredicates = Observations.getPredicatesForObservationsForMap() as? [NSPredicate] {
             observations.fetchedResultsController.fetchRequest.predicate = NSCompoundPredicate(andPredicateWithSubpredicates: observationPredicates)
             
         } else {
-            observations = Observations.forMap()
+            observations = Observations.observationsForMap()
             observations?.delegate = self
         }
         

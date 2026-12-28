@@ -62,7 +62,7 @@ class UserViewController : UITableViewController {
 
         userTableHeaderView.navigationController = self.navigationController;
         userTableHeaderView.start();
-        observationDataStore.startFetchController(observations: Observations(forUser: user));
+        observationDataStore.startFetchController(observations: Observations.observationsForUser(user));
         applyTheme(withContainerScheme: self.scheme);
     }
     

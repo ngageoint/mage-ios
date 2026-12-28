@@ -60,7 +60,7 @@ class MageMapViewController: UIViewController {
         guard let event = Event.getCurrentEvent(context: NSManagedObjectContext.mr_default()) else {
             return
         }
-        if !MageFilter.getString().isEmpty || !MageFilter.getLocationFilterString().isEmpty {
+        if !MageFilter.getFilterString().isEmpty || !MageFilter.getLocationFilterString().isEmpty {
             self.navigationItem.setTitle(event.name, subtitle: "Showing filtered results.", scheme: scheme)
         } else {
             self.navigationItem.setTitle(event.name, subtitle: nil, scheme: scheme)

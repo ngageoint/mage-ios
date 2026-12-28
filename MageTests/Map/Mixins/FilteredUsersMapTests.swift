@@ -130,7 +130,7 @@ class FilteredUsersMapTests: KIFSpec {
                 }
                 
                 it("initialize the FilteredObservationsMap with one user") {
-                    TimeFilter.setLocation(.all)
+                    TimeFilter.setLocationTimeFilter(.all)
                     
                     mixin.setupMixin()
                     expect(mixin.mapView?.annotations.count).toEventually(equal(1))
@@ -227,7 +227,7 @@ class FilteredUsersMapTests: KIFSpec {
                 }
                 
                 it("initialize the FilteredObservationsMap with all users") {
-                    TimeFilter.setLocation(.all)
+                    TimeFilter.setLocationTimeFilter(.all)
                     
                     MageCoreDataFixtures.addLocation(userId: "userabc", date: Date(), completion: nil)
                     MageCoreDataFixtures.addLocation(userId: "userdef", date: Date(), completion: nil)
@@ -246,7 +246,7 @@ class FilteredUsersMapTests: KIFSpec {
                 }
                 
                 it("initialize the FilteredObservationsMap with all users last 24 hours") {
-                    TimeFilter.setLocation(.last24Hours)
+                    TimeFilter.setLocationTimeFilter(.last24Hours)
                     let longAgo = Date(timeIntervalSince1970: 1)
                     
                     MageCoreDataFixtures.addLocation(userId: "userabc", date: Date(), completion: nil)
@@ -266,7 +266,7 @@ class FilteredUsersMapTests: KIFSpec {
                 }
                 
                 it("initialize the FilteredObservationsMap with all users with all filter then change the filter") {
-                    TimeFilter.setLocation(.all)
+                    TimeFilter.setLocationTimeFilter(.all)
                     let longAgo = Date(timeIntervalSince1970: 1)
                     
                     MageCoreDataFixtures.addLocation(userId: "userabc", date: Date(), completion: nil)
@@ -283,7 +283,7 @@ class FilteredUsersMapTests: KIFSpec {
                         expect(user?.remoteId == "userdef" || user?.remoteId == "userxyz").to(beTrue())
                     }
                     
-                    TimeFilter.setLocation(.lastWeek)
+                    TimeFilter.setLocationTimeFilter(.lastWeek)
                     expect(mixin.mapView?.annotations.count).toEventually(equal(1))
                     expect(mixin.mapView?.annotations[0]).to(beAKindOf(LocationAnnotation.self))
                     for annotation in mixin.mapView!.annotations {
@@ -296,7 +296,7 @@ class FilteredUsersMapTests: KIFSpec {
                 }
                 
                 it("initialize the FilteredObservationsMap with all users last week") {
-                    TimeFilter.setLocation(.lastWeek)
+                    TimeFilter.setLocationTimeFilter(.lastWeek)
                     let longAgo = Date(timeIntervalSince1970: 1)
                     
                     MageCoreDataFixtures.addLocation(userId: "userabc", date: Date(), completion: nil)
@@ -316,7 +316,7 @@ class FilteredUsersMapTests: KIFSpec {
                 }
                 
                 it("initialize the FilteredObservationsMap with all users last month") {
-                    TimeFilter.setLocation(.lastMonth)
+                    TimeFilter.setLocationTimeFilter(.lastMonth)
                     let longAgo = Date(timeIntervalSince1970: 1)
                     
                     MageCoreDataFixtures.addLocation(userId: "userabc", date: Date(), completion: nil)
@@ -336,7 +336,7 @@ class FilteredUsersMapTests: KIFSpec {
                 }
                 
                 it("initialize the FilteredObservationsMap with all users add location later") {
-                    TimeFilter.setLocation(.all)
+                    TimeFilter.setLocationTimeFilter(.all)
                     
                     MageCoreDataFixtures.addLocation(userId: "userabc", completion: nil)
                     
@@ -375,7 +375,7 @@ class FilteredUsersMapTests: KIFSpec {
                     
                     mixin.mapView?.delegate = testimpl
                     
-                    TimeFilter.setLocation(.all)
+                    TimeFilter.setLocationTimeFilter(.all)
                     
                     MageCoreDataFixtures.addLocation(userId: "userabc", completion: nil)
                     MageCoreDataFixtures.addLocation(userId: "userdef", completion: nil)
@@ -447,7 +447,7 @@ class FilteredUsersMapTests: KIFSpec {
                     
                     mixin.mapView?.delegate = testimpl
                     
-                    TimeFilter.setLocation(.all)
+                    TimeFilter.setLocationTimeFilter(.all)
                     
                     MageCoreDataFixtures.addLocation(userId: "userabc", completion: nil)
                     MageCoreDataFixtures.addLocation(userId: "userdef", completion: nil)
@@ -564,7 +564,7 @@ class FilteredUsersMapTests: KIFSpec {
                     
                     mixin.mapView?.delegate = testimpl
                     
-                    TimeFilter.setLocation(.all)
+                    TimeFilter.setLocationTimeFilter(.all)
                     
                     MageCoreDataFixtures.addLocation(userId: "userabc", completion: nil)
                     MageCoreDataFixtures.addLocation(userId: "userdef", completion: nil)
