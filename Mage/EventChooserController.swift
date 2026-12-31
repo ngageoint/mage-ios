@@ -335,8 +335,12 @@ func actionButtonTapped()
             
             let paragraph = NSMutableParagraphStyle()
             paragraph.alignment = .center
-            let attributedString = NSMutableAttributedString(attributedString: info.messageWithContactInfo())
-            attributedString.addAttribute(.paragraphStyle, value: paragraph, range: NSRange(location: 0, length: attributedString.length))
+            var attributedString: NSMutableAttributedString? = nil
+            if let message = info.messageWithContactInfo() {
+                let attributed = NSMutableAttributedString(attributedString: message)
+                attributed.addAttribute(.paragraphStyle, value: paragraph, range: NSRange(location: 0, length: attributed.length))
+                attributedString = attributed
+            }
             
             emptyState?.configure(image: UIImage(systemName: "calendar"), title: "No Events", attributedDescription: attributedString, buttonText: "Return to Login", tapHandler: self, selector: #selector(actionButtonTapped), scheme: scheme)
             self.collectionView.backgroundView = emptyState

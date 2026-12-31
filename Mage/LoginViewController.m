@@ -9,7 +9,7 @@
 #import "LoginViewController.h"
 #import "MagicalRecord+MAGE.h"
 #import "MageOfflineObservationManager.h"
-#import "DeviceUUID.h"
+#import "MAGE-Swift.h"
 #import "IDPLoginView.h"
 #import "LocalLoginView.h"
 #import "LdapLoginView.h"
@@ -171,6 +171,7 @@
     self.messageView = [[UITextView alloc] initWithFrame:CGRectMake(0, 0, self.loginsStackView.bounds.size.width, self.loginsStackView.bounds.size.height)];
     self.messageView.hidden = YES;
     self.messageView.editable = NO;
+    self.messageView.scrollEnabled = NO;
     [self.loginsStackView addArrangedSubview:self.messageView];
     
     UIView *messageDetailButtonContainer = [UIView newAutoLayoutView];
@@ -200,10 +201,9 @@
     self.messageView.font = self.scheme.typographyScheme.body1;
     self.messageView.textColor = [self.scheme.colorScheme.onSurfaceColor colorWithAlphaComponent:0.6];
     self.messageView.backgroundColor = [UIColor clearColor];
-    self.messageView.scrollEnabled = false;
-    [self.messageView sizeToFit];
     self.messageView.hidden = NO;
-    
+    [self.messageView invalidateIntrinsicContentSize];
+
     if (contactInfo.detailedInfo) {
         self.messageDetailButton.hidden = NO;
         self.errorMessageDetail = contactInfo.detailedInfo;
@@ -211,6 +211,9 @@
         self.messageDetailButton.hidden = YES;
         self.errorMessageDetail = nil;
     }
+    
+    [self.view setNeedsLayout];
+    [self.view layoutIfNeeded];
     
     if([self.loginsStackView.superview isMemberOfClass:[UIScrollView class]]) {
         [self.loginsStackView.superview layoutIfNeeded];

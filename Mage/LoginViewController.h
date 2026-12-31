@@ -7,12 +7,12 @@
 //
 
 #import <UIKit/UIKit.h>
-#import "ContactInfo.h"
 #import "Authentication.h"
 #import <MaterialComponents/MaterialContainerScheme.h>
 
 @class User;
 @class MageServer;
+@class ContactInfo;
 
 @protocol LoginDelegate
 

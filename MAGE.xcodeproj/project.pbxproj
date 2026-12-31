@@ -99,13 +99,13 @@
 		2FFF8E551CFF7B06002FD563 /* SelectEditViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2FFF8E541CFF7B06002FD563 /* SelectEditViewController.m */; };
 		4C390F4A197DB7B000AB3CCB /* MessageUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4C390F49197DB7B000AB3CCB /* MessageUI.framework */; };
 		4C546FEC195A27F4000CF230 /* LocationAnnotation.m in Sources */ = {isa = PBXBuildFile; fileRef = 4C546FEB195A27F4000CF230 /* LocationAnnotation.m */; };
-		4CF141B21992A5D900C4B70E /* DeviceUUID.m in Sources */ = {isa = PBXBuildFile; fileRef = 4CF141B11992A5D900C4B70E /* DeviceUUID.m */; };
+		4CF141B21992A5D900C4B70E /* DeviceUUID.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CF141B11992A5D900C4B70E /* DeviceUUID.swift */; };
 		7B2866C692E6452125D254D1 /* libPods-SwiftTestingTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = EE7C436261D87884304B41A5 /* libPods-SwiftTestingTests.a */; };
 		7BE337090E1E1E71380E1A61 /* libPods-MAGETests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E35CAAC522CDD65F899A0C68 /* libPods-MAGETests.a */; };
 		7D0F874B2AA795CD009664E5 /* test_image_attachment.png in Resources */ = {isa = PBXBuildFile; fileRef = 7D0F874A2AA795CD009664E5 /* test_image_attachment.png */; };
-		8474FD9726FB8B220041891A /* EmailBuilder.m in Sources */ = {isa = PBXBuildFile; fileRef = 8474FD9626FB8B220041891A /* EmailBuilder.m */; };
-		8474FD9A26FB8B890041891A /* LinkGenerator.m in Sources */ = {isa = PBXBuildFile; fileRef = 8474FD9926FB8B890041891A /* LinkGenerator.m */; };
-		8474FD9D26FB8C410041891A /* ContactInfo.m in Sources */ = {isa = PBXBuildFile; fileRef = 8474FD9C26FB8C410041891A /* ContactInfo.m */; };
+		8474FD9726FB8B220041891A /* EmailBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8474FD9626FB8B220041891A /* EmailBuilder.swift */; };
+		8474FD9A26FB8B890041891A /* LinkGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8474FD9926FB8B890041891A /* LinkGenerator.swift */; };
+		8474FD9D26FB8C410041891A /* ContactInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8474FD9C26FB8C410041891A /* ContactInfo.swift */; };
 		A1B2C3D4E5F6071829304A5C /* RecentEventsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6071829304A5B /* RecentEventsTests.swift */; };
 		B41BEB4AFC29E98E5B745DAC /* ObservationShapeStyleParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6695EEC4357EAB02475F1CE8 /* ObservationShapeStyleParserTests.swift */; };
 		BFC94C4360074DCC5E09B8EA /* libPods-MAGE.a in Frameworks */ = {isa = PBXBuildFile; fileRef = B61E70D96990B16652014926 /* libPods-MAGE.a */; };
@@ -804,17 +804,13 @@
 		4C390F49197DB7B000AB3CCB /* MessageUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MessageUI.framework; path = System/Library/Frameworks/MessageUI.framework; sourceTree = SDKROOT; };
 		4C546FEA195A27F4000CF230 /* LocationAnnotation.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LocationAnnotation.h; sourceTree = "<group>"; };
 		4C546FEB195A27F4000CF230 /* LocationAnnotation.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LocationAnnotation.m; sourceTree = "<group>"; };
-		4CF141B01992A5D900C4B70E /* DeviceUUID.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DeviceUUID.h; sourceTree = "<group>"; };
-		4CF141B11992A5D900C4B70E /* DeviceUUID.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DeviceUUID.m; sourceTree = "<group>"; };
+		4CF141B11992A5D900C4B70E /* DeviceUUID.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DeviceUUID.swift; sourceTree = "<group>"; };
 		4FF82DA2D695899B2556C0D1 /* Pods-MAGE-MAGETests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MAGE-MAGETests.debug.xcconfig"; path = "Pods/Target Support Files/Pods-MAGE-MAGETests/Pods-MAGE-MAGETests.debug.xcconfig"; sourceTree = "<group>"; };
 		6695EEC4357EAB02475F1CE8 /* ObservationShapeStyleParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ObservationShapeStyleParserTests.swift; sourceTree = "<group>"; };
 		7D0F874A2AA795CD009664E5 /* test_image_attachment.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = test_image_attachment.png; sourceTree = "<group>"; };
-		8474FD9526FB8B220041891A /* EmailBuilder.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = EmailBuilder.h; sourceTree = "<group>"; };
-		8474FD9626FB8B220041891A /* EmailBuilder.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = EmailBuilder.m; sourceTree = "<group>"; };
-		8474FD9826FB8B890041891A /* LinkGenerator.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = LinkGenerator.h; sourceTree = "<group>"; };
-		8474FD9926FB8B890041891A /* LinkGenerator.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = LinkGenerator.m; sourceTree = "<group>"; };
-		8474FD9B26FB8C410041891A /* ContactInfo.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ContactInfo.h; sourceTree = "<group>"; };
-		8474FD9C26FB8C410041891A /* ContactInfo.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ContactInfo.m; sourceTree = "<group>"; };
+		8474FD9626FB8B220041891A /* EmailBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmailBuilder.swift; sourceTree = "<group>"; };
+		8474FD9926FB8B890041891A /* LinkGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LinkGenerator.swift; sourceTree = "<group>"; };
+		8474FD9C26FB8C410041891A /* ContactInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContactInfo.swift; sourceTree = "<group>"; };
 		85D46DAF483BCF6C67E734D2 /* Pods-MAGE-MAGETests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MAGE-MAGETests.release.xcconfig"; path = "Pods/Target Support Files/Pods-MAGE-MAGETests/Pods-MAGE-MAGETests.release.xcconfig"; sourceTree = "<group>"; };
 		9ABC96505F9E30DDA75EDBBC /* Pods_MAGE_MAGETests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_MAGE_MAGETests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		9AFA650362160E2EDC7666C5 /* Pods-SwiftTestingTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SwiftTestingTests.release.xcconfig"; path = "Pods/Target Support Files/Pods-SwiftTestingTests/Pods-SwiftTestingTests.release.xcconfig"; sourceTree = "<group>"; };
@@ -1874,12 +1870,9 @@
 		8474FD9426FB8AFE0041891A /* Contact */ = {
 			isa = PBXGroup;
 			children = (
-				8474FD9B26FB8C410041891A /* ContactInfo.h */,
-				8474FD9C26FB8C410041891A /* ContactInfo.m */,
-				8474FD9526FB8B220041891A /* EmailBuilder.h */,
-				8474FD9626FB8B220041891A /* EmailBuilder.m */,
-				8474FD9826FB8B890041891A /* LinkGenerator.h */,
-				8474FD9926FB8B890041891A /* LinkGenerator.m */,
+				8474FD9C26FB8C410041891A /* ContactInfo.swift */,
+				8474FD9626FB8B220041891A /* EmailBuilder.swift */,
+				8474FD9926FB8B890041891A /* LinkGenerator.swift */,
 			);
 			name = Contact;
 			sourceTree = "<group>";
@@ -2727,8 +2720,7 @@
 				F723D60C253F6D9900C6BE34 /* Colors.xcassets */,
 				8474FD9426FB8AFE0041891A /* Contact */,
 				F7A5A336270CE20F00961CAA /* CoreData */,
-				4CF141B01992A5D900C4B70E /* DeviceUUID.h */,
-				4CF141B11992A5D900C4B70E /* DeviceUUID.m */,
+				4CF141B11992A5D900C4B70E /* DeviceUUID.swift */,
 				F7B3B3EB1B863A0E00EC0349 /* DisclaimerViewController.swift */,
 				F76949131AA6434A00CB680B /* Event */,
 				F743008A2547759C00DCE050 /* Extensions */,
@@ -3700,7 +3692,7 @@
 				F723FB1B1F606DD100620B58 /* AuthenticationCoordinator.m in Sources */,
 				F72088A91E73600100EBFF81 /* TimeSettingsTableViewController.m in Sources */,
 				F7402C8A276D1A9B00531613 /* HasMapSettings.swift in Sources */,
-				8474FD9A26FB8B890041891A /* LinkGenerator.m in Sources */,
+				8474FD9A26FB8B890041891A /* LinkGenerator.swift in Sources */,
 				F7CDD71D260138E800F3294C /* MockMKMapViewDelegate.swift in Sources */,
 				2F42586F2B51F05B00BF83B1 /* Settings.swift in Sources */,
 				F72D42FB2694B60300F9AC3B /* Feed.swift in Sources */,
@@ -3728,7 +3720,7 @@
 				F7E40A6626939A4200E50E26 /* UserBottomSheetView.swift in Sources */,
 				F7A94D7C18AD9CB000CB9EE0 /* AppDelegate.m in Sources */,
 				F7F2EDAC1F21351B0083CD88 /* FilterTableViewController.swift in Sources */,
-				8474FD9726FB8B220041891A /* EmailBuilder.m in Sources */,
+				8474FD9726FB8B220041891A /* EmailBuilder.swift in Sources */,
 				F78D578F27B58901003594D3 /* SingleUserMapView.swift in Sources */,
 				2F4E10B9220E387D001C9F12 /* RightDetailSubtitleTableViewCell.m in Sources */,
 				F73607D526F22E6E008CF824 /* GeoPackageFeatureSummaryView.swift in Sources */,
@@ -3822,7 +3814,7 @@
 				F78D578B27B46F49003594D3 /* FeedsMap.swift in Sources */,
 				F778224B2146C8B400850815 /* LocationDisplayTableViewController.m in Sources */,
 				F76A15D31A96536700F2BDF1 /* UIImageView+IB.m in Sources */,
-				8474FD9D26FB8C410041891A /* ContactInfo.m in Sources */,
+				8474FD9D26FB8C410041891A /* ContactInfo.swift in Sources */,
 				F7C01CD026619DEC002D7684 /* ObservationCompactView.swift in Sources */,
 				2FFDDB0919D5D7530012C6A7 /* MageSideBarController.swift in Sources */,
 				2F6D80D72B1FAD7100545221 /* NominatimService.swift in Sources */,
@@ -3841,7 +3833,7 @@
 				F72D431B2694B60300F9AC3B /* Layer.swift in Sources */,
 				F74020BB2492767900B5A8BA /* FeedItemsViewController.swift in Sources */,
 				045082361C4467B900EDEB88 /* ChildCacheOverlayTableCell.m in Sources */,
-				4CF141B21992A5D900C4B70E /* DeviceUUID.m in Sources */,
+				4CF141B21992A5D900C4B70E /* DeviceUUID.swift in Sources */,
 				F7D43BDE269E0F6D00561A8F /* FeatureActionsDelegate.swift in Sources */,
 				2F2582F024EC6AE6009CA918 /* FeedItemSummary.swift in Sources */,
 				F72D43072694B60300F9AC3B /* ObservationImportant.swift in Sources */,

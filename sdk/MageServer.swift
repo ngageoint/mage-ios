@@ -174,7 +174,7 @@ import Foundation
                 UserDefaults.standard.disclaimerTitle = disclaimer[DisclaimerKey.title.key] as? String
             }
             
-            if let contactInfo = apiResponse[ApiKey.contactinfo.key] as? [String: Any] {
+            if let contactInfo = apiResponse[ApiKey.contactInfo.key] as? [String: Any] {
                 UserDefaults.standard.contactInfoEmail = contactInfo[ContactInfoKey.email.key] as? String
                 UserDefaults.standard.contactInfoPhone = contactInfo[ContactInfoKey.phone.key] as? String
             }
